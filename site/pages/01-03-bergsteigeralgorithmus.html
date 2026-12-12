@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.3 Der Bergsteigeralgorithmus — Evolutionäre Algorithmen</title>
+<meta name="description" content="Biologische Hintergründe der Evolution, Grundprinzipien evolutionärer Algorithmen und der Bergsteigeralgorithmus als erster Einstieg.">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script id="manifest-data" type="application/json">{"module": {"id": "evo-algorithms", "title": {"de": "Evolutionäre Algorithmen", "en": "Evolutionary Algorithms"}, "semester": "SS 2027"}, "language": "de", "chapters": [{"id": "01-einfuehrung", "title": "Einführung in evolutionäre Algorithmen", "lessons": ["01-01-entstehung-der-arten", "01-02-von-der-biologie-zu-ea", "01-03-bergsteigeralgorithmus", "01-04-grundprinzipien"]}, {"id": "02-genetische-algorithmen", "title": "Genetische Algorithmen", "lessons": ["02-01-genetischer-algorithmus", "02-02-differential-evolution"]}, {"id": "03-evolutionaere-programmierung", "title": "Evolutionäre Programmierung", "lessons": ["03-01-endliche-automaten"]}, {"id": "04-neuroevolution", "title": "Neuroevolutionäre Algorithmen", "lessons": ["04-01-grundlagen-knn", "04-02-neat"]}, {"id": "05-praktikum", "title": "Praktikum", "lessons": ["05-01-aufgabenblatt-1", "05-02-aufgabenblatt-2", "05-03-aufgabenblatt-3", "05-04-aufgabenblatt-5", "05-05-aufgabenblatt-6"]}], "lessons": [{"chapter": 1, "chapter_id": "01-einfuehrung", "chapter_title": "Einführung in evolutionäre Algorithmen", "number": "1.1", "slug": "01-01-entstehung-der-arten", "title": "Von der Entstehung der Arten"}, {"chapter": 1, "chapter_id": "01-einfuehrung", "chapter_title": "Einführung in evolutionäre Algorithmen", "number": "1.2", "slug": "01-02-von-der-biologie-zu-ea", "title": "Von der biologischen Evolution zu evolutionären Algorithmen"}, {"chapter": 1, "chapter_id": "01-einfuehrung", "chapter_title": "Einführung in evolutionäre Algorithmen", "number": "1.3", "slug": "01-03-bergsteigeralgorithmus", "title": "Der Bergsteigeralgorithmus"}, {"chapter": 1, "chapter_id": "01-einfuehrung", "chapter_title": "Einführung in evolutionäre Algorithmen", "number": "1.4", "slug": "01-04-grundprinzipien", "title": "Grundprinzipien evolutionärer Algorithmen"}, {"chapter": 2, "chapter_id": "02-genetische-algorithmen", "chapter_title": "Genetische Algorithmen", "number": "2.1", "slug": "02-01-genetischer-algorithmus", "title": "Der genetische Algorithmus"}, {"chapter": 2, "chapter_id": "02-genetische-algorithmen", "chapter_title": "Genetische Algorithmen", "number": "2.2", "slug": "02-02-differential-evolution", "title": "Differential Evolution"}, {"chapter": 3, "chapter_id": "03-evolutionaere-programmierung", "chapter_title": "Evolutionäre Programmierung", "number": "3.1", "slug": "03-01-endliche-automaten", "title": "Endliche Automaten"}, {"chapter": 4, "chapter_id": "04-neuroevolution", "chapter_title": "Neuroevolutionäre Algorithmen", "number": "4.1", "slug": "04-01-grundlagen-knn", "title": "Grundlagen künstlicher neuronaler Netze"}, {"chapter": 4, "chapter_id": "04-neuroevolution", "chapter_title": "Neuroevolutionäre Algorithmen", "number": "4.2", "slug": "04-02-neat", "title": "NEAT — Neuroevolution of Augmenting Topologies"}, {"chapter": 5, "chapter_id": "05-praktikum", "chapter_title": "Praktikum", "number": "5.1", "slug": "05-01-aufgabenblatt-1", "title": "Aufgabenblatt 1 — Hill Climbing und Jenetics"}, {"chapter": 5, "chapter_id": "05-praktikum", "chapter_title": "Praktikum", "number": "5.2", "slug": "05-02-aufgabenblatt-2", "title": "Aufgabenblatt 2 — Differential Evolution und Funktionsanpassung"}, {"chapter": 5, "chapter_id": "05-praktikum", "chapter_title": "Praktikum", "number": "5.3", "slug": "05-03-aufgabenblatt-3", "title": "Aufgabenblatt 3 — Einen Agenten mit NEAT trainieren"}, {"chapter": 5, "chapter_id": "05-praktikum", "chapter_title": "Praktikum", "number": "5.4", "slug": "05-04-aufgabenblatt-5", "title": "Aufgabenblatt 5 — Mehrziel-Optimierung"}, {"chapter": 5, "chapter_id": "05-praktikum", "chapter_title": "Praktikum", "number": "5.5", "slug": "05-05-aufgabenblatt-6", "title": "Aufgabenblatt 6 — Koevolution für robuste Klassifikatoren"}]}</script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+<button type="button" class="nav-toggle" aria-label="Navigation ein-/ausblenden">☰</button>
+<div class="layout">
+<nav class="sidebar" aria-label="Kapitelnavigation">
+<p class="sidebar-module"><a href="../index.html">Evolutionäre Algorithmen</a><br><span class="sidebar-semester">SS 2027</span></p>
+<p class="progress-indicator" data-progress>– von – Lektionen besucht</p>
+<p class="sidebar-chapter"><a href="#kap-01-einfuehrung">1. Einführung in evolutionäre Algorithmen</a></p>
+<ul class="sidebar-lessons" id="kap-01-einfuehrung">
+<li><a href="../pages/01-01-entstehung-der-arten.html">1.1 Von der Entstehung der Arten</a></li>
+<li><a href="../pages/01-02-von-der-biologie-zu-ea.html">1.2 Von der biologischen Evolution zu evolutionären Algorithmen</a></li>
+<li class="active"><a href="../pages/01-03-bergsteigeralgorithmus.html">1.3 Der Bergsteigeralgorithmus</a></li>
+<li><a href="../pages/01-04-grundprinzipien.html">1.4 Grundprinzipien evolutionärer Algorithmen</a></li>
+</ul>
+<p class="sidebar-chapter"><a href="#kap-02-genetische-algorithmen">2. Genetische Algorithmen</a></p>
+<ul class="sidebar-lessons" id="kap-02-genetische-algorithmen">
+<li><a href="../pages/02-01-genetischer-algorithmus.html">2.1 Der genetische Algorithmus</a></li>
+<li><a href="../pages/02-02-differential-evolution.html">2.2 Differential Evolution</a></li>
+</ul>
+<p class="sidebar-chapter"><a href="#kap-03-evolutionaere-programmierung">3. Evolutionäre Programmierung</a></p>
+<ul class="sidebar-lessons" id="kap-03-evolutionaere-programmierung">
+<li><a href="../pages/03-01-endliche-automaten.html">3.1 Endliche Automaten</a></li>
+</ul>
+<p class="sidebar-chapter"><a href="#kap-04-neuroevolution">4. Neuroevolutionäre Algorithmen</a></p>
+<ul class="sidebar-lessons" id="kap-04-neuroevolution">
+<li><a href="../pages/04-01-grundlagen-knn.html">4.1 Grundlagen künstlicher neuronaler Netze</a></li>
+<li><a href="../pages/04-02-neat.html">4.2 NEAT — Neuroevolution of Augmenting Topologies</a></li>
+</ul>
+<p class="sidebar-chapter"><a href="#kap-05-praktikum">5. Praktikum</a></p>
+<ul class="sidebar-lessons" id="kap-05-praktikum">
+<li><a href="../pages/05-01-aufgabenblatt-1.html">5.1 Aufgabenblatt 1 — Hill Climbing und Jenetics</a></li>
+<li><a href="../pages/05-02-aufgabenblatt-2.html">5.2 Aufgabenblatt 2 — Differential Evolution und Funktionsanpassung</a></li>
+<li><a href="../pages/05-03-aufgabenblatt-3.html">5.3 Aufgabenblatt 3 — Einen Agenten mit NEAT trainieren</a></li>
+<li><a href="../pages/05-04-aufgabenblatt-5.html">5.4 Aufgabenblatt 5 — Mehrziel-Optimierung</a></li>
+<li><a href="../pages/05-05-aufgabenblatt-6.html">5.5 Aufgabenblatt 6 — Koevolution für robuste Klassifikatoren</a></li>
+</ul>
+</nav>
+<main class="content" id="inhalt">
+<nav class="breadcrumb" aria-label="Brotkrumen"><a href="../index.html">Evolutionäre Algorithmen</a> <span aria-hidden="true">›</span> Einführung in evolutionäre Algorithmen <span aria-hidden="true">›</span> <span aria-current="page">1.3 Der Bergsteigeralgorithmus</span></nav>
+<article>
+<h1>1.3 Der Bergsteigeralgorithmus</h1>
+<p>Als erste Hinführung zu den evolutionären Algorithmen dient oft der <strong>Bergsteigeralgorithmus</strong> (<em>hill climbing algorithm</em>). Hill Climbing ist eine Familie einfacher und doch oft effektiver Optimierungsalgorithmen.</p>
+<h2>Die Metapher: Bergsteigen im Nebel</h2>
+<p>Angenommen, wir wollen den höchsten Punkt in einer Landschaft, z. B. einem Gebirge, erklimmen, in der wir vor lauter Nebel nicht alles überblicken können. Eine erste Strategie: einen Schritt in die Richtung mit der höchsten Steigung gehen. Nach dem (oder mehreren) Schritten prüfen wir, ob wir immer noch in die Richtung mit höchster Steigung gehen. Wir betrachten nur das, was sich direkt unter unseren Füßen befindet — wir verfolgen eine <strong>lokale Suchstrategie</strong>.</p>
+<p>Wenn kein Nebel herrschen würde, wäre es vermutlich klüger, sich ausgiebig umzuschauen und unseren Weg in Richtung der mutmaßlich höchsten Erhebung fortzusetzen. Eine solche <strong>globale Suchstrategie</strong> ist häufig praktisch nicht durchführbar — in unserem Beispiel laufen wir durch Nebel und haben keine Sicht auf die Gipfel.</p>
+<h2>Erster Versuch</h2>
+<pre><code>WÄHRE Gipfel nicht erreicht
+    WÄHLE Richtung mit höchster Steigung
+    GEHE Schritt in gewählte Richtung
+ENDE WÄHRE</code></pre>
+<p>Dieser Algorithmus kommt zu einem Ende, unter der Bedingung dass es tatsächlich einen Gipfel gibt: In jedem Schritt wählen wir die Richtung aus, die uns näher an den Gipfel bringt. Auf einer unendlichen Ebene ohne Erhebung würde der Ansatz allerdings nicht funktionieren.</p>
+<p>Die Beschreibung ist jedoch ungenau: Woher wissen wir, wann wir am Gipfel angelangt sind? Und wie wählen wir die Richtung mit der höchsten Steigung? In jede mögliche Richtung zu drehen und die Steigung zu prüfen, wäre aufwändig und langsam.</p>
+<h2>Heuristik und Randomisierung</h2>
+<p>Eine Alternative: Sobald wir eine Richtung mit beliebiger positiver Steigung gefunden haben, laufen wir einfach weiter und wählen erst eine neue Richtung, wenn es in der aktuellen Richtung nicht mehr bergauf geht. Anstelle der erschöpfenden Suche genügt es, wenn die neue Richtung <em>grob</em> besser ist — wir akzeptieren sie auch, wenn sie nicht optimal ist. Das nennt man <strong>Heuristik</strong>. Eine neue Richtung können wir zufällig wählen (<em>Randomisierung</em>) oder aus der aktuellen Richtung ableiten.</p>
+<pre><code>WÄHRE eine Richtung d mit positiver Steigung vorhanden
+    GEHE n Schritte in gewählte Richtung
+    WÄHLE heuristisch neue Richtung d_h mit Steigung(d_h) &gt; Steigung(d)
+    d := d_h
+ENDE WÄHRE</code></pre>
+<h2>Formulierung für Optimierungsprobleme</h2>
+<p>Verabschieden wir uns vom Bergsteiger-Bild und formulieren den Algorithmus allgemein. Sei <code>f</code> eine <strong>unimodale</strong> Funktion mit <code>f: ℝⁿ → ℝ</code>, für die ein <code>x</code> gesucht wird, sodass <code>f(x)</code> minimal wird. Wir formulieren das Problem als Minimierungsproblem: min<sub>x</sub> <code>f(x)</code> — anschaulich suchen wir nicht den Gipfel, sondern das tiefste Tal.</p>
+<p>Die Variante <em>steepest descent hill climbing</em> geht in jeder Dimension einen kleinen zufälligen Schritt im Bereich ±ε und wählt die Richtung des steilsten Abstiegs:</p>
+<pre><code>x₀ := x ∈ ℝⁿ
+ε    := kleine Schrittweite
+WÄHRE Abbruchbedingung nicht erreicht
+    FÜR q in [1, n]           // kleiner Schritt in jede Richtung
+        ξ ~ U(−ε, ε)          // zufällige kleine Schrittgröße
+        x_q := x₀
+        x_q[q] := x_q[q] + ξ
+    ENDE FÜR
+    x* := ARGMIN über alle x_q von f(x_q)   // steilster Abstieg
+    WENN f(x*) &lt; f(x₀)
+        x₀ := x*               // Abstiegsrichtung gefunden
+    SONST
+        Abbruch: (lokales) Minimum erreicht
+        x₀ könnte zufällig neu gesetzt werden, um andernorts fortzufahren
+    ENDE WENN
+ENDE WÄHRE</code></pre>
+<p>Die Heuristik steckt in der Wahl der <strong>Schrittweite</strong> ε: Sehr kleine Schritte erreichen das Minimum genauer, brauchen aber viele Iterationen. Zu große Schritte springen vielleicht über das Ziel hinaus, kommen aber schneller in die Nähe des Minimums. Zahlreiche Verbesserungen sind möglich, z. B. eine dynamische Anpassung der Schrittweite oder das zufällige Auswählen einzelner Dimensionen.</p>
+<aside class="note"><p class="note-title">Unimodal? — Die Praxis ist multimodal</p><p>Sehr einfache Funktionen mit nur einem Extremum (unimodal) kommen in der Praxis selten vor. Meist wollen wir <strong>multimodale</strong> Funktionen untersuchen, die mehrere Extremstellen besitzen. Hier stößt Hill Climbing an seine Grenzen: Prinzipbedingt wählt es wegen der lokalen Suchstrategie das nächstgelegene Minimum.</p></aside>
+<p>Abbildung: Die Fletcher-Powell-Funktion ist ein Beispiel für eine multimodale Testfunktion mit vielen lokalen Minima.</p>
+<p><img src="../assets/media/fletcher_powell.png" alt="Fletcher-Powell-Funktion, dreidimensionale Darstellung mit vielen lokalen Minima" loading="lazy"></p>
+<h2>Von einem Startpunkt zur Population</h2>
+<p>Zurück zum Bergsteiger-Bild: Nehmen wir an, der Bergsteiger ist nicht allein unterwegs, sondern in einer größeren Gruppe. Idealerweise springen alle per Fallschirm gleichmäßig über das komplette Gebirge verteilt ab. Führt dann jeder für sich den Bergsteigeralgorithmus durch, landen sie (sofern es mehrere Berge gibt) auf unterschiedlichen Gipfeln. Am Ende vergleichen sie nur ihre Höhenmesserwerte.</p>
+<p>Übertragen auf Algorithmen: Wir starten nicht mit einem (zufälligen) Ausgangspunkt, sondern mit mehreren, möglichst gleichverteilt über den kompletten Suchraum verteilten Startpunkten. Diese Punkte im Suchraum nennt man in Anlehnung an die Biologie <strong>Individuen</strong> (oder mathematischer: <em>Lösungskandidaten</em>), ihre Menge <strong>Population</strong>. EA verknüpfen das Grundprinzip der iterativen Lösungsanpassung mit der Idee der Population — dazu gleich mehr in den <a href="01-04-grundprinzipien.html">Grundprinzipien</a>.</p>
+<h2>Interaktiv: Hill Climbing auf f(x) = x²</h2>
+<p>Das folgende Beispiel minimiert die einfache Funktion <code>f(x) = x²</code> in JavaScript direkt im Browser. Bearbeiten Sie den Code (z. B. die Schrittweite oder die Startposition) und führen Sie ihn aus:</p>
+<div class="runnable" data-lang="js"><p class="runnable-hint">Code bearbeiten und ausführen (läuft lokal im Browser, ohne JavaScript bleibt der Code als Text sichtbar):</p><textarea class="runnable-input" spellcheck="false" rows="12">// Hill Climbing (Steepest Descent) auf f(x) = x^2
+function f(x) { return x * x; }
+
+let x = 4.0;                 // Startposition
+const epsilon = 0.5;         // Schrittweite (Heuristik)
+
+for (let i = 0; i &lt; 50; i++) {
+  const links = x - epsilon;
+  const rechts = x + epsilon;
+  if (f(links) &lt; f(x) &amp;&amp; f(links) &lt;= f(rechts)) {
+    x = links;
+  } else if (f(rechts) &lt; f(x)) {
+    x = rechts;
+  } else {
+    console.log("Generation " + i + ": lokales Minimum bei x = " + x.toFixed(6) + ", f(x) = " + f(x).toFixed(6));
+    break;
+  }
+  if (i % 10 === 0) console.log("Schritt " + i + ": x = " + x.toFixed(6) + ", f(x) = " + f(x).toFixed(6));
+}
+console.log("Ergebnis: x = " + x.toFixed(6) + " mit f(x) = " + f(x).toFixed(6));</textarea><p><button type="button" class="runnable-run">Ausführen</button></p><pre class="runnable-output" aria-live="polite"></pre></div>
+<section class="quiz" data-quiz="01-03-bergsteigeralgorithmus"><h2>Überprüfe dein Verständnis</h2><script type="application/json" class="quiz-data">{"lesson": "01-03-bergsteigeralgorithmus", "items": [{"type": "single-choice", "question": "Warum stößt der Bergsteigeralgorithmus bei multimodalen Funktionen an seine Grenzen?", "options": ["Weil er zu langsam für Funktionen mit vielen lokalen Minima ist", "Weil er wegen der lokalen Suchstrategie prinzipbedingt im nächstgelegenen Minimum hängenbleibt", "Weil multimodale Funktionen nicht differenzierbar sind", "Weil die Schrittweite ε dort immer null werden muss"], "correct": 1, "explanation": "Hill Climbing ist eine lokale Suchstrategie: Es folgt dem nächstgelegenen Minimum. Für multimodale Funktionen braucht man zusätzlich eine globale Suchstrategie — z. B. mehrere Startpunkte (Population).", "source": "materials/04_Skript/EvolAlgo/01_einfuehrung.tex"}, {"type": "single-choice", "question": "Welche Auswirkung hat eine zu kleine Schrittweite ε beim Steepest-Descent-Hill-Climbing?", "options": ["Das Minimum wird schneller und exakter gefunden", "Das Ziel wird genauer erreicht, aber es werden sehr viele Iterationen dafür benötigt", "Der Algorithmus springt über das Minimum hinaus", "Die Schrittweite hat keinen Einfluss auf die Laufzeit"], "correct": 1, "explanation": "Kleine Schrittweiten liefern genauere Ergebnisse, brauchen aber viele Iterationen. Große Schrittweiten bringen schneller in die Nähe des Minimums, können aber darüber hinausspringen.", "source": "materials/04_Skript/EvolAlgo/01_einfuehrung.tex"}, {"type": "single-choice", "question": "Welches Problem multimodaler Funktionen löst die Idee der Population?", "options": ["Sie reduziert die Anzahl der nötigen Fitnessauswertungen", "Mehrere, gleichmäßig über den Suchraum verteilte Startpunkte können auf verschiedene Gipfel (Minima) landen; am Ende wird das beste verglichen", "Sie macht die Funktion differenzierbar", "Sie entfernt alle lokalen Minima aus der Funktion"], "correct": 1, "explanation": "Mehrere Individuen, gleichmäßig über den Suchraum verteilt, arbeiten parallel an verschiedenen Startpunkten. Am Ende vergleicht man die Ergebnisse — so findet man auch das globale Minimum.", "source": "materials/04_Skript/EvolAlgo/01_einfuehrung.tex"}, {"type": "text", "question": "Wie nennt man die Strategie, bei der man nur die unmittelbare Umgebung betrachtet (statt des ganzen Suchraums)? (ein Wort, beginnt mit 'lokal')", "answer_pattern": "^lokale(r?s?)(suchstrategie|suche)?$|^lokal$", "explanation": "Hill Climbing verfolgt eine lokale Suchstrategie: Es betrachtet nur, was sich direkt 'unter den Füßen' befindet, und nicht den gesamten Suchraum (global).", "source": "materials/04_Skript/EvolAlgo/01_einfuehrung.tex"}]}</script><noscript><p class="quiz-noscript">JavaScript ist deaktiviert: Die Lösungen sind unten direkt einsehbar. Fortschritt und sofortige Rückmeldung werden ohne JavaScript nicht gespeichert.</p></noscript><div class="quiz-score" hidden></div><ol class="quiz-list"><li class="quiz-item" data-index="0"><p class="quiz-question">Warum stößt der Bergsteigeralgorithmus bei multimodalen Funktionen an seine Grenzen?</p><ul class="quiz-options"><li><label><input type="radio" name="q01-03-bergsteigeralgorithmus-0" value="0">Weil er zu langsam für Funktionen mit vielen lokalen Minima ist</label></li><li><label><input type="radio" name="q01-03-bergsteigeralgorithmus-0" value="1">Weil er wegen der lokalen Suchstrategie prinzipbedingt im nächstgelegenen Minimum hängenbleibt</label></li><li><label><input type="radio" name="q01-03-bergsteigeralgorithmus-0" value="2">Weil multimodale Funktionen nicht differenzierbar sind</label></li><li><label><input type="radio" name="q01-03-bergsteigeralgorithmus-0" value="3">Weil die Schrittweite ε dort immer null werden muss</label></li></ul><p><button type="button" class="quiz-check">Prüfen</button></p><details class="quiz-solution"><summary>Lösung &amp; Erklärung</summary><p class="quiz-correct"><strong>Richtig:</strong> Weil er wegen der lokalen Suchstrategie prinzipbedingt im nächstgelegenen Minimum hängenbleibt</p><p class="quiz-explanation">Hill Climbing ist eine lokale Suchstrategie: Es folgt dem nächstgelegenen Minimum. Für multimodale Funktionen braucht man zusätzlich eine globale Suchstrategie — z. B. mehrere Startpunkte (Population).</p></details></li><li class="quiz-item" data-index="1"><p class="quiz-question">Welche Auswirkung hat eine zu kleine Schrittweite ε beim Steepest-Descent-Hill-Climbing?</p><ul class="quiz-options"><li><label><input type="radio" name="q01-03-bergsteigeralgorithmus-1" value="0">Das Minimum wird schneller und exakter gefunden</label></li><li><label><input type="radio" name="q01-03-bergsteigeralgorithmus-1" value="1">Das Ziel wird genauer erreicht, aber es werden sehr viele Iterationen dafür benötigt</label></li><li><label><input type="radio" name="q01-03-bergsteigeralgorithmus-1" value="2">Der Algorithmus springt über das Minimum hinaus</label></li><li><label><input type="radio" name="q01-03-bergsteigeralgorithmus-1" value="3">Die Schrittweite hat keinen Einfluss auf die Laufzeit</label></li></ul><p><button type="button" class="quiz-check">Prüfen</button></p><details class="quiz-solution"><summary>Lösung &amp; Erklärung</summary><p class="quiz-correct"><strong>Richtig:</strong> Das Ziel wird genauer erreicht, aber es werden sehr viele Iterationen dafür benötigt</p><p class="quiz-explanation">Kleine Schrittweiten liefern genauere Ergebnisse, brauchen aber viele Iterationen. Große Schrittweiten bringen schneller in die Nähe des Minimums, können aber darüber hinausspringen.</p></details></li><li class="quiz-item" data-index="2"><p class="quiz-question">Welches Problem multimodaler Funktionen löst die Idee der Population?</p><ul class="quiz-options"><li><label><input type="radio" name="q01-03-bergsteigeralgorithmus-2" value="0">Sie reduziert die Anzahl der nötigen Fitnessauswertungen</label></li><li><label><input type="radio" name="q01-03-bergsteigeralgorithmus-2" value="1">Mehrere, gleichmäßig über den Suchraum verteilte Startpunkte können auf verschiedene Gipfel (Minima) landen; am Ende wird das beste verglichen</label></li><li><label><input type="radio" name="q01-03-bergsteigeralgorithmus-2" value="2">Sie macht die Funktion differenzierbar</label></li><li><label><input type="radio" name="q01-03-bergsteigeralgorithmus-2" value="3">Sie entfernt alle lokalen Minima aus der Funktion</label></li></ul><p><button type="button" class="quiz-check">Prüfen</button></p><details class="quiz-solution"><summary>Lösung &amp; Erklärung</summary><p class="quiz-correct"><strong>Richtig:</strong> Mehrere, gleichmäßig über den Suchraum verteilte Startpunkte können auf verschiedene Gipfel (Minima) landen; am Ende wird das beste verglichen</p><p class="quiz-explanation">Mehrere Individuen, gleichmäßig über den Suchraum verteilt, arbeiten parallel an verschiedenen Startpunkten. Am Ende vergleicht man die Ergebnisse — so findet man auch das globale Minimum.</p></details></li><li class="quiz-item" data-index="3"><p class="quiz-question">Wie nennt man die Strategie, bei der man nur die unmittelbare Umgebung betrachtet (statt des ganzen Suchraums)? (ein Wort, beginnt mit 'lokal')</p><p><label>Ihre Antwort: <input type="text" class="quiz-text" data-pattern="^lokale(r?s?)(suchstrategie|suche)?$|^lokal$"></label></p><p><button type="button" class="quiz-check">Prüfen</button></p><details class="quiz-solution"><summary>Lösung &amp; Erklärung</summary><p class="quiz-correct"><strong>Richtig:</strong> ^lokale(r?s?)(suchstrategie|suche)?$|^lokal$</p><p class="quiz-explanation">Hill Climbing verfolgt eine lokale Suchstrategie: Es betrachtet nur, was sich direkt 'unter den Füßen' befindet, und nicht den gesamten Suchraum (global).</p></details></li></ol></section>
+</article>
+<nav class="pager" aria-label="Vor/Zurück"><a class="pager-prev" href="01-02-von-der-biologie-zu-ea.html">← 1.2 Von der biologischen Evolution zu evolutionären Algorithmen</a><a class="pager-next" href="01-04-grundprinzipien.html">1.4 Grundprinzipien evolutionärer Algorithmen →</a></nav>
+<footer class="page-footer">
+<p>Evolutionäre Algorithmen · SS 2027 · Prof. Dr.-Ing. Christian Lins — Lernplattform, rein statisch, ohne Server.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

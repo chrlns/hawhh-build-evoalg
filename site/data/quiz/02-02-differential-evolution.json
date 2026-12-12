@@ -1,0 +1,44 @@
+{
+  "lesson": "02-02-differential-evolution",
+  "items": [
+    {
+      "type": "single-choice",
+      "question": "Für welche Art von Kostenfunktionen arbeitet Differential Evolution besonders gut?",
+      "options": [
+        "Nur für lineare, differenzierbare Funktionen",
+        "Für nichtlineare und nicht-differenzierbare Kostenfunktionen",
+        "Nur für eindimensionale Probleme",
+        "Ausschließlich für kombinatorische Probleme"
+      ],
+      "correct": 1,
+      "explanation": "DE ist ein generischer genetischer Optimierungsalgorithmus, der besonders gut mit nichtlinearen und nicht-differenzierbaren Kostenfunktionen umgehen kann.",
+      "source": "materials/04_Skript/EvolAlgo/02_genetischeAlgorithmen.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "Was bewirkt der Gewichtungsfaktor F in der DE-Mutation v = x_r1 + F·(x_r2 − x_r3)?",
+      "options": [
+        "Er bestimmt die Populationsgröße",
+        "Er bestimmt, mit welchem Anteil die Differenz zweier Individuen in den mutierten Vektor eingeht (Schrittweite)",
+        "Er setzt die Mutationrate auf null",
+        "Er wählt die Eltern für die Rekombination nach Fitness aus"
+      ],
+      "correct": 1,
+      "explanation": "F ∈ (0,2] Gewichtungsfaktor/Schrittweite: Er steuert den Anteil der Differenz (x_r2 − x_r3) im mutierten Vektor — daher der Name 'Differential' Evolution.",
+      "source": "materials/04_Skript/EvolAlgo/02_genetischeAlgorithmen.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "Wie entscheidet DE im Selektionsschritt, ob ein Individuum die nächste Generation erreicht?",
+      "options": [
+        "Zufällig, unabhängig von der Fitness",
+        "Greedy: Der Testvektor u ersetzt x nur, wenn f(u) < f(x)",
+        "Nach der Crossover Rate CR",
+        "Immer das jüngste Individuum überlebt"
+      ],
+      "correct": 1,
+      "explanation": "DE vergleicht die Kosten von aktuellem Individuum und Testvektor; nur ein besseres u ersetzt x. Dadurch konvergiert DE sicher zu einer Lösung.",
+      "source": "materials/04_Skript/EvolAlgo/02_genetischeAlgorithmen.tex"
+    }
+  ]
+}

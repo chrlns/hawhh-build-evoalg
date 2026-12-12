@@ -1,0 +1,10 @@
+{
+  "id": "04-neuroevolution",
+  "title": "Neuroevolutionäre Algorithmen",
+  "description": "Künstliche neuronale Netze evolieren: Grundlagen der KNN, Gewichte-Training mit GA und der NEAT-Algorithmus für Topologie und Gewichte.",
+  "source": "materials/04_Skript/EvolAlgo/06_neuro.tex",
+  "lessons": [
+    { "slug": "04-01-grundlagen-knn", "title": "Grundlagen künstlicher neuronaler Netze" },
+    { "slug": "04-02-neat", "title": "NEAT — Neuroevolution of Augmenting Topologies" }
+  ]
+}

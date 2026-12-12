@@ -1,0 +1,161 @@
+{
+  "generated": "2026-12-12",
+  "notes": "Layout von materials/ bei diesem Lauf entdeckt; interne Struktur ist nicht fix und wird bei jedem Lauf neu ermittelt.",
+  "discovered_layout": [
+    "00_Literatur/09-3-2.pdf",
+    "00_Literatur/2015_Book_EvolutionäreAlgorithmen.pdf",
+    "00_Literatur/2304.01086.pdf",
+    "00_Literatur/3449726.3461432.pdf",
+    "00_Literatur/6811583.pdf",
+    "00_Literatur/978-3-662-68856-4.epub",
+    "00_Literatur/978-3-662-68856-4.pdf",
+    "00_Literatur/A Hypercube-Based Encoding for Evolving Large-Scale Neural Networ.pdf",
+    "00_Literatur/Barker 1958 - Simulation of genetic systems by automatic digital computers - Part III.pdf",
+    "00_Literatur/Barker 1958 - Simulation of genetic systems by automatic digital computers - Part IV.pdf",
+    "00_Literatur/Dan Simon - Evolutionary Optimization Algorithms.pdf",
+    "00_Literatur/Fraser 1957 - Simulation of genetic systems by automatic digital computers - Part I.pdf",
+    "00_Literatur/Fraser 1957 - Simulation of genetic systems by automatic digital computers - Part II.pdf",
+    "00_Literatur/Fraser 1960 - Simulation of genetic systems by automatic digital computers - Part VII.pdf",
+    "00_Literatur/Jenetics-manual-8.2.0.pdf",
+    "00_Literatur/Optimization of Chemical Processes-Chapter 6.pdf",
+    "00_Literatur/Russel Eberhart - PSO.pdf",
+    "00_Literatur/Schaffer_MO_VEGA_ICGA_1985.PDF",
+    "00_Literatur/ea2013_v10_pareto.pdf",
+    "00_Literatur/errata.pdf",
+    "00_Literatur/f091204b62ab5bb46825829fdedc66cd_MITESD_77S10_lec14.pdf",
+    "00_Literatur/hands-neuroevolution-python-performing-network.pdf",
+    "00_Literatur/linear-genetic-programming-2007.pdf",
+    "00_Literatur/poli08_fieldguide.pdf",
+    "00_Literatur/stanley.cec02.pdf",
+    "00_Literatur/stanley.ec02.pdf",
+    "01_Vorlesung/Alte Dateien/VL_EvoAlg_2_KomplexereEA.pptx",
+    "01_Vorlesung/Alte Dateien/VL_EvoAlg_2_KomplexereEA_SoSe23_ausbackup.pptx",
+    "01_Vorlesung/Alte Dateien/VL_EvoAlg_5_SpezielleOptimierungsprobleme.pptx",
+    "01_Vorlesung/LaTeX/EvoAlg_2_KomplexereEA-blx.bib",
+    "01_Vorlesung/LaTeX/EvoAlg_2_KomplexereEA.tex",
+    "01_Vorlesung/LaTeX/EvoAlg_5_SpezielleOptimierungsprobleme.tex",
+    "01_Vorlesung/LaTeX/EvoAlg_7_Theorie.tex",
+    "01_Vorlesung/LaTeX/evoalg.bib",
+    "01_Vorlesung/LaTeX/evoalg_bibertool.bib",
+    "01_Vorlesung/VL_EvoAlg_0_Syllabus.pptx",
+    "01_Vorlesung/VL_EvoAlg_1_EinfuehrungEA.pptx",
+    "01_Vorlesung/VL_EvoAlg_3_Neuroevolution.pptx",
+    "01_Vorlesung/VL_EvoAlg_4_GenetischeProgrammierung.pptx",
+    "01_Vorlesung/VL_EvoAlg_6_Anwendung.pptx",
+    "02_Praktikum/LaTeX/Lab01.tex",
+    "02_Praktikum/LaTeX/Lab02.tex",
+    "02_Praktikum/LaTeX/Lab03.tex",
+    "02_Praktikum/LaTeX/Lab04.tex",
+    "02_Praktikum/LaTeX/Lab05.tex",
+    "02_Praktikum/LaTeX/Lab06.tex",
+    "04_Skript/EvolAlgo/00_book.tex",
+    "04_Skript/EvolAlgo/00_vorwort.tex",
+    "04_Skript/EvolAlgo/01_einfuehrung.tex",
+    "04_Skript/EvolAlgo/02_genetischeAlgorithmen.tex",
+    "04_Skript/EvolAlgo/03_evolutionaereProgrammierung.tex",
+    "04_Skript/EvolAlgo/04_evolutionaereStrategien.tex",
+    "04_Skript/EvolAlgo/05_gp.tex",
+    "04_Skript/EvolAlgo/06_neuro.tex",
+    "04_Skript/EvolAlgo/07_weitereEA.tex",
+    "04_Skript/EvolAlgo/08_random.tex",
+    "04_Skript/EvolAlgo/09_spezielleOptimierung.tex",
+    "04_Skript/EvolAlgo/10_anwendung.tex",
+    "04_Skript/EvolAlgo/11_schluss.tex",
+    "04_Skript/EvolAlgo/acknowledgement.tex",
+    "04_Skript/EvolAlgo/appendix.tex",
+    "04_Skript/EvolAlgo/deckblatt.tex",
+    "04_Skript/EvolAlgo/dedication.tex",
+    "04_Skript/EvolAlgo/glossary.tex",
+    "04_Skript/EvolAlgo/hyphenation.tex",
+    "04_Skript/EvolAlgo/quellen/evoalg.bib",
+    "04_Skript/EvolAlgo/quellen/own.bib",
+    "05_Infos_fuer_Interessenten/Aushang/aushang.tex",
+    "06_Plots/ackley.gnu",
+    "06_Plots/ackley.png",
+    "06_Plots/fletcher-powel.gnu",
+    "06_Plots/fletcher_powell.png"
+  ],
+  "sources": {
+    "materials/04_Skript/EvolAlgo/00_vorwort.tex": {
+      "sha256": "152ea29cbcc496f56523406e22c2fc2e2a6f5870f363729fc69b068fbdb1e332",
+      "consumed": "2026-12-12"
+    },
+    "materials/04_Skript/EvolAlgo/01_einfuehrung.tex": {
+      "sha256": "767a58ad8f3a31e4a420e94c95d7332701ce2b83159863ed8acdc8c7d28b2d72",
+      "consumed": "2026-12-12"
+    },
+    "materials/04_Skript/EvolAlgo/02_genetischeAlgorithmen.tex": {
+      "sha256": "48302a7eca696af784e5f602817846bb12c849c5139ef880d51d6526aa66bf14",
+      "consumed": "2026-12-12"
+    },
+    "materials/04_Skript/EvolAlgo/03_evolutionaereProgrammierung.tex": {
+      "sha256": "7b6ef4bedb13c9a24fa95f84c95ba12c231a78aa5f3b2bedcdb72abf25fb0ebb",
+      "consumed": "2026-12-12"
+    },
+    "materials/04_Skript/EvolAlgo/04_evolutionaereStrategien.tex": {
+      "sha256": "d620449c8c0969147afddc5893eb472ef4f0729693fc14a80bff6fa46dc2cc93",
+      "consumed": "2026-12-12"
+    },
+    "materials/04_Skript/EvolAlgo/05_gp.tex": {
+      "sha256": "dc84e2d15149e7e6e3ea3ab560df07a66d530deb2ef8598ada5596bceab5e987",
+      "consumed": "2026-12-12"
+    },
+    "materials/04_Skript/EvolAlgo/06_neuro.tex": {
+      "sha256": "3694707a10cc2c6f7216a3badd342f403799137c6287a31f13a1acae4efe3589",
+      "consumed": "2026-12-12"
+    },
+    "materials/04_Skript/EvolAlgo/11_schluss.tex": {
+      "sha256": "0fff0d6b1271d3a519d287919cb8902ff72bf91fbe0fb5f480414f6af5550317",
+      "consumed": "2026-12-12"
+    },
+    "materials/04_Skript/EvolAlgo/appendix.tex": {
+      "sha256": "205799d22b6fb037dd45309f871839305a41f387c1dd3e05bae77b8d7725b473",
+      "consumed": "2026-12-12"
+    },
+    "materials/02_Praktikum/LaTeX/Lab01.tex": {
+      "sha256": "2ffdba7a1cc2800d8a673d485c9cf803b0d983a3807dc8c22d5e096fd575b273",
+      "consumed": "2026-12-12"
+    },
+    "materials/02_Praktikum/LaTeX/Lab02.tex": {
+      "sha256": "5d23d1700e31eb22cb1886e28f7a38a9ca29e3adf34685bf1d5f2c247983c272",
+      "consumed": "2026-12-12"
+    },
+    "materials/02_Praktikum/LaTeX/Lab03.tex": {
+      "sha256": "2141e2ea47d286e9e59ec661750757d51699154dff32d7a71cc11582b8101f44",
+      "consumed": "2026-12-12"
+    },
+    "materials/02_Praktikum/LaTeX/Lab04.tex": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "consumed": "2026-12-12"
+    },
+    "materials/02_Praktikum/LaTeX/Lab05.tex": {
+      "sha256": "78c9cdb11026dba78364f207c7585c6c92d2bcabe7607913ccf177e3d3158269",
+      "consumed": "2026-12-12"
+    },
+    "materials/02_Praktikum/LaTeX/Lab06.tex": {
+      "sha256": "ca29a9a658d3df620acfa2d7d0dac5772efc8ee7529ecbc397b9fe5f23c972c1",
+      "consumed": "2026-12-12"
+    },
+    "materials/05_Infos_fuer_Interessenten/Aushang/aushang.tex": {
+      "sha256": "762c00f13b0b6f2744d855aabc9f9bf93e45dcfb4a186cd9027d99d54fc4f0ef",
+      "consumed": "2026-12-12"
+    },
+    "materials/06_Plots/ackley.png": {
+      "sha256": "9e10c02fef5955ba774c64f02745e8cab08676f7f3cab486b30804d6e87d91b3",
+      "consumed": "2026-12-12"
+    },
+    "materials/06_Plots/ackley.gnu": {
+      "sha256": "37fbb4e4a366ee8d812317a7fbfa1308efda44668a98396e597011e76d495fb2",
+      "consumed": "2026-12-12"
+    },
+    "materials/06_Plots/fletcher_powell.png": {
+      "sha256": "c0ea511c985e0aee49e40e9aab774132552e3f021440124d16cb8e763e8c0220",
+      "consumed": "2026-12-12"
+    },
+    "materials/06_Plots/fletcher-powel.gnu": {
+      "sha256": "1861c9774353c302aaad71471c6ec3ed1b5537872d81af1b03a11a664f49217e",
+      "consumed": "2026-12-12"
+    }
+  },
+  "unused_sources_note": "00_Literatur/*.pdf/epub nicht verarbeitet (PDF-Extraktion nicht zuverlässig möglich); 01_Vorlesung PPTX/Tex noch nicht in Lektionen umgesetzt; Skript-Kapitel 4,5,7-10 sind im Material Platzhalter (TODO)."
+}

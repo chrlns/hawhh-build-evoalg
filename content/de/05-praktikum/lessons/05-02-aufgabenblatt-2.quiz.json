@@ -1,0 +1,38 @@
+{
+  "lesson": "05-02-aufgabenblatt-2",
+  "items": [
+    {
+      "type": "single-choice",
+      "question": "Warum wird für das Fitting der Beschleunigungsmesswerte die zweimal abgeleitete Sinusfunktion verwendet?",
+      "options": [
+        "Weil die gemessenen Werte Beschleunigungen und keine Positionsänderungen sind",
+        "Weil sie einfacher zu implementieren ist",
+        "Weil die erste Ableitung nicht periodisch ist",
+        "Weil DE nur cosine-förmige Funktionen optimieren kann"
+      ],
+      "correct": 0,
+      "explanation": "Die Messwerte stellen Beschleunigungswerte dar; die Modellfunktion muss daher die zweimal abgeleitete Sinusfunktion f(t) = −A·ω²·sin(ω·t + ρ) sein.",
+      "source": "materials/02_Praktikum/LaTeX/Lab02.tex"
+    },
+    {
+      "type": "text",
+      "question": "Welche Konstante muss von der Spalte Acc.Abs abgezogen werden, um die Erdbeschleunigung herauszurechnen? (Zahl in m/s², mit oder ohne Vorzeichen)",
+      "answer_pattern": "^(−|-)?)9[.,]81$",
+      "explanation": "Die Absolutbeschleunigung enthält die Erdbeschleunigung; diese sollte mit −9.81 m/s² subtrahiert werden.",
+      "source": "materials/02_Praktikum/LaTeX/Lab02.tex"
+    },
+    {
+      "type": "multiple-choice",
+      "question": "Welche Hyperparameter werden in dieser Aufgabe für den DE ausdrücklich zum Experimentieren empfohlen?",
+      "options": [
+        "Variante des DE",
+        "Populationsgröße",
+        "F und CR",
+        "Lernrate des Backpropagation-Algorithmus"
+      ],
+      "correct": [0, 1, 2],
+      "explanation": "Genannt werden DE-Variante, Populationsgröße sowie F und CR. Backpropagation gehört nicht zu DE.",
+      "source": "materials/02_Praktikum/LaTeX/Lab02.tex"
+    }
+  ]
+}

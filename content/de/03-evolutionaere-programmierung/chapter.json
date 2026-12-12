@@ -1,0 +1,9 @@
+{
+  "id": "03-evolutionaere-programmierung",
+  "title": "Evolutionäre Programmierung",
+  "description": "Grundlagen endlicher Automaten als Modell für die Kodierung in der evolutionären Programmierung.",
+  "source": "materials/04_Skript/EvolAlgo/03_evolutionaereProgrammierung.tex",
+  "lessons": [
+    { "slug": "03-01-endliche-automaten", "title": "Endliche Automaten" }
+  ]
+}

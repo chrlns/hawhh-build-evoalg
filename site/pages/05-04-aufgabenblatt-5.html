@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5.4 Aufgabenblatt 5 — Mehrziel-Optimierung — Evolutionäre Algorithmen</title>
+<meta name="description" content="Die Aufgabenblätter des Praktikums: Hill Climbing und Jenetics, Differential Evolution mit Messwerten, NEAT-Agenten, Mehrziel-Optimierung und Koevolution. Die Blätter bauen teilweise aufeinander auf — programmieren Sie sorgfältig und wiederverwendbar.">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script id="manifest-data" type="application/json">{"module": {"id": "evo-algorithms", "title": {"de": "Evolutionäre Algorithmen", "en": "Evolutionary Algorithms"}, "semester": "SS 2027"}, "language": "de", "chapters": [{"id": "01-einfuehrung", "title": "Einführung in evolutionäre Algorithmen", "lessons": ["01-01-entstehung-der-arten", "01-02-von-der-biologie-zu-ea", "01-03-bergsteigeralgorithmus", "01-04-grundprinzipien"]}, {"id": "02-genetische-algorithmen", "title": "Genetische Algorithmen", "lessons": ["02-01-genetischer-algorithmus", "02-02-differential-evolution"]}, {"id": "03-evolutionaere-programmierung", "title": "Evolutionäre Programmierung", "lessons": ["03-01-endliche-automaten"]}, {"id": "04-neuroevolution", "title": "Neuroevolutionäre Algorithmen", "lessons": ["04-01-grundlagen-knn", "04-02-neat"]}, {"id": "05-praktikum", "title": "Praktikum", "lessons": ["05-01-aufgabenblatt-1", "05-02-aufgabenblatt-2", "05-03-aufgabenblatt-3", "05-04-aufgabenblatt-5", "05-05-aufgabenblatt-6"]}], "lessons": [{"chapter": 1, "chapter_id": "01-einfuehrung", "chapter_title": "Einführung in evolutionäre Algorithmen", "number": "1.1", "slug": "01-01-entstehung-der-arten", "title": "Von der Entstehung der Arten"}, {"chapter": 1, "chapter_id": "01-einfuehrung", "chapter_title": "Einführung in evolutionäre Algorithmen", "number": "1.2", "slug": "01-02-von-der-biologie-zu-ea", "title": "Von der biologischen Evolution zu evolutionären Algorithmen"}, {"chapter": 1, "chapter_id": "01-einfuehrung", "chapter_title": "Einführung in evolutionäre Algorithmen", "number": "1.3", "slug": "01-03-bergsteigeralgorithmus", "title": "Der Bergsteigeralgorithmus"}, {"chapter": 1, "chapter_id": "01-einfuehrung", "chapter_title": "Einführung in evolutionäre Algorithmen", "number": "1.4", "slug": "01-04-grundprinzipien", "title": "Grundprinzipien evolutionärer Algorithmen"}, {"chapter": 2, "chapter_id": "02-genetische-algorithmen", "chapter_title": "Genetische Algorithmen", "number": "2.1", "slug": "02-01-genetischer-algorithmus", "title": "Der genetische Algorithmus"}, {"chapter": 2, "chapter_id": "02-genetische-algorithmen", "chapter_title": "Genetische Algorithmen", "number": "2.2", "slug": "02-02-differential-evolution", "title": "Differential Evolution"}, {"chapter": 3, "chapter_id": "03-evolutionaere-programmierung", "chapter_title": "Evolutionäre Programmierung", "number": "3.1", "slug": "03-01-endliche-automaten", "title": "Endliche Automaten"}, {"chapter": 4, "chapter_id": "04-neuroevolution", "chapter_title": "Neuroevolutionäre Algorithmen", "number": "4.1", "slug": "04-01-grundlagen-knn", "title": "Grundlagen künstlicher neuronaler Netze"}, {"chapter": 4, "chapter_id": "04-neuroevolution", "chapter_title": "Neuroevolutionäre Algorithmen", "number": "4.2", "slug": "04-02-neat", "title": "NEAT — Neuroevolution of Augmenting Topologies"}, {"chapter": 5, "chapter_id": "05-praktikum", "chapter_title": "Praktikum", "number": "5.1", "slug": "05-01-aufgabenblatt-1", "title": "Aufgabenblatt 1 — Hill Climbing und Jenetics"}, {"chapter": 5, "chapter_id": "05-praktikum", "chapter_title": "Praktikum", "number": "5.2", "slug": "05-02-aufgabenblatt-2", "title": "Aufgabenblatt 2 — Differential Evolution und Funktionsanpassung"}, {"chapter": 5, "chapter_id": "05-praktikum", "chapter_title": "Praktikum", "number": "5.3", "slug": "05-03-aufgabenblatt-3", "title": "Aufgabenblatt 3 — Einen Agenten mit NEAT trainieren"}, {"chapter": 5, "chapter_id": "05-praktikum", "chapter_title": "Praktikum", "number": "5.4", "slug": "05-04-aufgabenblatt-5", "title": "Aufgabenblatt 5 — Mehrziel-Optimierung"}, {"chapter": 5, "chapter_id": "05-praktikum", "chapter_title": "Praktikum", "number": "5.5", "slug": "05-05-aufgabenblatt-6", "title": "Aufgabenblatt 6 — Koevolution für robuste Klassifikatoren"}]}</script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+<button type="button" class="nav-toggle" aria-label="Navigation ein-/ausblenden">☰</button>
+<div class="layout">
+<nav class="sidebar" aria-label="Kapitelnavigation">
+<p class="sidebar-module"><a href="../index.html">Evolutionäre Algorithmen</a><br><span class="sidebar-semester">SS 2027</span></p>
+<p class="progress-indicator" data-progress>– von – Lektionen besucht</p>
+<p class="sidebar-chapter"><a href="#kap-01-einfuehrung">1. Einführung in evolutionäre Algorithmen</a></p>
+<ul class="sidebar-lessons" id="kap-01-einfuehrung">
+<li><a href="../pages/01-01-entstehung-der-arten.html">1.1 Von der Entstehung der Arten</a></li>
+<li><a href="../pages/01-02-von-der-biologie-zu-ea.html">1.2 Von der biologischen Evolution zu evolutionären Algorithmen</a></li>
+<li><a href="../pages/01-03-bergsteigeralgorithmus.html">1.3 Der Bergsteigeralgorithmus</a></li>
+<li><a href="../pages/01-04-grundprinzipien.html">1.4 Grundprinzipien evolutionärer Algorithmen</a></li>
+</ul>
+<p class="sidebar-chapter"><a href="#kap-02-genetische-algorithmen">2. Genetische Algorithmen</a></p>
+<ul class="sidebar-lessons" id="kap-02-genetische-algorithmen">
+<li><a href="../pages/02-01-genetischer-algorithmus.html">2.1 Der genetische Algorithmus</a></li>
+<li><a href="../pages/02-02-differential-evolution.html">2.2 Differential Evolution</a></li>
+</ul>
+<p class="sidebar-chapter"><a href="#kap-03-evolutionaere-programmierung">3. Evolutionäre Programmierung</a></p>
+<ul class="sidebar-lessons" id="kap-03-evolutionaere-programmierung">
+<li><a href="../pages/03-01-endliche-automaten.html">3.1 Endliche Automaten</a></li>
+</ul>
+<p class="sidebar-chapter"><a href="#kap-04-neuroevolution">4. Neuroevolutionäre Algorithmen</a></p>
+<ul class="sidebar-lessons" id="kap-04-neuroevolution">
+<li><a href="../pages/04-01-grundlagen-knn.html">4.1 Grundlagen künstlicher neuronaler Netze</a></li>
+<li><a href="../pages/04-02-neat.html">4.2 NEAT — Neuroevolution of Augmenting Topologies</a></li>
+</ul>
+<p class="sidebar-chapter"><a href="#kap-05-praktikum">5. Praktikum</a></p>
+<ul class="sidebar-lessons" id="kap-05-praktikum">
+<li><a href="../pages/05-01-aufgabenblatt-1.html">5.1 Aufgabenblatt 1 — Hill Climbing und Jenetics</a></li>
+<li><a href="../pages/05-02-aufgabenblatt-2.html">5.2 Aufgabenblatt 2 — Differential Evolution und Funktionsanpassung</a></li>
+<li><a href="../pages/05-03-aufgabenblatt-3.html">5.3 Aufgabenblatt 3 — Einen Agenten mit NEAT trainieren</a></li>
+<li class="active"><a href="../pages/05-04-aufgabenblatt-5.html">5.4 Aufgabenblatt 5 — Mehrziel-Optimierung</a></li>
+<li><a href="../pages/05-05-aufgabenblatt-6.html">5.5 Aufgabenblatt 6 — Koevolution für robuste Klassifikatoren</a></li>
+</ul>
+</nav>
+<main class="content" id="inhalt">
+<nav class="breadcrumb" aria-label="Brotkrumen"><a href="../index.html">Evolutionäre Algorithmen</a> <span aria-hidden="true">›</span> Praktikum <span aria-hidden="true">›</span> <span aria-current="page">5.4 Aufgabenblatt 5 — Mehrziel-Optimierung</span></nav>
+<article>
+<h1>5.4 Aufgabenblatt 5 — Mehrziel-Optimierung</h1>
+<p><strong>Lernziele</strong></p>
+<ul><li>Mehrziel-Optimierungsprobleme (Multi-Objective Problems, MOPs) kennenlernen.</li><li>Mit der Python-Bibliothek Pymoo Mehrziel-Optimierung mit evolutionären Algorithmen durchführen.</li><li>Pareto-Fronten plotten und mit bekannten Lösungen vergleichen.</li></ul>
+<h2>Die Testprobleme</h2>
+<h3>Schaffers Problem</h3>
+<p>Schaffers Problem besteht aus <strong>zwei zu minimierenden Zielfunktionen</strong> mit einer Variablen <code>x ∈ [−10, 10]</code>:</p>
+<pre><code>min f₁(x) = x²
+min f₂(x) = (x − 2)²</code></pre>
+<p>Die beiden Ziele kontrahieren: Kleineres x verbessert f₁, verschlechtert aber f₂.</p>
+<h3>Tanakas Problem</h3>
+<p>Tanakas Problem ist etwas komplizierter: zwei Zielfunktionen mit <strong>Randbedingungen</strong>, die minimiert werden sollen:</p>
+<pre><code>min f₁(x₁, x₂) = x₁
+min f₂(x₁, x₂) = x₂</code></pre>
+<p>mit den Randbedingungen <code>C₁</code> und <code>C₂</code> und <code>x₁, x₂ ∈ [0, π]</code>:</p>
+<pre><code>C₁(x₁, x₂):  x₁² + x₂² − 1 − 0.1 · cos(16 · arctan(x₁/x₂)) ≥ 0
+C₂(x₁, x₂):  (x₁ − 0.5)² + (x₂ − 0.5)² ≤ 0.5</code></pre>
+<h2>Aufgaben</h2>
+<h3>1. Bibliothek</h3>
+<p>Es ist aufwändig und fehlerträchtig, einen EA für die Mehrzieloptimierung selbst zu implementieren — auch wenn das das Verständnis fördert. Empfohlen wird die Python-Bibliothek <strong>Pymoo</strong> (pymoo.org). Tanakas Problem ist bereits in Pymoo integriert, Schaffers Problem können Sie selbst hinzufügen.</p>
+<h3>2. Plotten der Funktionen</h3>
+<p>Stellen Sie beide Funktionen in separaten Plots grafisch dar und beziehen Sie die Nebenbedingungen mit ein. Pymoo bietet dafür entsprechende Funktionen.</p>
+<h3>3. Optimierung und Vergleich der Algorithmen</h3>
+<p>Nutzen Sie eine Auswahl der in Pymoo integrierten EA-basierten Algorithmen, um Lösungen für die Testprobleme zu finden. Verwenden Sie nicht nur die Standard-Algorithmen GA und DE, sondern auch <strong>spezielle Algorithmen für die Mehrzieloptimierung</strong>. Experimentieren Sie gerne mit den Parametern.</p>
+<h3>4. Population und Pareto-Front plotten</h3>
+<p>Ergänzen Sie die Visualisierung der Population nach der Optimierung. <strong>Kann man die Pareto-Front erkennen?</strong> Pymoo bietet Funktionen zum Plotten der bekannten Pareto-Front einiger Testfunktionen — plotten Sie aber bitte die Ergebnisse Ihrer <strong>eigenen</strong> Optimierung.</p>
+<section class="quiz" data-quiz="05-04-aufgabenblatt-5"><h2>Überprüfe dein Verständnis</h2><script type="application/json" class="quiz-data">{"lesson": "05-04-aufgabenblatt-5", "items": [{"type": "single-choice", "question": "Wodurch unterscheidet sich ein Mehrziel-Optimierungsproblem (MOP) von einem einzelnen Optimierungsproblem?", "options": ["Es gibt mehrere Variablen statt einer", "Es gibt mehrere (oft gegenläufige) Zielfunktionen, die gleichzeitig minimiert bzw. maximiert werden", "Es gibt mehrere Algorithmen", "Es gibt keine Nebenbedingungen"], "correct": 1, "explanation": "Bei MOPs gibt es mehrere Zielfunktionen (z. B. Schaffer: f₁ = x², f₂ = (x−2)²), die oft gegenläufig sind — es gibt keine einzelne optimale Lösung, sondern eine Pareto-Front.", "source": "materials/02_Praktikum/LaTeX/Lab05.tex"}, {"type": "single-choice", "question": "Welche Python-Bibliothek wird für die Mehrziel-Optimierung empfohlen?", "options": ["Pymoo", "Matplotlib", "NumPy", "Jenetics"], "correct": 0, "explanation": "Pymoo (pymoo.org) ist die empfohlene Bibliothek; Tanakas Problem ist dort bereits integriert.", "source": "materials/02_Praktikum/LaTeX/Lab05.tex"}, {"type": "single-choice", "question": "Was soll bei der Auswertung der eigenen Optimierung geplottet und beurteilt werden?", "options": ["Nur die Fitness des besten Individuums", "Die Population nach der Optimierung und die gefundene Pareto-Front im Vergleich zur bekannten Pareto-Front", "Nur die Laufzeit der Algorithmen", "Die Histogramme der Zufallszahlen"], "correct": 1, "explanation": "Die Aufgabe ist, Population und gefundene Pareto-Front zu visualisieren und zu prüfen, ob die Pareto-Front erkannt wird — abgeglichen mit der bekannten Front.", "source": "materials/02_Praktikum/LaTeX/Lab05.tex"}]}</script><noscript><p class="quiz-noscript">JavaScript ist deaktiviert: Die Lösungen sind unten direkt einsehbar. Fortschritt und sofortige Rückmeldung werden ohne JavaScript nicht gespeichert.</p></noscript><div class="quiz-score" hidden></div><ol class="quiz-list"><li class="quiz-item" data-index="0"><p class="quiz-question">Wodurch unterscheidet sich ein Mehrziel-Optimierungsproblem (MOP) von einem einzelnen Optimierungsproblem?</p><ul class="quiz-options"><li><label><input type="radio" name="q05-04-aufgabenblatt-5-0" value="0">Es gibt mehrere Variablen statt einer</label></li><li><label><input type="radio" name="q05-04-aufgabenblatt-5-0" value="1">Es gibt mehrere (oft gegenläufige) Zielfunktionen, die gleichzeitig minimiert bzw. maximiert werden</label></li><li><label><input type="radio" name="q05-04-aufgabenblatt-5-0" value="2">Es gibt mehrere Algorithmen</label></li><li><label><input type="radio" name="q05-04-aufgabenblatt-5-0" value="3">Es gibt keine Nebenbedingungen</label></li></ul><p><button type="button" class="quiz-check">Prüfen</button></p><details class="quiz-solution"><summary>Lösung &amp; Erklärung</summary><p class="quiz-correct"><strong>Richtig:</strong> Es gibt mehrere (oft gegenläufige) Zielfunktionen, die gleichzeitig minimiert bzw. maximiert werden</p><p class="quiz-explanation">Bei MOPs gibt es mehrere Zielfunktionen (z. B. Schaffer: f₁ = x², f₂ = (x−2)²), die oft gegenläufig sind — es gibt keine einzelne optimale Lösung, sondern eine Pareto-Front.</p></details></li><li class="quiz-item" data-index="1"><p class="quiz-question">Welche Python-Bibliothek wird für die Mehrziel-Optimierung empfohlen?</p><ul class="quiz-options"><li><label><input type="radio" name="q05-04-aufgabenblatt-5-1" value="0">Pymoo</label></li><li><label><input type="radio" name="q05-04-aufgabenblatt-5-1" value="1">Matplotlib</label></li><li><label><input type="radio" name="q05-04-aufgabenblatt-5-1" value="2">NumPy</label></li><li><label><input type="radio" name="q05-04-aufgabenblatt-5-1" value="3">Jenetics</label></li></ul><p><button type="button" class="quiz-check">Prüfen</button></p><details class="quiz-solution"><summary>Lösung &amp; Erklärung</summary><p class="quiz-correct"><strong>Richtig:</strong> Pymoo</p><p class="quiz-explanation">Pymoo (pymoo.org) ist die empfohlene Bibliothek; Tanakas Problem ist dort bereits integriert.</p></details></li><li class="quiz-item" data-index="2"><p class="quiz-question">Was soll bei der Auswertung der eigenen Optimierung geplottet und beurteilt werden?</p><ul class="quiz-options"><li><label><input type="radio" name="q05-04-aufgabenblatt-5-2" value="0">Nur die Fitness des besten Individuums</label></li><li><label><input type="radio" name="q05-04-aufgabenblatt-5-2" value="1">Die Population nach der Optimierung und die gefundene Pareto-Front im Vergleich zur bekannten Pareto-Front</label></li><li><label><input type="radio" name="q05-04-aufgabenblatt-5-2" value="2">Nur die Laufzeit der Algorithmen</label></li><li><label><input type="radio" name="q05-04-aufgabenblatt-5-2" value="3">Die Histogramme der Zufallszahlen</label></li></ul><p><button type="button" class="quiz-check">Prüfen</button></p><details class="quiz-solution"><summary>Lösung &amp; Erklärung</summary><p class="quiz-correct"><strong>Richtig:</strong> Die Population nach der Optimierung und die gefundene Pareto-Front im Vergleich zur bekannten Pareto-Front</p><p class="quiz-explanation">Die Aufgabe ist, Population und gefundene Pareto-Front zu visualisieren und zu prüfen, ob die Pareto-Front erkannt wird — abgeglichen mit der bekannten Front.</p></details></li></ol></section>
+</article>
+<nav class="pager" aria-label="Vor/Zurück"><a class="pager-prev" href="05-03-aufgabenblatt-3.html">← 5.3 Aufgabenblatt 3 — Einen Agenten mit NEAT trainieren</a><a class="pager-next" href="05-05-aufgabenblatt-6.html">5.5 Aufgabenblatt 6 — Koevolution für robuste Klassifikatoren →</a></nav>
+<footer class="page-footer">
+<p>Evolutionäre Algorithmen · SS 2027 · Prof. Dr.-Ing. Christian Lins — Lernplattform, rein statisch, ohne Server.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

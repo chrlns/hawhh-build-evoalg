@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5.1 Aufgabenblatt 1 — Hill Climbing und Jenetics — Evolutionäre Algorithmen</title>
+<meta name="description" content="Die Aufgabenblätter des Praktikums: Hill Climbing und Jenetics, Differential Evolution mit Messwerten, NEAT-Agenten, Mehrziel-Optimierung und Koevolution. Die Blätter bauen teilweise aufeinander auf — programmieren Sie sorgfältig und wiederverwendbar.">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script id="manifest-data" type="application/json">{"module": {"id": "evo-algorithms", "title": {"de": "Evolutionäre Algorithmen", "en": "Evolutionary Algorithms"}, "semester": "SS 2027"}, "language": "de", "chapters": [{"id": "01-einfuehrung", "title": "Einführung in evolutionäre Algorithmen", "lessons": ["01-01-entstehung-der-arten", "01-02-von-der-biologie-zu-ea", "01-03-bergsteigeralgorithmus", "01-04-grundprinzipien"]}, {"id": "02-genetische-algorithmen", "title": "Genetische Algorithmen", "lessons": ["02-01-genetischer-algorithmus", "02-02-differential-evolution"]}, {"id": "03-evolutionaere-programmierung", "title": "Evolutionäre Programmierung", "lessons": ["03-01-endliche-automaten"]}, {"id": "04-neuroevolution", "title": "Neuroevolutionäre Algorithmen", "lessons": ["04-01-grundlagen-knn", "04-02-neat"]}, {"id": "05-praktikum", "title": "Praktikum", "lessons": ["05-01-aufgabenblatt-1", "05-02-aufgabenblatt-2", "05-03-aufgabenblatt-3", "05-04-aufgabenblatt-5", "05-05-aufgabenblatt-6"]}], "lessons": [{"chapter": 1, "chapter_id": "01-einfuehrung", "chapter_title": "Einführung in evolutionäre Algorithmen", "number": "1.1", "slug": "01-01-entstehung-der-arten", "title": "Von der Entstehung der Arten"}, {"chapter": 1, "chapter_id": "01-einfuehrung", "chapter_title": "Einführung in evolutionäre Algorithmen", "number": "1.2", "slug": "01-02-von-der-biologie-zu-ea", "title": "Von der biologischen Evolution zu evolutionären Algorithmen"}, {"chapter": 1, "chapter_id": "01-einfuehrung", "chapter_title": "Einführung in evolutionäre Algorithmen", "number": "1.3", "slug": "01-03-bergsteigeralgorithmus", "title": "Der Bergsteigeralgorithmus"}, {"chapter": 1, "chapter_id": "01-einfuehrung", "chapter_title": "Einführung in evolutionäre Algorithmen", "number": "1.4", "slug": "01-04-grundprinzipien", "title": "Grundprinzipien evolutionärer Algorithmen"}, {"chapter": 2, "chapter_id": "02-genetische-algorithmen", "chapter_title": "Genetische Algorithmen", "number": "2.1", "slug": "02-01-genetischer-algorithmus", "title": "Der genetische Algorithmus"}, {"chapter": 2, "chapter_id": "02-genetische-algorithmen", "chapter_title": "Genetische Algorithmen", "number": "2.2", "slug": "02-02-differential-evolution", "title": "Differential Evolution"}, {"chapter": 3, "chapter_id": "03-evolutionaere-programmierung", "chapter_title": "Evolutionäre Programmierung", "number": "3.1", "slug": "03-01-endliche-automaten", "title": "Endliche Automaten"}, {"chapter": 4, "chapter_id": "04-neuroevolution", "chapter_title": "Neuroevolutionäre Algorithmen", "number": "4.1", "slug": "04-01-grundlagen-knn", "title": "Grundlagen künstlicher neuronaler Netze"}, {"chapter": 4, "chapter_id": "04-neuroevolution", "chapter_title": "Neuroevolutionäre Algorithmen", "number": "4.2", "slug": "04-02-neat", "title": "NEAT — Neuroevolution of Augmenting Topologies"}, {"chapter": 5, "chapter_id": "05-praktikum", "chapter_title": "Praktikum", "number": "5.1", "slug": "05-01-aufgabenblatt-1", "title": "Aufgabenblatt 1 — Hill Climbing und Jenetics"}, {"chapter": 5, "chapter_id": "05-praktikum", "chapter_title": "Praktikum", "number": "5.2", "slug": "05-02-aufgabenblatt-2", "title": "Aufgabenblatt 2 — Differential Evolution und Funktionsanpassung"}, {"chapter": 5, "chapter_id": "05-praktikum", "chapter_title": "Praktikum", "number": "5.3", "slug": "05-03-aufgabenblatt-3", "title": "Aufgabenblatt 3 — Einen Agenten mit NEAT trainieren"}, {"chapter": 5, "chapter_id": "05-praktikum", "chapter_title": "Praktikum", "number": "5.4", "slug": "05-04-aufgabenblatt-5", "title": "Aufgabenblatt 5 — Mehrziel-Optimierung"}, {"chapter": 5, "chapter_id": "05-praktikum", "chapter_title": "Praktikum", "number": "5.5", "slug": "05-05-aufgabenblatt-6", "title": "Aufgabenblatt 6 — Koevolution für robuste Klassifikatoren"}]}</script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+<button type="button" class="nav-toggle" aria-label="Navigation ein-/ausblenden">☰</button>
+<div class="layout">
+<nav class="sidebar" aria-label="Kapitelnavigation">
+<p class="sidebar-module"><a href="../index.html">Evolutionäre Algorithmen</a><br><span class="sidebar-semester">SS 2027</span></p>
+<p class="progress-indicator" data-progress>– von – Lektionen besucht</p>
+<p class="sidebar-chapter"><a href="#kap-01-einfuehrung">1. Einführung in evolutionäre Algorithmen</a></p>
+<ul class="sidebar-lessons" id="kap-01-einfuehrung">
+<li><a href="../pages/01-01-entstehung-der-arten.html">1.1 Von der Entstehung der Arten</a></li>
+<li><a href="../pages/01-02-von-der-biologie-zu-ea.html">1.2 Von der biologischen Evolution zu evolutionären Algorithmen</a></li>
+<li><a href="../pages/01-03-bergsteigeralgorithmus.html">1.3 Der Bergsteigeralgorithmus</a></li>
+<li><a href="../pages/01-04-grundprinzipien.html">1.4 Grundprinzipien evolutionärer Algorithmen</a></li>
+</ul>
+<p class="sidebar-chapter"><a href="#kap-02-genetische-algorithmen">2. Genetische Algorithmen</a></p>
+<ul class="sidebar-lessons" id="kap-02-genetische-algorithmen">
+<li><a href="../pages/02-01-genetischer-algorithmus.html">2.1 Der genetische Algorithmus</a></li>
+<li><a href="../pages/02-02-differential-evolution.html">2.2 Differential Evolution</a></li>
+</ul>
+<p class="sidebar-chapter"><a href="#kap-03-evolutionaere-programmierung">3. Evolutionäre Programmierung</a></p>
+<ul class="sidebar-lessons" id="kap-03-evolutionaere-programmierung">
+<li><a href="../pages/03-01-endliche-automaten.html">3.1 Endliche Automaten</a></li>
+</ul>
+<p class="sidebar-chapter"><a href="#kap-04-neuroevolution">4. Neuroevolutionäre Algorithmen</a></p>
+<ul class="sidebar-lessons" id="kap-04-neuroevolution">
+<li><a href="../pages/04-01-grundlagen-knn.html">4.1 Grundlagen künstlicher neuronaler Netze</a></li>
+<li><a href="../pages/04-02-neat.html">4.2 NEAT — Neuroevolution of Augmenting Topologies</a></li>
+</ul>
+<p class="sidebar-chapter"><a href="#kap-05-praktikum">5. Praktikum</a></p>
+<ul class="sidebar-lessons" id="kap-05-praktikum">
+<li class="active"><a href="../pages/05-01-aufgabenblatt-1.html">5.1 Aufgabenblatt 1 — Hill Climbing und Jenetics</a></li>
+<li><a href="../pages/05-02-aufgabenblatt-2.html">5.2 Aufgabenblatt 2 — Differential Evolution und Funktionsanpassung</a></li>
+<li><a href="../pages/05-03-aufgabenblatt-3.html">5.3 Aufgabenblatt 3 — Einen Agenten mit NEAT trainieren</a></li>
+<li><a href="../pages/05-04-aufgabenblatt-5.html">5.4 Aufgabenblatt 5 — Mehrziel-Optimierung</a></li>
+<li><a href="../pages/05-05-aufgabenblatt-6.html">5.5 Aufgabenblatt 6 — Koevolution für robuste Klassifikatoren</a></li>
+</ul>
+</nav>
+<main class="content" id="inhalt">
+<nav class="breadcrumb" aria-label="Brotkrumen"><a href="../index.html">Evolutionäre Algorithmen</a> <span aria-hidden="true">›</span> Praktikum <span aria-hidden="true">›</span> <span aria-current="page">5.1 Aufgabenblatt 1 — Hill Climbing und Jenetics</span></nav>
+<article>
+<h1>5.1 Aufgabenblatt 1 — Hill Climbing und Jenetics</h1>
+<p>Es gibt insgesamt <strong>sechs Aufgabenblätter</strong> für das Praktikum im Modul <em>Evolutionäre Algorithmen</em>, die teilweise aufeinander aufbauen. Es ist daher (eigentlich immer) sinnvoll, Ihre Programme sorgfältig und gut strukturiert zu erstellen, sodass Sie sie in den nachfolgenden Aufgabenblättern wiederverwenden können.</p>
+<aside class="note"><p class="note-title">Hinweis</p><p>Aufgabenblatt 4 ist im Material derzeit leer (Platzhalter) und daher auf dieser Seite nicht enthalten.</p></aside>
+<h2>Aufgabenblatt 1 — Hill Climbing und Jenetics</h2>
+<p><strong>Lernziele</strong></p>
+<ul><li>Eine Variante des Hill-Climbing-Algorithmus implementieren.</li><li>Ein Problem mit dem Hill-Climbing-Algorithmus lösen und die Ergebnisse analysieren.</li><li>Das Framework Jenetics für das Implementieren evolutionärer Algorithmen einrichten und kennenlernen.</li><li>Den genetischen Algorithmus (GA) mit Jenetics verwenden und die Ergebnisse analysieren.</li></ul>
+<p><strong>Literaturhinweis:</strong> Kapitel 2.6 „Hill Climbing" aus Simon, <em>Evolutionary Optimization Algorithms</em>.</p>
+<h3>Aufgabe 1: Algorithmus implementieren</h3>
+<p>Implementieren Sie den Hill-Climbing-Algorithmus in einer Programmiersprache Ihrer Wahl (vorzugsweise Java — dann können Sie die zweite Aufgabe gleich ergänzen), wie Sie ihn in der Vorlesung kennengelernt haben. Alternativ können Sie auch eine Variante aus Simons Buch implementieren.</p>
+<h3>Aufgabe 1b: 2D-Sphere-Funktion</h3>
+<p>Als ersten Test implementieren Sie die 2D-Sphere-Funktion und finden Sie ihr Minimum mit dem Hill-Climbing-Algorithmus:</p>
+<pre><code>f(x) = Σ (i=1..d) x_i²,   x_i ∈ [−5.12, 5.12]</code></pre>
+<p>Die Funktion ist vergleichsweise einfach, da sie nur <strong>ein globales Minimum</strong> am Punkt (0, …, 0) hat.</p>
+<h3>Aufgabe 1c: Ackley-Testfunktion</h3>
+<p>Erweitern Sie Ihren Code, sodass statt der Sphere-Funktion die zweidimensionale Ackley-Funktion verwendet wird:</p>
+<pre><code>f(x) = 20 + e − 20 · exp(−0.2 · √(Σ x_i²/n)) − exp(Σ cos(2π·x_i)/n)</code></pre>
+<p><img src="../assets/media/ackley.png" alt="Zweidimensionale Ackley-Funktion" loading="lazy"></p>
+<p>Die Ackley-Funktion ist deutlich komplexer. <strong>Was beobachten Sie? Wird das globale Minimum bei (0/0) erreicht?</strong></p>
+<h3>Aufgabe 2: Ausprobieren von Jenetics</h3>
+<p>Im weiteren Verlauf von Vorlesung und Praktikum arbeiten wir mit dem Java-Framework <strong>Jenetics</strong> (jenetics.io), das sich für die rasche Implementierung evolutionärer Algorithmen in modernem Java sehr gut eignet.</p>
+<ul><li>Nutzen Sie Jenetics, um den genetischen Algorithmus (GA) mit den beiden Testfunktionen auszuprobieren. Was beobachten Sie?</li><li>Experimentieren Sie mit unterschiedlichen <strong>Populationsgrößen</strong> und <strong>Mutationsraten</strong>.</li></ul>
+<h3>Aufgabe 3: Daten sammeln</h3>
+<p>Erweitern Sie Ihr Programm, sodass es für jede Generation Informationen zeilenweise in eine <strong>CSV-Datei</strong> speichert. Nützlich sind z. B. Generationennummer, Fitness des besten/schlechtesten Individuums, durchschnittliche Fitness. Visualisieren Sie die Daten gerne mit einer geeigneten Software (z. B. Java-Bibliothek HanSolo/charts, Python matplotlib, R oder ein Tabellenkalkulationsprogramm).</p>
+<section class="quiz" data-quiz="05-01-aufgabenblatt-1"><h2>Überprüfe dein Verständnis</h2><script type="application/json" class="quiz-data">{"lesson": "05-01-aufgabenblatt-1", "items": [{"type": "single-choice", "question": "Wie viele globale Minima hat die 2D-Sphere-Funktion?", "options": ["Keine", "Genau eines, am Punkt (0, …, 0)", "Zwei", "Unendlich viele"], "correct": 1, "explanation": "Die Sphere-Funktion ist unimodal und hat nur ein globales Minimum bei (0, …, 0) — ideal zum ersten Test eines Suchalgorithmus.", "source": "materials/02_Praktikum/LaTeX/Lab01.tex"}, {"type": "single-choice", "question": "Welche Zeilengröße soll die CSV-Datei aus Aufgabe 3 pro Generation enthalten?", "options": ["Nur die Generationennummer", "Z. B. Generationennummer, Fitness des besten/schlechtesten Individuums, durchschnittliche Fitness", "Nur die Fitness des besten Individuums", "Gar nicht, die Daten werden nur ausgegeben"], "correct": 1, "explanation": "Sinnvolle Spalten sind Generation, beste/schlechteste und durchschnittliche Fitness — daraus lassen sich Konvergenzkurven ableiten.", "source": "materials/02_Praktikum/LaTeX/Lab01.tex"}, {"type": "single-choice", "question": "Mit welchem Framework soll in diesem Praktikum der GA implementiert werden?", "options": ["PyTorch", "Jenetics", "TensorFlow", "WEKA"], "correct": 1, "explanation": "Jenetics ist das in der Vorlesung vorgestellte Java-Framework für evolutionäre Algorithmen und wird im Praktikum verwendet.", "source": "materials/02_Praktikum/LaTeX/Lab01.tex"}]}</script><noscript><p class="quiz-noscript">JavaScript ist deaktiviert: Die Lösungen sind unten direkt einsehbar. Fortschritt und sofortige Rückmeldung werden ohne JavaScript nicht gespeichert.</p></noscript><div class="quiz-score" hidden></div><ol class="quiz-list"><li class="quiz-item" data-index="0"><p class="quiz-question">Wie viele globale Minima hat die 2D-Sphere-Funktion?</p><ul class="quiz-options"><li><label><input type="radio" name="q05-01-aufgabenblatt-1-0" value="0">Keine</label></li><li><label><input type="radio" name="q05-01-aufgabenblatt-1-0" value="1">Genau eines, am Punkt (0, …, 0)</label></li><li><label><input type="radio" name="q05-01-aufgabenblatt-1-0" value="2">Zwei</label></li><li><label><input type="radio" name="q05-01-aufgabenblatt-1-0" value="3">Unendlich viele</label></li></ul><p><button type="button" class="quiz-check">Prüfen</button></p><details class="quiz-solution"><summary>Lösung &amp; Erklärung</summary><p class="quiz-correct"><strong>Richtig:</strong> Genau eines, am Punkt (0, …, 0)</p><p class="quiz-explanation">Die Sphere-Funktion ist unimodal und hat nur ein globales Minimum bei (0, …, 0) — ideal zum ersten Test eines Suchalgorithmus.</p></details></li><li class="quiz-item" data-index="1"><p class="quiz-question">Welche Zeilengröße soll die CSV-Datei aus Aufgabe 3 pro Generation enthalten?</p><ul class="quiz-options"><li><label><input type="radio" name="q05-01-aufgabenblatt-1-1" value="0">Nur die Generationennummer</label></li><li><label><input type="radio" name="q05-01-aufgabenblatt-1-1" value="1">Z. B. Generationennummer, Fitness des besten/schlechtesten Individuums, durchschnittliche Fitness</label></li><li><label><input type="radio" name="q05-01-aufgabenblatt-1-1" value="2">Nur die Fitness des besten Individuums</label></li><li><label><input type="radio" name="q05-01-aufgabenblatt-1-1" value="3">Gar nicht, die Daten werden nur ausgegeben</label></li></ul><p><button type="button" class="quiz-check">Prüfen</button></p><details class="quiz-solution"><summary>Lösung &amp; Erklärung</summary><p class="quiz-correct"><strong>Richtig:</strong> Z. B. Generationennummer, Fitness des besten/schlechtesten Individuums, durchschnittliche Fitness</p><p class="quiz-explanation">Sinnvolle Spalten sind Generation, beste/schlechteste und durchschnittliche Fitness — daraus lassen sich Konvergenzkurven ableiten.</p></details></li><li class="quiz-item" data-index="2"><p class="quiz-question">Mit welchem Framework soll in diesem Praktikum der GA implementiert werden?</p><ul class="quiz-options"><li><label><input type="radio" name="q05-01-aufgabenblatt-1-2" value="0">PyTorch</label></li><li><label><input type="radio" name="q05-01-aufgabenblatt-1-2" value="1">Jenetics</label></li><li><label><input type="radio" name="q05-01-aufgabenblatt-1-2" value="2">TensorFlow</label></li><li><label><input type="radio" name="q05-01-aufgabenblatt-1-2" value="3">WEKA</label></li></ul><p><button type="button" class="quiz-check">Prüfen</button></p><details class="quiz-solution"><summary>Lösung &amp; Erklärung</summary><p class="quiz-correct"><strong>Richtig:</strong> Jenetics</p><p class="quiz-explanation">Jenetics ist das in der Vorlesung vorgestellte Java-Framework für evolutionäre Algorithmen und wird im Praktikum verwendet.</p></details></li></ol></section>
+</article>
+<nav class="pager" aria-label="Vor/Zurück"><a class="pager-prev" href="04-02-neat.html">← 4.2 NEAT — Neuroevolution of Augmenting Topologies</a><a class="pager-next" href="05-02-aufgabenblatt-2.html">5.2 Aufgabenblatt 2 — Differential Evolution und Funktionsanpassung →</a></nav>
+<footer class="page-footer">
+<p>Evolutionäre Algorithmen · SS 2027 · Prof. Dr.-Ing. Christian Lins — Lernplattform, rein statisch, ohne Server.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

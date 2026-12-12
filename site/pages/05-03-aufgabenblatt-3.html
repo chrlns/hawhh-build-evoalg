@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5.3 Aufgabenblatt 3 — Einen Agenten mit NEAT trainieren — Evolutionäre Algorithmen</title>
+<meta name="description" content="Die Aufgabenblätter des Praktikums: Hill Climbing und Jenetics, Differential Evolution mit Messwerten, NEAT-Agenten, Mehrziel-Optimierung und Koevolution. Die Blätter bauen teilweise aufeinander auf — programmieren Sie sorgfältig und wiederverwendbar.">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script id="manifest-data" type="application/json">{"module": {"id": "evo-algorithms", "title": {"de": "Evolutionäre Algorithmen", "en": "Evolutionary Algorithms"}, "semester": "SS 2027"}, "language": "de", "chapters": [{"id": "01-einfuehrung", "title": "Einführung in evolutionäre Algorithmen", "lessons": ["01-01-entstehung-der-arten", "01-02-von-der-biologie-zu-ea", "01-03-bergsteigeralgorithmus", "01-04-grundprinzipien"]}, {"id": "02-genetische-algorithmen", "title": "Genetische Algorithmen", "lessons": ["02-01-genetischer-algorithmus", "02-02-differential-evolution"]}, {"id": "03-evolutionaere-programmierung", "title": "Evolutionäre Programmierung", "lessons": ["03-01-endliche-automaten"]}, {"id": "04-neuroevolution", "title": "Neuroevolutionäre Algorithmen", "lessons": ["04-01-grundlagen-knn", "04-02-neat"]}, {"id": "05-praktikum", "title": "Praktikum", "lessons": ["05-01-aufgabenblatt-1", "05-02-aufgabenblatt-2", "05-03-aufgabenblatt-3", "05-04-aufgabenblatt-5", "05-05-aufgabenblatt-6"]}], "lessons": [{"chapter": 1, "chapter_id": "01-einfuehrung", "chapter_title": "Einführung in evolutionäre Algorithmen", "number": "1.1", "slug": "01-01-entstehung-der-arten", "title": "Von der Entstehung der Arten"}, {"chapter": 1, "chapter_id": "01-einfuehrung", "chapter_title": "Einführung in evolutionäre Algorithmen", "number": "1.2", "slug": "01-02-von-der-biologie-zu-ea", "title": "Von der biologischen Evolution zu evolutionären Algorithmen"}, {"chapter": 1, "chapter_id": "01-einfuehrung", "chapter_title": "Einführung in evolutionäre Algorithmen", "number": "1.3", "slug": "01-03-bergsteigeralgorithmus", "title": "Der Bergsteigeralgorithmus"}, {"chapter": 1, "chapter_id": "01-einfuehrung", "chapter_title": "Einführung in evolutionäre Algorithmen", "number": "1.4", "slug": "01-04-grundprinzipien", "title": "Grundprinzipien evolutionärer Algorithmen"}, {"chapter": 2, "chapter_id": "02-genetische-algorithmen", "chapter_title": "Genetische Algorithmen", "number": "2.1", "slug": "02-01-genetischer-algorithmus", "title": "Der genetische Algorithmus"}, {"chapter": 2, "chapter_id": "02-genetische-algorithmen", "chapter_title": "Genetische Algorithmen", "number": "2.2", "slug": "02-02-differential-evolution", "title": "Differential Evolution"}, {"chapter": 3, "chapter_id": "03-evolutionaere-programmierung", "chapter_title": "Evolutionäre Programmierung", "number": "3.1", "slug": "03-01-endliche-automaten", "title": "Endliche Automaten"}, {"chapter": 4, "chapter_id": "04-neuroevolution", "chapter_title": "Neuroevolutionäre Algorithmen", "number": "4.1", "slug": "04-01-grundlagen-knn", "title": "Grundlagen künstlicher neuronaler Netze"}, {"chapter": 4, "chapter_id": "04-neuroevolution", "chapter_title": "Neuroevolutionäre Algorithmen", "number": "4.2", "slug": "04-02-neat", "title": "NEAT — Neuroevolution of Augmenting Topologies"}, {"chapter": 5, "chapter_id": "05-praktikum", "chapter_title": "Praktikum", "number": "5.1", "slug": "05-01-aufgabenblatt-1", "title": "Aufgabenblatt 1 — Hill Climbing und Jenetics"}, {"chapter": 5, "chapter_id": "05-praktikum", "chapter_title": "Praktikum", "number": "5.2", "slug": "05-02-aufgabenblatt-2", "title": "Aufgabenblatt 2 — Differential Evolution und Funktionsanpassung"}, {"chapter": 5, "chapter_id": "05-praktikum", "chapter_title": "Praktikum", "number": "5.3", "slug": "05-03-aufgabenblatt-3", "title": "Aufgabenblatt 3 — Einen Agenten mit NEAT trainieren"}, {"chapter": 5, "chapter_id": "05-praktikum", "chapter_title": "Praktikum", "number": "5.4", "slug": "05-04-aufgabenblatt-5", "title": "Aufgabenblatt 5 — Mehrziel-Optimierung"}, {"chapter": 5, "chapter_id": "05-praktikum", "chapter_title": "Praktikum", "number": "5.5", "slug": "05-05-aufgabenblatt-6", "title": "Aufgabenblatt 6 — Koevolution für robuste Klassifikatoren"}]}</script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+<button type="button" class="nav-toggle" aria-label="Navigation ein-/ausblenden">☰</button>
+<div class="layout">
+<nav class="sidebar" aria-label="Kapitelnavigation">
+<p class="sidebar-module"><a href="../index.html">Evolutionäre Algorithmen</a><br><span class="sidebar-semester">SS 2027</span></p>
+<p class="progress-indicator" data-progress>– von – Lektionen besucht</p>
+<p class="sidebar-chapter"><a href="#kap-01-einfuehrung">1. Einführung in evolutionäre Algorithmen</a></p>
+<ul class="sidebar-lessons" id="kap-01-einfuehrung">
+<li><a href="../pages/01-01-entstehung-der-arten.html">1.1 Von der Entstehung der Arten</a></li>
+<li><a href="../pages/01-02-von-der-biologie-zu-ea.html">1.2 Von der biologischen Evolution zu evolutionären Algorithmen</a></li>
+<li><a href="../pages/01-03-bergsteigeralgorithmus.html">1.3 Der Bergsteigeralgorithmus</a></li>
+<li><a href="../pages/01-04-grundprinzipien.html">1.4 Grundprinzipien evolutionärer Algorithmen</a></li>
+</ul>
+<p class="sidebar-chapter"><a href="#kap-02-genetische-algorithmen">2. Genetische Algorithmen</a></p>
+<ul class="sidebar-lessons" id="kap-02-genetische-algorithmen">
+<li><a href="../pages/02-01-genetischer-algorithmus.html">2.1 Der genetische Algorithmus</a></li>
+<li><a href="../pages/02-02-differential-evolution.html">2.2 Differential Evolution</a></li>
+</ul>
+<p class="sidebar-chapter"><a href="#kap-03-evolutionaere-programmierung">3. Evolutionäre Programmierung</a></p>
+<ul class="sidebar-lessons" id="kap-03-evolutionaere-programmierung">
+<li><a href="../pages/03-01-endliche-automaten.html">3.1 Endliche Automaten</a></li>
+</ul>
+<p class="sidebar-chapter"><a href="#kap-04-neuroevolution">4. Neuroevolutionäre Algorithmen</a></p>
+<ul class="sidebar-lessons" id="kap-04-neuroevolution">
+<li><a href="../pages/04-01-grundlagen-knn.html">4.1 Grundlagen künstlicher neuronaler Netze</a></li>
+<li><a href="../pages/04-02-neat.html">4.2 NEAT — Neuroevolution of Augmenting Topologies</a></li>
+</ul>
+<p class="sidebar-chapter"><a href="#kap-05-praktikum">5. Praktikum</a></p>
+<ul class="sidebar-lessons" id="kap-05-praktikum">
+<li><a href="../pages/05-01-aufgabenblatt-1.html">5.1 Aufgabenblatt 1 — Hill Climbing und Jenetics</a></li>
+<li><a href="../pages/05-02-aufgabenblatt-2.html">5.2 Aufgabenblatt 2 — Differential Evolution und Funktionsanpassung</a></li>
+<li class="active"><a href="../pages/05-03-aufgabenblatt-3.html">5.3 Aufgabenblatt 3 — Einen Agenten mit NEAT trainieren</a></li>
+<li><a href="../pages/05-04-aufgabenblatt-5.html">5.4 Aufgabenblatt 5 — Mehrziel-Optimierung</a></li>
+<li><a href="../pages/05-05-aufgabenblatt-6.html">5.5 Aufgabenblatt 6 — Koevolution für robuste Klassifikatoren</a></li>
+</ul>
+</nav>
+<main class="content" id="inhalt">
+<nav class="breadcrumb" aria-label="Brotkrumen"><a href="../index.html">Evolutionäre Algorithmen</a> <span aria-hidden="true">›</span> Praktikum <span aria-hidden="true">›</span> <span aria-current="page">5.3 Aufgabenblatt 3 — Einen Agenten mit NEAT trainieren</span></nav>
+<article>
+<h1>5.3 Aufgabenblatt 3 — Einen Agenten mit NEAT trainieren</h1>
+<p><strong>Lernziele</strong></p>
+<ul><li>Eine Implementierung des NEAT-Algorithmus kennenlernen und anwenden können.</li><li>Ein künstliches neuronales Netz (KNN) zur Steuerung eines Agenten trainieren.</li></ul>
+<p><strong>Literaturhinweise</strong> (neben den Vorlesungsunterlagen):</p>
+<ul><li>Kapitel 1 über neuroevolutionäre Algorithmen aus <em>Hands-On Neuroevolution with Python</em>.</li><li>Kapitel 2 enthält ab S. 39 eine Einführung in die <code>neat-python</code>-Bibliothek.</li></ul>
+<h2>Aufgabe: Einen Agenten trainieren</h2>
+<p>Ihre Aufgabe in diesem Praktikum ist es, ein neuronales Netz mit Hilfe von <strong>NEAT</strong> zu trainieren, das einen <strong>Agenten durch ein Labyrinth steuert</strong>.</p>
+<p>Das zugehörige Aufgabenblatt zeigt ein zufallsgeneriertes Labyrinth: Startpunkt des Agenten ist das blaue Quadrat, Zielpunkt das rote Quadrat. Ziel des Agenten ist es, den Startpunkt mit dem Zielpunkt zu verbinden — gesteuert ausschließlich durch das evolvierte Netz.</p>
+<h3>neat-python installieren</h3>
+<p>Installieren Sie die Python-Bibliothek <code>neat-python</code> in Ihrer Umgebung.</p>
+<h3>Code-Vorlage studieren</h3>
+<p>Studieren Sie die bereitgestellte Code-Vorlage und machen Sie sich mit dem Zusammenspiel aus Labyrinth-Umgebung, Netzwerk und NEAT-Konfiguration vertraut.</p>
+<h3>Code vervollständigen</h3>
+<p>Vervollständigen Sie den Code so, dass das Training läuft: Das Netz lernt über die Generationen, welche Aktionen (Bewegungen) es in welcher Situation ausführen soll, um das Ziel zu erreichen.</p>
+<h3>Experimentieren Sie!</h3>
+<p>Verändern Sie Parameter (z. B. Populationsgröße, Kompatibilitätsschwellwert für Spezies) und beobachten Sie, wie sich Trainingserfolg und Topologie des resultierenden Netzes verändern.</p>
+<section class="quiz" data-quiz="05-03-aufgabenblatt-3"><h2>Überprüfe dein Verständnis</h2><script type="application/json" class="quiz-data">{"lesson": "05-03-aufgabenblatt-3", "items": [{"type": "single-choice", "question": "Was ist die Aufgabe des mit NEAT zu trainierenden Netzes in diesem Praktikum?", "options": ["Bilder von Handzeichen zu klassifizieren", "Einen Agenten durch ein (zufallsgeneriertes) Labyrinth vom Start- zum Zielpunkt zu steuern", "Sinusfunktionen anzupassen", "Texte zu übersetzen"], "correct": 1, "explanation": "Das trainierte KNN steuert den Agenten im Labyrinth: Von Start (z. B. blau) soll das Ziel (z. B. rot) erreicht werden.", "source": "materials/02_Praktikum/LaTeX/Lab03.tex"}, {"type": "single-choice", "question": "Welche Bibliothek wird für das NEAT-Training empfohlen?", "options": ["scikit-learn", "neat-python", "Keras", "Pygame"], "correct": 1, "explanation": "Das Aufgabenblatt verweist auf die neat-python-Bibliothek (Einführung ab Kapitel 2, S. 39 in Hands-On Neuroevolution with Python).", "source": "materials/02_Praktikum/LaTeX/Lab03.tex"}, {"type": "single-choice", "question": "Warum lohnt es sich in dieser Aufgabe, mit den NEAT-Parametern zu experimentieren?", "options": ["Weil NEAT ohne Parameter nicht startet", "Weil sich Trainingserfolg und resultierende Netztopologie mit anderen Parametern deutlich ändern", "Weil die Parameter die Laufzeit des Browsers bestimmen", "Weil sonst das Labyrinth nicht generiert wird"], "correct": 1, "explanation": "Population, Kompatibilitätsschwellwerte und weitere Parameter beeinflussen, wie schnell und mit welcher Topologie das Netz das Labyrinth löst.", "source": "materials/02_Praktikum/LaTeX/Lab03.tex"}]}</script><noscript><p class="quiz-noscript">JavaScript ist deaktiviert: Die Lösungen sind unten direkt einsehbar. Fortschritt und sofortige Rückmeldung werden ohne JavaScript nicht gespeichert.</p></noscript><div class="quiz-score" hidden></div><ol class="quiz-list"><li class="quiz-item" data-index="0"><p class="quiz-question">Was ist die Aufgabe des mit NEAT zu trainierenden Netzes in diesem Praktikum?</p><ul class="quiz-options"><li><label><input type="radio" name="q05-03-aufgabenblatt-3-0" value="0">Bilder von Handzeichen zu klassifizieren</label></li><li><label><input type="radio" name="q05-03-aufgabenblatt-3-0" value="1">Einen Agenten durch ein (zufallsgeneriertes) Labyrinth vom Start- zum Zielpunkt zu steuern</label></li><li><label><input type="radio" name="q05-03-aufgabenblatt-3-0" value="2">Sinusfunktionen anzupassen</label></li><li><label><input type="radio" name="q05-03-aufgabenblatt-3-0" value="3">Texte zu übersetzen</label></li></ul><p><button type="button" class="quiz-check">Prüfen</button></p><details class="quiz-solution"><summary>Lösung &amp; Erklärung</summary><p class="quiz-correct"><strong>Richtig:</strong> Einen Agenten durch ein (zufallsgeneriertes) Labyrinth vom Start- zum Zielpunkt zu steuern</p><p class="quiz-explanation">Das trainierte KNN steuert den Agenten im Labyrinth: Von Start (z. B. blau) soll das Ziel (z. B. rot) erreicht werden.</p></details></li><li class="quiz-item" data-index="1"><p class="quiz-question">Welche Bibliothek wird für das NEAT-Training empfohlen?</p><ul class="quiz-options"><li><label><input type="radio" name="q05-03-aufgabenblatt-3-1" value="0">scikit-learn</label></li><li><label><input type="radio" name="q05-03-aufgabenblatt-3-1" value="1">neat-python</label></li><li><label><input type="radio" name="q05-03-aufgabenblatt-3-1" value="2">Keras</label></li><li><label><input type="radio" name="q05-03-aufgabenblatt-3-1" value="3">Pygame</label></li></ul><p><button type="button" class="quiz-check">Prüfen</button></p><details class="quiz-solution"><summary>Lösung &amp; Erklärung</summary><p class="quiz-correct"><strong>Richtig:</strong> neat-python</p><p class="quiz-explanation">Das Aufgabenblatt verweist auf die neat-python-Bibliothek (Einführung ab Kapitel 2, S. 39 in Hands-On Neuroevolution with Python).</p></details></li><li class="quiz-item" data-index="2"><p class="quiz-question">Warum lohnt es sich in dieser Aufgabe, mit den NEAT-Parametern zu experimentieren?</p><ul class="quiz-options"><li><label><input type="radio" name="q05-03-aufgabenblatt-3-2" value="0">Weil NEAT ohne Parameter nicht startet</label></li><li><label><input type="radio" name="q05-03-aufgabenblatt-3-2" value="1">Weil sich Trainingserfolg und resultierende Netztopologie mit anderen Parametern deutlich ändern</label></li><li><label><input type="radio" name="q05-03-aufgabenblatt-3-2" value="2">Weil die Parameter die Laufzeit des Browsers bestimmen</label></li><li><label><input type="radio" name="q05-03-aufgabenblatt-3-2" value="3">Weil sonst das Labyrinth nicht generiert wird</label></li></ul><p><button type="button" class="quiz-check">Prüfen</button></p><details class="quiz-solution"><summary>Lösung &amp; Erklärung</summary><p class="quiz-correct"><strong>Richtig:</strong> Weil sich Trainingserfolg und resultierende Netztopologie mit anderen Parametern deutlich ändern</p><p class="quiz-explanation">Population, Kompatibilitätsschwellwerte und weitere Parameter beeinflussen, wie schnell und mit welcher Topologie das Netz das Labyrinth löst.</p></details></li></ol></section>
+</article>
+<nav class="pager" aria-label="Vor/Zurück"><a class="pager-prev" href="05-02-aufgabenblatt-2.html">← 5.2 Aufgabenblatt 2 — Differential Evolution und Funktionsanpassung</a><a class="pager-next" href="05-04-aufgabenblatt-5.html">5.4 Aufgabenblatt 5 — Mehrziel-Optimierung →</a></nav>
+<footer class="page-footer">
+<p>Evolutionäre Algorithmen · SS 2027 · Prof. Dr.-Ing. Christian Lins — Lernplattform, rein statisch, ohne Server.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

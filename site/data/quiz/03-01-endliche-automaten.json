@@ -1,0 +1,48 @@
+{
+  "lesson": "03-01-endliche-automaten",
+  "items": [
+    {
+      "type": "multiple-choice",
+      "question": "Woraus besteht die formale Definition eines endlichen Automaten M = (Q, Σ, δ, q₀, F)?",
+      "options": [
+        "Eine endliche Menge von Zuständen Q",
+        "Ein Eingabealphabet Σ",
+        "Eine Übergangsfunktion δ",
+        "Eine unendliche Menge von Zuständen"
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Q (Zustände), Σ (Eingabealphabet) und δ (Übergangsfunktion) gehören zur Definition, dazu noch Startzustand q₀ und Endzustandsmenge F. Die Zustandsmenge ist stets endlich, nicht unendlich.",
+      "source": "materials/04_Skript/EvolAlgo/03_evolutionaereProgrammierung.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "Wann akzeptiert ein endlicher Automat eine Eingabesequenz?",
+      "options": [
+        "Immer, egal in welchem Zustand er endet",
+        "Wenn er nach der Verarbeitung in einem Endzustand (F) landet",
+        "Nur wenn alle Eingabesymbole korrekt waren",
+        "Wenn er den Startzustand mindestens einmal durchläuft"
+      ],
+      "correct": 1,
+      "explanation": "Der FSM verarbeitet die Eingabe Symbol für Symbol und akzeptiert sie nur, wenn er nach der Verarbeitung in einem Endzustand landet.",
+      "source": "materials/04_Skript/EvolAlgo/03_evolutionaereProgrammierung.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "Was unterscheidet einen deterministischen (DEA) von einem nichtdeterministischen (NEA) endlichen Automaten?",
+      "options": [
+        "DEA haben Endzustände, NEA nicht",
+        "Bei DEA gibt es zu Zustand und Symbol genau einen Folgezustand; NEA können mehrere Übergänge für dasselbe Symbol haben",
+        "NEA sind immer schneller",
+        "DEA verarbeiten keine Symbole"
+      ],
+      "correct": 1,
+      "explanation": "DEA verarbeiten eine Eingabe eindeutig (ein Folgezustand pro Zustand/Symbol-Paar); NEA erlauben mehrere Übergänge für dasselbe Eingabesymbol.",
+      "source": "materials/04_Skript/EvolAlgo/03_evolutionaereProgrammierung.tex"
+    }
+  ]
+}

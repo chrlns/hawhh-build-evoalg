@@ -1,0 +1,12 @@
+{
+  "id": "01-einfuehrung",
+  "title": "Einführung in evolutionäre Algorithmen",
+  "description": "Biologische Hintergründe der Evolution, Grundprinzipien evolutionärer Algorithmen und der Bergsteigeralgorithmus als erster Einstieg.",
+  "source": "materials/04_Skript/EvolAlgo/01_einfuehrung.tex",
+  "lessons": [
+    { "slug": "01-01-entstehung-der-arten", "title": "Von der Entstehung der Arten" },
+    { "slug": "01-02-von-der-biologie-zu-ea", "title": "Von der biologischen Evolution zu evolutionären Algorithmen" },
+    { "slug": "01-03-bergsteigeralgorithmus", "title": "Der Bergsteigeralgorithmus" },
+    { "slug": "01-04-grundprinzipien", "title": "Grundprinzipien evolutionärer Algorithmen" }
+  ]
+}
