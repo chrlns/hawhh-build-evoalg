@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2.2 Differential Evolution — Evolutionäre Algorithmen</title>
+<meta name="description" content="Der (kontinuierliche) genetische Algorithmus vom Pseudocode bis zu Denkmustern wie Elitismus — und die Differential Evolution als spezielle Variante.">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script id="manifest-data" type="application/json">{"module": {"id": "evo-algorithms", "title": {"de": "Evolutionäre Algorithmen", "en": "Evolutionary Algorithms"}, "semester": "SS 2027"}, "language": "de", "chapters": [{"id": "01-einfuehrung", "title": "Einführung in evolutionäre Algorithmen", "lessons": ["01-01-entstehung-der-arten", "01-02-von-der-biologie-zu-ea", "01-03-bergsteigeralgorithmus", "01-04-grundprinzipien"]}, {"id": "02-genetische-algorithmen", "title": "Genetische Algorithmen", "lessons": ["02-01-genetischer-algorithmus", "02-02-differential-evolution"]}, {"id": "03-evolutionaere-programmierung", "title": "Evolutionäre Programmierung", "lessons": ["03-01-endliche-automaten"]}, {"id": "04-neuroevolution", "title": "Neuroevolutionäre Algorithmen", "lessons": ["04-01-grundlagen-knn", "04-02-neat"]}, {"id": "05-praktikum", "title": "Praktikum", "lessons": ["05-01-aufgabenblatt-1", "05-02-aufgabenblatt-2", "05-03-aufgabenblatt-3", "05-04-aufgabenblatt-5", "05-05-aufgabenblatt-6"]}], "lessons": [{"chapter": 1, "chapter_id": "01-einfuehrung", "chapter_title": "Einführung in evolutionäre Algorithmen", "number": "1.1", "slug": "01-01-entstehung-der-arten", "title": "Von der Entstehung der Arten"}, {"chapter": 1, "chapter_id": "01-einfuehrung", "chapter_title": "Einführung in evolutionäre Algorithmen", "number": "1.2", "slug": "01-02-von-der-biologie-zu-ea", "title": "Von der biologischen Evolution zu evolutionären Algorithmen"}, {"chapter": 1, "chapter_id": "01-einfuehrung", "chapter_title": "Einführung in evolutionäre Algorithmen", "number": "1.3", "slug": "01-03-bergsteigeralgorithmus", "title": "Der Bergsteigeralgorithmus"}, {"chapter": 1, "chapter_id": "01-einfuehrung", "chapter_title": "Einführung in evolutionäre Algorithmen", "number": "1.4", "slug": "01-04-grundprinzipien", "title": "Grundprinzipien evolutionärer Algorithmen"}, {"chapter": 2, "chapter_id": "02-genetische-algorithmen", "chapter_title": "Genetische Algorithmen", "number": "2.1", "slug": "02-01-genetischer-algorithmus", "title": "Der genetische Algorithmus"}, {"chapter": 2, "chapter_id": "02-genetische-algorithmen", "chapter_title": "Genetische Algorithmen", "number": "2.2", "slug": "02-02-differential-evolution", "title": "Differential Evolution"}, {"chapter": 3, "chapter_id": "03-evolutionaere-programmierung", "chapter_title": "Evolutionäre Programmierung", "number": "3.1", "slug": "03-01-endliche-automaten", "title": "Endliche Automaten"}, {"chapter": 4, "chapter_id": "04-neuroevolution", "chapter_title": "Neuroevolutionäre Algorithmen", "number": "4.1", "slug": "04-01-grundlagen-knn", "title": "Grundlagen künstlicher neuronaler Netze"}, {"chapter": 4, "chapter_id": "04-neuroevolution", "chapter_title": "Neuroevolutionäre Algorithmen", "number": "4.2", "slug": "04-02-neat", "title": "NEAT — Neuroevolution of Augmenting Topologies"}, {"chapter": 5, "chapter_id": "05-praktikum", "chapter_title": "Praktikum", "number": "5.1", "slug": "05-01-aufgabenblatt-1", "title": "Aufgabenblatt 1 — Hill Climbing und Jenetics"}, {"chapter": 5, "chapter_id": "05-praktikum", "chapter_title": "Praktikum", "number": "5.2", "slug": "05-02-aufgabenblatt-2", "title": "Aufgabenblatt 2 — Differential Evolution und Funktionsanpassung"}, {"chapter": 5, "chapter_id": "05-praktikum", "chapter_title": "Praktikum", "number": "5.3", "slug": "05-03-aufgabenblatt-3", "title": "Aufgabenblatt 3 — Einen Agenten mit NEAT trainieren"}, {"chapter": 5, "chapter_id": "05-praktikum", "chapter_title": "Praktikum", "number": "5.4", "slug": "05-04-aufgabenblatt-5", "title": "Aufgabenblatt 5 — Mehrziel-Optimierung"}, {"chapter": 5, "chapter_id": "05-praktikum", "chapter_title": "Praktikum", "number": "5.5", "slug": "05-05-aufgabenblatt-6", "title": "Aufgabenblatt 6 — Koevolution für robuste Klassifikatoren"}]}</script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+<button type="button" class="nav-toggle" aria-label="Navigation ein-/ausblenden">☰</button>
+<div class="layout">
+<nav class="sidebar" aria-label="Kapitelnavigation">
+<p class="sidebar-module"><a href="../index.html">Evolutionäre Algorithmen</a><br><span class="sidebar-semester">SS 2027</span></p>
+<p class="progress-indicator" data-progress>– von – Lektionen besucht</p>
+<p class="sidebar-chapter"><a href="#kap-01-einfuehrung">1. Einführung in evolutionäre Algorithmen</a></p>
+<ul class="sidebar-lessons" id="kap-01-einfuehrung">
+<li><a href="../pages/01-01-entstehung-der-arten.html">1.1 Von der Entstehung der Arten</a></li>
+<li><a href="../pages/01-02-von-der-biologie-zu-ea.html">1.2 Von der biologischen Evolution zu evolutionären Algorithmen</a></li>
+<li><a href="../pages/01-03-bergsteigeralgorithmus.html">1.3 Der Bergsteigeralgorithmus</a></li>
+<li><a href="../pages/01-04-grundprinzipien.html">1.4 Grundprinzipien evolutionärer Algorithmen</a></li>
+</ul>
+<p class="sidebar-chapter"><a href="#kap-02-genetische-algorithmen">2. Genetische Algorithmen</a></p>
+<ul class="sidebar-lessons" id="kap-02-genetische-algorithmen">
+<li><a href="../pages/02-01-genetischer-algorithmus.html">2.1 Der genetische Algorithmus</a></li>
+<li class="active"><a href="../pages/02-02-differential-evolution.html">2.2 Differential Evolution</a></li>
+</ul>
+<p class="sidebar-chapter"><a href="#kap-03-evolutionaere-programmierung">3. Evolutionäre Programmierung</a></p>
+<ul class="sidebar-lessons" id="kap-03-evolutionaere-programmierung">
+<li><a href="../pages/03-01-endliche-automaten.html">3.1 Endliche Automaten</a></li>
+</ul>
+<p class="sidebar-chapter"><a href="#kap-04-neuroevolution">4. Neuroevolutionäre Algorithmen</a></p>
+<ul class="sidebar-lessons" id="kap-04-neuroevolution">
+<li><a href="../pages/04-01-grundlagen-knn.html">4.1 Grundlagen künstlicher neuronaler Netze</a></li>
+<li><a href="../pages/04-02-neat.html">4.2 NEAT — Neuroevolution of Augmenting Topologies</a></li>
+</ul>
+<p class="sidebar-chapter"><a href="#kap-05-praktikum">5. Praktikum</a></p>
+<ul class="sidebar-lessons" id="kap-05-praktikum">
+<li><a href="../pages/05-01-aufgabenblatt-1.html">5.1 Aufgabenblatt 1 — Hill Climbing und Jenetics</a></li>
+<li><a href="../pages/05-02-aufgabenblatt-2.html">5.2 Aufgabenblatt 2 — Differential Evolution und Funktionsanpassung</a></li>
+<li><a href="../pages/05-03-aufgabenblatt-3.html">5.3 Aufgabenblatt 3 — Einen Agenten mit NEAT trainieren</a></li>
+<li><a href="../pages/05-04-aufgabenblatt-5.html">5.4 Aufgabenblatt 5 — Mehrziel-Optimierung</a></li>
+<li><a href="../pages/05-05-aufgabenblatt-6.html">5.5 Aufgabenblatt 6 — Koevolution für robuste Klassifikatoren</a></li>
+</ul>
+</nav>
+<main class="content" id="inhalt">
+<nav class="breadcrumb" aria-label="Brotkrumen"><a href="../index.html">Evolutionäre Algorithmen</a> <span aria-hidden="true">›</span> Genetische Algorithmen <span aria-hidden="true">›</span> <span aria-current="page">2.2 Differential Evolution</span></nav>
+<article>
+<h1>2.2 Differential Evolution</h1>
+<p>Der <strong>Differential-Evolution-Algorithmus</strong> (DE) ist ein generischer genetischer Optimierungsalgorithmus, der besonders gut mit <strong>nichtlinearen und nicht-differenzierbaren Kostenfunktionen</strong> arbeitet.</p>
+<p>Wie die meisten evolutionären Algorithmen ist DE populationsbasiert und optimiert die <em>D</em>-dimensionalen Individuen der Population über mehrere Generationen hinweg:</p>
+<pre><code>x_{i,G}   mit  i = 1..NP,  G = 1..G_max</code></pre>
+<p>So werden in jeder Generation <em>NP</em> Individuen über bis zu <em>G_max</em> Generationen hinweg optimiert. Auch DE besteht aus den Einzelschritten <strong>Mutation, Vererbung und Selektion</strong>, wobei die einzelnen Schritte deutliche Unterschiede zum klassischen GA aufweisen.</p>
+<h2>Der Algorithmus</h2>
+<pre><code>Benötige: F ∈ (0, 2]     (Gewichtungsfaktor / Schrittweite)
+Benötige: CR ∈ (0, 1]    (Crossover Rate)
+Population := {NP zufällige Individuen x_i}
+WÄHRE Abbruchkriterium nicht erfüllt
+    FÜR jedes x_i
+        Mutiere x_i mit F und zufällig gewählten x_r1, x_r2, x_r3 zu v_i
+        Erzeuge Testvektor u_i aus v_i mit CR
+        WENN f(u_i) &lt; f(x_i)
+            x_i := u_i
+        ENDE WENN
+    ENDE FÜR
+ENDE WÄHRE</code></pre>
+<h2>Mutation</h2>
+<p>Für jede Generation wird für jedes Individuum ein Mutationsschritt durchgeführt. Aus mehreren Individuen der aktuellen Generation wird ein mutierter Vektor <code>v</code> erzeugt. Storn und Price geben in ihrem ursprünglichen DE-Artikel folgenden Mutationsschritt an:</p>
+<pre><code>v_{i,G+1} = x_{r1,G} + F · (x_{r2,G} − x_{r3,G})</code></pre>
+<p>mit <code>v</code> als mutiertem Individuum und zufällig gewählten <code>r1, r2, r3 ∈ {1, 2, …, NP}</code> mit <code>r1 ≠ r2 ≠ r3 ≠ i</code>.</p>
+<p><code>F ∈ (0, 2]</code> ist ein <strong>Gewichtungsfaktor</strong> (oder Schrittweite), der bestimmt, mit welchem Anteil die Differenz der beiden Vektoren <code>r2</code> und <code>r3</code> in den mutierten Vektor eingeht — daher auch der Name <em>Differential</em> Evolution.</p>
+<h2>Vererbung (Crossover)</h2>
+<p>Im Vererbungsschritt wird der mutierte Vektor <code>v</code> zusammen mit dem aktuellen Individuum <code>x</code> genutzt, um einen <strong>Testvektor</strong> (engl. <em>trial vector</em>) <code>u</code> zu erzeugen. Im Grunde wird zufällig entschieden, welche Parameter eines Individuums in der nächsten Generation erhalten bleiben:</p>
+<ul><li>Für jeden Parameter <code>j</code> wird eine Zufallszahl <code>r ∈ [0,1]</code> gewählt.</li><li>Wenn <code>r ≤ CR</code>, wird der Parameter aus der <strong>Mutante</strong> gewählt, sonst aus dem <strong>ursprünglichen Individuum</strong>.</li><li><code>CR ∈ [0, 1]</code> ist die <em>Crossover Rate</em>, einer der Hyperparameter des Algorithmus.</li><li>Zusätzlich ist sichergestellt, dass mindestens ein Parameter aus der Mutante stammt (ein zufällig gewählter Index <code>j</code> wird immer aus <code>v</code> übernommen).</li></ul>
+<h2>Selektion</h2>
+<p>Der Selektionsschritt entscheidet, welches Individuum an die nächste Generation weitergegeben wird, indem es von der Kostenfunktion bewertet wird:</p>
+<pre><code>c_x := f(x_{i,G})        (Kosten des aktuellen Individuums)
+c_u := f(u_{i,G+1})      (Kosten des Testvektors)</code></pre>
+<p>Falls <code>c_u &lt; c_x</code> wird das neue Individuum <code>u</code> an die nächste Generation weitergegeben, andernfalls bleibt <code>x</code>. Somit ist sichergestellt, dass <strong>DE zu einer Lösung konvergiert</strong> (im Gegensatz zum klassischen GA ohne Elitismus).</p>
+<section class="quiz" data-quiz="02-02-differential-evolution"><h2>Überprüfe dein Verständnis</h2><script type="application/json" class="quiz-data">{"lesson": "02-02-differential-evolution", "items": [{"type": "single-choice", "question": "Für welche Art von Kostenfunktionen arbeitet Differential Evolution besonders gut?", "options": ["Nur für lineare, differenzierbare Funktionen", "Für nichtlineare und nicht-differenzierbare Kostenfunktionen", "Nur für eindimensionale Probleme", "Ausschließlich für kombinatorische Probleme"], "correct": 1, "explanation": "DE ist ein generischer genetischer Optimierungsalgorithmus, der besonders gut mit nichtlinearen und nicht-differenzierbaren Kostenfunktionen umgehen kann.", "source": "materials/04_Skript/EvolAlgo/02_genetischeAlgorithmen.tex"}, {"type": "single-choice", "question": "Was bewirkt der Gewichtungsfaktor F in der DE-Mutation v = x_r1 + F·(x_r2 − x_r3)?", "options": ["Er bestimmt die Populationsgröße", "Er bestimmt, mit welchem Anteil die Differenz zweier Individuen in den mutierten Vektor eingeht (Schrittweite)", "Er setzt die Mutationrate auf null", "Er wählt die Eltern für die Rekombination nach Fitness aus"], "correct": 1, "explanation": "F ∈ (0,2] Gewichtungsfaktor/Schrittweite: Er steuert den Anteil der Differenz (x_r2 − x_r3) im mutierten Vektor — daher der Name 'Differential' Evolution.", "source": "materials/04_Skript/EvolAlgo/02_genetischeAlgorithmen.tex"}, {"type": "single-choice", "question": "Wie entscheidet DE im Selektionsschritt, ob ein Individuum die nächste Generation erreicht?", "options": ["Zufällig, unabhängig von der Fitness", "Greedy: Der Testvektor u ersetzt x nur, wenn f(u) < f(x)", "Nach der Crossover Rate CR", "Immer das jüngste Individuum überlebt"], "correct": 1, "explanation": "DE vergleicht die Kosten von aktuellem Individuum und Testvektor; nur ein besseres u ersetzt x. Dadurch konvergiert DE sicher zu einer Lösung.", "source": "materials/04_Skript/EvolAlgo/02_genetischeAlgorithmen.tex"}]}</script><noscript><p class="quiz-noscript">JavaScript ist deaktiviert: Die Lösungen sind unten direkt einsehbar. Fortschritt und sofortige Rückmeldung werden ohne JavaScript nicht gespeichert.</p></noscript><div class="quiz-score" hidden></div><ol class="quiz-list"><li class="quiz-item" data-index="0"><p class="quiz-question">Für welche Art von Kostenfunktionen arbeitet Differential Evolution besonders gut?</p><ul class="quiz-options"><li><label><input type="radio" name="q02-02-differential-evolution-0" value="0">Nur für lineare, differenzierbare Funktionen</label></li><li><label><input type="radio" name="q02-02-differential-evolution-0" value="1">Für nichtlineare und nicht-differenzierbare Kostenfunktionen</label></li><li><label><input type="radio" name="q02-02-differential-evolution-0" value="2">Nur für eindimensionale Probleme</label></li><li><label><input type="radio" name="q02-02-differential-evolution-0" value="3">Ausschließlich für kombinatorische Probleme</label></li></ul><p><button type="button" class="quiz-check">Prüfen</button></p><details class="quiz-solution"><summary>Lösung &amp; Erklärung</summary><p class="quiz-correct"><strong>Richtig:</strong> Für nichtlineare und nicht-differenzierbare Kostenfunktionen</p><p class="quiz-explanation">DE ist ein generischer genetischer Optimierungsalgorithmus, der besonders gut mit nichtlinearen und nicht-differenzierbaren Kostenfunktionen umgehen kann.</p></details></li><li class="quiz-item" data-index="1"><p class="quiz-question">Was bewirkt der Gewichtungsfaktor F in der DE-Mutation v = x_r1 + F·(x_r2 − x_r3)?</p><ul class="quiz-options"><li><label><input type="radio" name="q02-02-differential-evolution-1" value="0">Er bestimmt die Populationsgröße</label></li><li><label><input type="radio" name="q02-02-differential-evolution-1" value="1">Er bestimmt, mit welchem Anteil die Differenz zweier Individuen in den mutierten Vektor eingeht (Schrittweite)</label></li><li><label><input type="radio" name="q02-02-differential-evolution-1" value="2">Er setzt die Mutationrate auf null</label></li><li><label><input type="radio" name="q02-02-differential-evolution-1" value="3">Er wählt die Eltern für die Rekombination nach Fitness aus</label></li></ul><p><button type="button" class="quiz-check">Prüfen</button></p><details class="quiz-solution"><summary>Lösung &amp; Erklärung</summary><p class="quiz-correct"><strong>Richtig:</strong> Er bestimmt, mit welchem Anteil die Differenz zweier Individuen in den mutierten Vektor eingeht (Schrittweite)</p><p class="quiz-explanation">F ∈ (0,2] Gewichtungsfaktor/Schrittweite: Er steuert den Anteil der Differenz (x_r2 − x_r3) im mutierten Vektor — daher der Name 'Differential' Evolution.</p></details></li><li class="quiz-item" data-index="2"><p class="quiz-question">Wie entscheidet DE im Selektionsschritt, ob ein Individuum die nächste Generation erreicht?</p><ul class="quiz-options"><li><label><input type="radio" name="q02-02-differential-evolution-2" value="0">Zufällig, unabhängig von der Fitness</label></li><li><label><input type="radio" name="q02-02-differential-evolution-2" value="1">Greedy: Der Testvektor u ersetzt x nur, wenn f(u) &lt; f(x)</label></li><li><label><input type="radio" name="q02-02-differential-evolution-2" value="2">Nach der Crossover Rate CR</label></li><li><label><input type="radio" name="q02-02-differential-evolution-2" value="3">Immer das jüngste Individuum überlebt</label></li></ul><p><button type="button" class="quiz-check">Prüfen</button></p><details class="quiz-solution"><summary>Lösung &amp; Erklärung</summary><p class="quiz-correct"><strong>Richtig:</strong> Greedy: Der Testvektor u ersetzt x nur, wenn f(u) &lt; f(x)</p><p class="quiz-explanation">DE vergleicht die Kosten von aktuellem Individuum und Testvektor; nur ein besseres u ersetzt x. Dadurch konvergiert DE sicher zu einer Lösung.</p></details></li></ol></section>
+</article>
+<nav class="pager" aria-label="Vor/Zurück"><a class="pager-prev" href="02-01-genetischer-algorithmus.html">← 2.1 Der genetische Algorithmus</a><a class="pager-next" href="03-01-endliche-automaten.html">3.1 Endliche Automaten →</a></nav>
+<footer class="page-footer">
+<p>Evolutionäre Algorithmen · SS 2027 · Prof. Dr.-Ing. Christian Lins — Lernplattform, rein statisch, ohne Server.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

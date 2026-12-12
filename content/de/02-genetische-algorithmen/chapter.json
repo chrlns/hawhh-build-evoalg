@@ -1,0 +1,10 @@
+{
+  "id": "02-genetische-algorithmen",
+  "title": "Genetische Algorithmen",
+  "description": "Der (kontinuierliche) genetische Algorithmus vom Pseudocode bis zu Denkmustern wie Elitismus — und die Differential Evolution als spezielle Variante.",
+  "source": "materials/04_Skript/EvolAlgo/02_genetischeAlgorithmen.tex",
+  "lessons": [
+    { "slug": "02-01-genetischer-algorithmus", "title": "Der genetische Algorithmus" },
+    { "slug": "02-02-differential-evolution", "title": "Differential Evolution" }
+  ]
+}

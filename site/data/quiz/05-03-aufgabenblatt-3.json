@@ -1,0 +1,44 @@
+{
+  "lesson": "05-03-aufgabenblatt-3",
+  "items": [
+    {
+      "type": "single-choice",
+      "question": "Was ist die Aufgabe des mit NEAT zu trainierenden Netzes in diesem Praktikum?",
+      "options": [
+        "Bilder von Handzeichen zu klassifizieren",
+        "Einen Agenten durch ein (zufallsgeneriertes) Labyrinth vom Start- zum Zielpunkt zu steuern",
+        "Sinusfunktionen anzupassen",
+        "Texte zu übersetzen"
+      ],
+      "correct": 1,
+      "explanation": "Das trainierte KNN steuert den Agenten im Labyrinth: Von Start (z. B. blau) soll das Ziel (z. B. rot) erreicht werden.",
+      "source": "materials/02_Praktikum/LaTeX/Lab03.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "Welche Bibliothek wird für das NEAT-Training empfohlen?",
+      "options": [
+        "scikit-learn",
+        "neat-python",
+        "Keras",
+        "Pygame"
+      ],
+      "correct": 1,
+      "explanation": "Das Aufgabenblatt verweist auf die neat-python-Bibliothek (Einführung ab Kapitel 2, S. 39 in Hands-On Neuroevolution with Python).",
+      "source": "materials/02_Praktikum/LaTeX/Lab03.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "Warum lohnt es sich in dieser Aufgabe, mit den NEAT-Parametern zu experimentieren?",
+      "options": [
+        "Weil NEAT ohne Parameter nicht startet",
+        "Weil sich Trainingserfolg und resultierende Netztopologie mit anderen Parametern deutlich ändern",
+        "Weil die Parameter die Laufzeit des Browsers bestimmen",
+        "Weil sonst das Labyrinth nicht generiert wird"
+      ],
+      "correct": 1,
+      "explanation": "Population, Kompatibilitätsschwellwerte und weitere Parameter beeinflussen, wie schnell und mit welcher Topologie das Netz das Labyrinth löst.",
+      "source": "materials/02_Praktikum/LaTeX/Lab03.tex"
+    }
+  ]
+}

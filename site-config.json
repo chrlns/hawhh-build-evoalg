@@ -1,0 +1,18 @@
+{
+  "module": {
+    "id": "evo-algorithms",
+    "title": { "de": "Evolutionäre Algorithmen", "en": "Evolutionary Algorithms" },
+    "semester": "SS 2027"
+  },
+  "default_language": "de",
+  "languages": ["de", "en", "ar", "uk", "ru"],
+  "chapter_order": [
+    "01-einfuehrung",
+    "02-genetische-algorithmen",
+    "03-evolutionaere-programmierung",
+    "04-neuroevolution",
+    "05-praktikum"
+  ],
+  "author": "Prof. Dr.-Ing. Christian Lins",
+  "publish_dir": "site"
+}

@@ -1,0 +1,44 @@
+{
+  "lesson": "05-05-aufgabenblatt-6",
+  "items": [
+    {
+      "type": "single-choice",
+      "question": "Was ist das Ziel der zweiten Population (der Adversaries) im koevolutionären Ansatz?",
+      "options": [
+        "Die Klassifikatoren zu vervollständigen",
+        "Verfälschte Testfälle zu erzeugen, auf denen die Klassifikatoren falsch liegen — aber noch erkennbar bleiben",
+        "Die Rechenzeit der Netze zu messen",
+        "Die Bilddatenbank zu vergrößern"
+      ],
+      "correct": 1,
+      "explanation": "Population 2 evolviert Bildverfremdungen (Rotation, Rauschen, Shift, Kontrast), die die Netze täuschen sollen; die Randbedingung sichert, dass das Bild noch als Zielziffer erkennbar bleibt (sonst Fitness 0).",
+      "source": "materials/02_Praktikum/LaTeX/Lab06.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "Warum erhalten ungültige Testfälle (nicht mehr als Zielziffer erkennbar) Fitness 0?",
+      "options": [
+        "Weil sonst das Training abbricht",
+        "Damit die Testpopulation nicht einfach weißes Rauschen erzeugt — das verwirrt Netze, aber kein sinnvoller Test mehr ist",
+        "Weil Rauschen die Population verkleinert",
+        "Weil die Validator-Regeln das vorschreiben"
+      ],
+      "correct": 1,
+      "explanation": "Die Strafe verhindert degenerate Lösungen: Weißes Rauschen hätte eine hohe Fehlerrate, wäre aber kein sinnvoller Testfall mehr.",
+      "source": "materials/02_Praktikum/LaTeX/Lab06.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "Wie wird die Fitness eines Klassifikator-Netzes im koevolutionären Loop bestimmt?",
+      "options": [
+        "Durch die Anzahl der Generationen",
+        "Als Durchschnitt der korrekten Klassifikationen gegen eine Auswahl von Testfällen",
+        "Zufällig, um die Koevolution nicht zu verzerren",
+        "Nach der Bildauflösung der Testfälle"
+      ],
+      "correct": 1,
+      "explanation": "Jedes Netz wird gegen eine Auswahl aktueller Testfälle evaluiert; die Fitness ist der Anteil korrekter Klassifikationen.",
+      "source": "materials/02_Praktikum/LaTeX/Lab06.tex"
+    }
+  ]
+}
