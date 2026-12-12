@@ -1,0 +1,74 @@
+{
+  "lesson": "05-13-quiz",
+  "items": [
+    {
+      "type": "single-choice",
+      "question": "Worin unterscheiden sich harte und weiche Randbedingungen?",
+      "options": [
+        "Harte müssen zwangsläufig erfüllt sein (Sonst ungültig); weiche sollen erfüllt sein, verletzte Individuen bleiben aber gültig",
+        "Harte sind mathematisch, weiche sind numerisch",
+        "Weiche sind immer wichtiger als harte",
+        "Es gibt keinen Unterschied"
+      ],
+      "correct": 0,
+      "explanation": "Harte Randbedingung: nicht erfüllbar → Individuum ungültig. Weiche: Verletzung erlaubt, aber unerwünscht.",
+      "source": "materials/01_Vorlesung/LaTeX/EvoAlg_5_SpezielleOptimierungsprobleme.tex"
+    },
+    {
+      "type": "multiple-choice",
+      "question": "Welche Eigenschaften von Randbedingungen werden unterschieden?",
+      "options": [
+        "Graduierbarkeit",
+        "Reparierbarkeit",
+        "Bekanntheit",
+        "Farbigkeit"
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Graduierbarkeit, Bewertbarkeit, Aufwand/Schwierigkeit, Reparierbarkeit und Bekanntheit — nicht die Farbigkeit.",
+      "source": "materials/01_Vorlesung/LaTeX/EvoAlg_5_SpezielleOptimierungsprobleme.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "Wann dominiert Individuum B Individuum A (Pareto-Dominanz)?",
+      "options": [
+        "Wenn B in jeder Bewertung besser ist",
+        "Wenn B in mindestens einer Bewertung besser ist und sonst nicht schlechter",
+        "Wenn B jünger ist als A",
+        "Wenn B näher am Optimum liegt"
+      ],
+      "correct": 1,
+      "explanation": "B dominiert A, wenn B bezüglich mindestens einer Funktion besser und in keiner schlechter ist.",
+      "source": "materials/01_Vorlesung/LaTeX/EvoAlg_5_SpezielleOptimierungsprobleme.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "Was besagt das Hypervolume-Kriterium bei Minimierungsproblemen?",
+      "options": [
+        "Je kleiner das Hypervolume, desto besser die Annäherung an die Pareto-Front",
+        "Je größer, desto besser",
+        "Es ist irrelevant für die Bewertung",
+        "Es zählt nur die Anzahl der Punkte"
+      ],
+      "correct": 0,
+      "explanation": "Bei Minimierung: kleineres Hypervolume = besseren Annäherung (mit Verbesserungen: Normalisierung und Referenzpunkt r).",
+      "source": "materials/01_Vorlesung/LaTeX/EvoAlg_5_SpezielleOptimierungsprobleme.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "Wie geht ein EA mit einer rauschenden Fitnessfunktion am sinnvollsten um?",
+      "options": [
+        "Einmalig bewerten und daraus Selektion ableiten",
+        "Individuum zu unterschiedlichen Zeitpunkten mehrfach bewerten und mitteln",
+        "Die Sensordaten ignorieren",
+        "Die Population verkleinern"
+      ],
+      "correct": 1,
+      "explanation": "Mehrfachbewertung und Mittelung verhindern, dass zufälliges Rauschen die Selektion dominiert.",
+      "source": "materials/01_Vorlesung/LaTeX/EvoAlg_5_SpezielleOptimierungsprobleme.tex"
+    }
+  ]
+}

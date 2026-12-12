@@ -165,3 +165,15 @@ Every item must be tagged `added`, `generated`, `changed`, `translated`, `fixed`
 - [ ] All commits on an `agent/<topic>` branch, PR opened/updated, no merge to main without instruction.
 - [ ] Figures have alt text; videos have fallback download links.
 - [ ] Missing translations fall back gracefully to the default language.
+
+## 13. Dozenten-Feedback (persistent, kumulativ)
+
+Feedback der Dozentin/des Dozenten aus Review-Runden. Diese Punkte sind verbindlich für alle weiteren Läufe und haben Vorrang vor übersehbaren Default-Interpretationen. Neuste Einträge oben.
+
+### 2026-12-12 (Review PR #1, initiale deutsche Fassung)
+
+- **Design**: Die Farbdarstellung (Grün) gefällt — beibehalten.
+- **Pseudocode-Sprache**: `WHILE` ist **`SOLANGE`** (nie `WÄHRE`). Die zugehörigen End-Marker entsprechend konsistent zur übrigen Pseudocode-Konvention führen (z. B. `ENDE SOLANGE`).
+- **Granularität der Lektionen**: Subsection-Texte sind pro Seite zu lang. Aufteilung in **weitere Unterseiten auf gleicher Ebene** nötig — pro Seite **eine oder wenige Kernaussagen oder Übungen**. Idealer Fluß pro Subsection: zuerst einige Wissens-Seiten, dann **Anwendung** (z. B. Code/Runner), zum Abschluss der Subsection die **Quizfragen** (eigene Quiz-Seite).
+- **Praktikum ist separiert**: Das Praktikum gehört **nicht** auf diese Lernplattform (getrennt von den Vorlesungsinhalten). Kapitel „Praktikum" entfernen; Aufgabenblätter nicht als Lektionen führen.
+- **Vollständigere Abdeckung**: Die Vorlesungsteile **5 — Spezielle Optimierungsprobleme** und **6 — Anwendung** müssen übernommen werden (Quellen: `materials/01_Vorlesung/LaTeX/EvoAlg_5_SpezielleOptimierungsprobleme.tex` bzw. `materials/01_Vorlesung/VL_EvoAlg_6_Anwendung.pptx`).

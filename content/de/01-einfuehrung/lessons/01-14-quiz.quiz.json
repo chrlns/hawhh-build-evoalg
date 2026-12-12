@@ -1,0 +1,77 @@
+{
+  "lesson": "01-14-quiz",
+  "items": [
+    {
+      "type": "single-choice",
+      "question": "Was beschrieb Gregor Mendel 1865 mit seinen Erbsenexperimenten?",
+      "options": [
+        "Die Theorie der natürlichen Selektion",
+        "Das Trägerelement der Vererbung, das wir heute Genom nennen",
+        "Die Doppelhelixstruktur der DNA",
+        "Die Entstehung neuer Arten durch Migration"
+      ],
+      "correct": 1,
+      "explanation": "Mendel erkannte das Trägerelement für die unterschiedlichen Charakteristiken — das Genom. Die DNA-Struktur wurde erst viel später entdeckt.",
+      "source": "materials/04_Skript/EvolAlgo/01_einfuehrung.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "Warum sind evolutionäre Algorithmen heuristische Algorithmen?",
+      "options": [
+        "Weil sie keine Ausgaben produzieren",
+        "Weil zufällige Mutation und Selektion das Ergebnis nicht exakt vorhersagbar machen",
+        "Weil sie immer exakt konvergieren",
+        "Weil sie nur in der Biologie anwendbar sind"
+      ],
+      "correct": 1,
+      "explanation": "EA sind naturinspirierte Heuristiken: Zufall führt dazu, dass sie ein nährungsweise gutes, aber nicht deterministisch vorhersagbares Ergebnis liefern.",
+      "source": "materials/04_Skript/EvolAlgo/01_einfuehrung.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "Warum stößt der Bergsteigeralgorithmus bei multimodalen Funktionen an seine Grenzen?",
+      "options": [
+        "Weil er zu langsam ist",
+        "Weil er wegen der lokalen Suchstrategie im nächstgelegenen Minimum hängenbleibt",
+        "Weil multimodale Funktionen nicht differenzierbar sind",
+        "Weil die Schrittweite null werden muss"
+      ],
+      "correct": 1,
+      "explanation": "Hill Climbing ist eine lokale Suchstrategie. Für multimodale Funktionen braucht es zusätzlich globale Strategie — z. B. mehrere Startpunkte (Population).",
+      "source": "materials/04_Skript/EvolAlgo/01_einfuehrung.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "Welche Auswirkung hat eine zu kleine Schrittweite ε beim Steepest-Descent-Hill-Climbing?",
+      "options": [
+        "Das Minimum wird schneller gefunden",
+        "Das Ziel wird genauer erreicht, aber es werden sehr viele Iterationen benötigt",
+        "Der Algorithmus springt über das Minimum hinaus",
+        "Es gibt keinen Einfluss"
+      ],
+      "correct": 1,
+      "explanation": "Kleine Schrittweiten liefern genauere Ergebnisse, brauchen aber viele Iterationen. Große Schrittweiten kommen schneller nahe heran, können aber darüber springen.",
+      "source": "materials/04_Skript/EvolAlgo/01_einfuehrung.tex"
+    },
+    {
+      "type": "text",
+      "question": "Wie heißt die Menge der Lösungskandidaten, die ein evolutionärer Algorithmus gleichzeitig verwaltet? (ein Wort)",
+      "answer_pattern": "^population(en)?$",
+      "explanation": "Die Menge der Individuen (Lösungskandidaten) heißt Population.",
+      "source": "materials/04_Skript/EvolAlgo/01_einfuehrung.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "Wie unterscheidet sich die Selektion in der Natur und in EA?",
+      "options": [
+        "In der Natur implizit (Überleben der Angepassten), in EA explizit (Bewertung durch die Zielfunktion)",
+        "In der Natur explizit, in EA implizit",
+        "Beide identisch",
+        "In EA findet keine Selektion statt"
+      ],
+      "correct": 0,
+      "explanation": "In der Natur selektiert das Überleben implizit; EA bewerten Individuen explizit mit der Zielfunktion.",
+      "source": "materials/04_Skript/EvolAlgo/01_einfuehrung.tex"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+Genetische Algorithmen (GA) waren die **ersten EA** und ursprünglich nicht zur Optimierung, sondern als Instrument zur Untersuchung adaptiver Systeme gedacht.
+
+An der Entstehungsgeschichte des GA waren mehrere Personen beteiligt: **Nils Barricelli**, ein italienisch-norwegischer Mathematiker, war nicht an der Biologie oder Optimierung interessiert, sondern wollte künstliches Leben im Computer mit Hilfe von Prozessen erschaffen, die er in der Natur fand (z. B. Mutation oder Reproduktion). **Alexander Fraser** und **James Barker** waren als Biologen dagegen an der biologischen Evolution interessiert, die sie nicht direkt beobachten konnten und daher mit dem Computer simulieren wollten.

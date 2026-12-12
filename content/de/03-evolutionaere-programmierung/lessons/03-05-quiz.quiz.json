@@ -1,0 +1,48 @@
+{
+  "lesson": "03-05-quiz",
+  "items": [
+    {
+      "type": "multiple-choice",
+      "question": "Woraus besteht die formale Definition eines endlichen Automaten M = (Q, Σ, δ, q₀, F)?",
+      "options": [
+        "Eine endliche Menge von Zuständen Q",
+        "Ein Eingabealphabet Σ",
+        "Eine Übergangsfunktion δ",
+        "Eine unendliche Menge von Zuständen"
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Q, Σ und δ gehören zur Definition, dazu Startzustand q₀ und Endzustandsmenge F. Die Zustandsmenge ist stets endlich.",
+      "source": "materials/04_Skript/EvolAlgo/03_evolutionaereProgrammierung.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "Wann akzeptiert ein endlicher Automat eine Eingabesequenz?",
+      "options": [
+        "Immer",
+        "Wenn er nach der Verarbeitung in einem Endzustand (F) landet",
+        "Nur bei korrekten Symbolen",
+        "Wenn er den Startzustand durchläuft"
+      ],
+      "correct": 1,
+      "explanation": "Der FSM akzeptiert eine Eingabe nur, wenn er in einem Endzustand endet.",
+      "source": "materials/04_Skript/EvolAlgo/03_evolutionaereProgrammierung.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "Was unterscheidet DEA von NEA?",
+      "options": [
+        "DEA haben Endzustände, NEA nicht",
+        "Bei DEA gibt es zu Zustand und Symbol genau einen Folgezustand; NEA können mehrere haben",
+        "NEA sind immer schneller",
+        "DEA verarbeiten keine Symbole"
+      ],
+      "correct": 1,
+      "explanation": "DEA verarbeiten eindeutig (ein Folgezustand pro Paar); NEA erlauben mehrere Übergänge für dasselbe Symbol.",
+      "source": "materials/04_Skript/EvolAlgo/03_evolutionaereProgrammierung.tex"
+    }
+  ]
+}

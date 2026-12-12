@@ -416,6 +416,11 @@ def build():
             raise SystemExit(f"Quelldatei fehlt: {src}")
         shutil.copyfile(src, os.path.join(site_dir, "assets", "media", name))
         copied[name] = MEDIA_MAP[name]
+    # Nicht mehr referenzierte Medien entfernen (z. B. nach Kapitel-Entfernung)
+    media_dir = os.path.join(site_dir, "assets", "media")
+    for existing in os.listdir(media_dir):
+        if existing not in referenced:
+            os.remove(os.path.join(media_dir, existing))
 
     # Framework-Dateien
     os.makedirs(os.path.join(site_dir, "assets", "css"), exist_ok=True)
@@ -490,6 +495,17 @@ def build():
         )
         write(os.path.join(site_dir, "pages", entry["slug"] + ".html"), page)
 
+    # Veraltete Seiten und Quizdaten entfernen (Strukturänderungen)
+    current = {entry["slug"] for entry in flat}
+    for name in os.listdir(os.path.join(site_dir, "pages")):
+        if name.endswith(".html") and name[:-5] not in current:
+            os.remove(os.path.join(site_dir, "pages", name))
+    quiz_dir = os.path.join(site_dir, "data", "quiz")
+    if os.path.isdir(quiz_dir):
+        for name in os.listdir(quiz_dir):
+            if name.endswith(".json") and name[:-5] not in current:
+                os.remove(os.path.join(quiz_dir, name))
+
     # Indexseite
     chapter_cards = []
     for ci, ch in enumerate(chapters, start=1):
@@ -506,7 +522,7 @@ def build():
     intro = (
         "Evolutionäre Algorithmen sind eine faszinierende Klasse von naturinspirierten Optimierungsverfahren, "
         "die sich an der biologischen Evolution orientieren. Diese Plattform führt durch die "
-        "Grundprinzipien, die klassischen Varianten und das Praktikum zum Modul."
+        "Grundprinzipien, die klassischen Varianten, spezielle Optimierungsprobleme und die Anwendung zum Modul."
     )
     index = INDEX_TEMPLATE.format(
         module_title=html.escape(config["module"]["title"][lang], quote=False),

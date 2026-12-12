@@ -1,0 +1,60 @@
+{
+  "id": "06-anwendung",
+  "title": "Anwendung",
+  "description": "Praktische Hinweise für Experimente mit EA, das No-Free-Lunch-Theorem, die Monte-Carlo-Simulation und zwei Fallstudien aus der Forschung.",
+  "source": "materials/01_Vorlesung/VL_EvoAlg_6_Anwendung.pptx",
+  "lessons": [
+    {
+      "slug": "06-01-check-for-bugs",
+      "title": "Check for Bugs!"
+    },
+    {
+      "slug": "06-02-umgang-mit-zufall",
+      "title": "Umgang mit Zufall"
+    },
+    {
+      "slug": "06-03-parameter-und-aenderungen",
+      "title": "Parameter und Änderungen"
+    },
+    {
+      "slug": "06-04-population-und-diversitaet",
+      "title": "Population und Diversität"
+    },
+    {
+      "slug": "06-05-problem-spezifisches-wissen",
+      "title": "Problem-spezifisches Wissen nutzen"
+    },
+    {
+      "slug": "06-06-ergebnisse-sichern",
+      "title": "Ergebnisse sichern"
+    },
+    {
+      "slug": "06-07-statistik-und-dokumentation",
+      "title": "Statistik und Dokumentation"
+    },
+    {
+      "slug": "06-08-theorie-und-praxis",
+      "title": "Theorie und Praxis in der EA-Forschung"
+    },
+    {
+      "slug": "06-09-no-free-lunch",
+      "title": "No-Free-Lunch-Theorem"
+    },
+    {
+      "slug": "06-10-monte-carlo-simulation",
+      "title": "Monte-Carlo-Simulation"
+    },
+    {
+      "slug": "06-11-fallstudie-owas",
+      "title": "Fallstudie: OWAS-Haltungsklassifikation"
+    },
+    {
+      "slug": "06-12-fallstudie-pid-regler",
+      "title": "Fallstudie: Online-Optimierung eines PID-Reglers"
+    },
+    {
+      "slug": "06-13-quiz",
+      "title": "Quiz: Anwendung"
+    }
+  ]
+}

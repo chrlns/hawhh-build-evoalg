@@ -3,6 +3,23 @@
 Agent-geführtes Änderungsprotokoll der Lernplattform. Alle Einträge sind mit
 `added`, `generated`, `changed`, `translated`, `fixed` oder `orphaned-source` getaggt.
 
+## 2026-12-12 — Umstrukturierung nach Dozenten-Feedback (PR #2)
+
+Umsetzung des Feedbacks aus AGENTS.md §13 (Farbdesign beibehalten; Struktur, Pseudocode-Begriffe, Praktikum, fehlende Vorlesungsteile).
+
+- **changed**: Kapitel 1–4 von groben auf feingranulare Seiten umgestellt (Kap. 1: 4 → 14, Kap. 2: 2 → 10, Kap. 3: 1 → 5, Kap. 4: 2 → 8 Lektionen); pro Seite eine bis wenige Kernaussagen bzw. Übungen; Fluss pro Kapitel: Wissensseiten → Anwendungsseite mit lauffähigem Code → Quizseite am Kapitelende.
+- **changed**: Kapitel „Praktikum\" (ehem. Kap. 5) **auf ausdrückliche Anweisung entfernt** — das Praktikum ist separat von den Vorlesungsinhalten. Die LaTeX-Quellen bleiben unverändert im `materials/`-Submodul; die zugehörigen Quizfragen wurden ersatzlos entfernt.
+- **fixed**: Pseudocode-Schlüsselwort `WÄHRE` überall durch `SOLANGE` ersetzt (Dozenten-Feedback §13).
+- **added**: Kapitel 5 „Spezielle Optimierungsprobleme" — 13 Lektionen (Randbedingungen, restriktive/tolerante Methoden, Dekoder- und Strafansätze, Mehrzieloptimierung mit Pareto-Dominanz, Hypervolume, zeitabhängige Probleme, approximative Bewertung, Koevolution) aus `materials/01_Vorlesung/LaTeX/EvoAlg_5_SpezielleOptimierungsprobleme.tex`.
+- **added**: Kapitel 6 „Anwendung" — 13 Lektionen (Fehlersuche, Umgang mit Zufall/Seeds, Parameteränderungen, Population und Diversität, problem-spezifisches Wissen, Ergebnis-Sicherung, Statistik und Dokumentation, Theorie/Praxis in der EA-Forschung, No-Free-Lunch-Theorem, Monte-Carlo-Simulation, Fallstudien OWAS-Haltungsklassifikation und PID-Regler-Online-Optimierung) aus `materials/01_Vorlesung/VL_EvoAlg_6_Anwendung.pptx`.
+- **changed**: `scripts/build.py` — (a) Intro-Text ohne Praktikum-Bezug; (b) Build räumt veraltete Lektionsseiten, Quizdaten und ungenutzte Medien in `site/` automatisch auf (`ackley.png` wird seitdem nicht mehr kopiert, da das Praktikum entfallen ist); (c) `site-config.json`: `chapter_order` auf 6 Kapitel erweitert.
+- **generated**: 30 Quizfragen (6 Kapitelabschluss-Quizze: 6+6+3+5+5+5) — alle **review-empfohlen**. Kapitel 5/6 zusätzlich aus den Beamer- bzw. PPTX-Quellen abgeleitet.
+- **fixed**: Interne Lektions-Links an die neue Seitenstruktur angepasst (z. B. GA-Übersicht, endliche Automaten, Perzeptron).
+- **orphaned-source**: `materials/02_Praktikum/LaTeX/Lab01,02,03,05,06.tex` werden bewusst nicht mehr consumed (siehe „changed" oben); keine weitere verwaiste Quelle.
+- **open questions**:
+  - VL6-Folien 30–33 (Klassifikationsansatz, NEAT-Training, Ergebnis-Auszug) und Folie 35 (PID-Fallstudie) enthalten überwiegend **Abbildungen ohne Text** — sie wurden nicht in die Lektionen übernommen. `python-pptx` und `libreoffice` sind in der Umgebung nicht verfügbar; die Extraktion erfolgte über Python-Stlib (zipfile + ElementTree). Falls die Abbildungen umgesetzt werden sollen, wird ein geeignetes Tool oder die Figures als PNG/Bildernames-copy benötigt.
+  - Die Fallstudien verweisen auf Bachelorarbeiten (T. Bossert, Uni Oldenburg; G. Graf) — Verlinkung nur als Klarnamen, ohne URL (keine externen Links ohne Freigabe).
+
 ## 2026-12-12 — Initiale Version (Deutsch)
 
 - **added**: Repository-Gerüst gemäß AGENTS.md: `site-config.json`, `scripts/build.py` (statischer Build, nur Python-Stdlib), `scripts/site/style.css`, `scripts/site/site.js`, `content/.source-manifest.json` (entdecktes `materials/`-Layout + SHA-256 der verbrauchten Quellen).
