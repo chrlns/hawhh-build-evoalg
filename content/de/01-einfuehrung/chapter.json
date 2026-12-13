@@ -1,12 +1,64 @@
 {
   "id": "01-einfuehrung",
   "title": "Einführung in evolutionäre Algorithmen",
-  "description": "Biologische Hintergründe der Evolution, Grundprinzipien evolutionärer Algorithmen und der Bergsteigeralgorithmus als erster Einstieg.",
+  "description": "Biologische Hintergründe der Evolution, Grundprinzipien evolutionärer Algorithmen und der Bergsteigeralgorithmus.",
   "source": "materials/04_Skript/EvolAlgo/01_einfuehrung.tex",
   "lessons": [
-    { "slug": "01-01-entstehung-der-arten", "title": "Von der Entstehung der Arten" },
-    { "slug": "01-02-von-der-biologie-zu-ea", "title": "Von der biologischen Evolution zu evolutionären Algorithmen" },
-    { "slug": "01-03-bergsteigeralgorithmus", "title": "Der Bergsteigeralgorithmus" },
-    { "slug": "01-04-grundprinzipien", "title": "Grundprinzipien evolutionärer Algorithmen" }
+    {
+      "slug": "01-01-anpassung-durch-mutation-und-selektion",
+      "title": "Anpassung durch Mutation und Selektion"
+    },
+    {
+      "slug": "01-02-darwin-wallace-und-mendel",
+      "title": "Darwin, Wallace und Mendel"
+    },
+    {
+      "slug": "01-03-was-ist-ein-algorithmus",
+      "title": "Was ist ein Algorithmus?"
+    },
+    {
+      "slug": "01-04-ea-als-heuristiken",
+      "title": "Evolutionäre Algorithmen als Heuristiken"
+    },
+    {
+      "slug": "01-05-vier-grundeigenschaften",
+      "title": "Vier gemeinsame Eigenschaften"
+    },
+    {
+      "slug": "01-06-klassische-varianten",
+      "title": "Die klassischen Varianten"
+    },
+    {
+      "slug": "01-07-bergsteiger-metapher",
+      "title": "Bergsteigen im Nebel"
+    },
+    {
+      "slug": "01-08-bergsteiger-algorithmus",
+      "title": "Der Bergsteiger-Algorithmus"
+    },
+    {
+      "slug": "01-09-steepest-descent",
+      "title": "Steepest Descent Hill Climbing"
+    },
+    {
+      "slug": "01-10-anwendung-hill-climbing",
+      "title": "Anwendung: Hill Climbing interaktiv"
+    },
+    {
+      "slug": "01-11-multimodalitaet-und-population",
+      "title": "Multimodalität und Population"
+    },
+    {
+      "slug": "01-12-iterative-anpassung-und-population",
+      "title": "Iterative Anpassung und Population"
+    },
+    {
+      "slug": "01-13-variation-und-rekombination",
+      "title": "Variation, Selektion und Rekombination"
+    },
+    {
+      "slug": "01-14-quiz",
+      "title": "Quiz: Einführung"
+    }
   ]
 }

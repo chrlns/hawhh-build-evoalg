@@ -1,0 +1,6 @@
+Von EA existieren dutzende Varianten, die jedoch üblicherweise gemeinsame Eigenschaften in unterschiedlichen Ausprägungen aufweisen:
+
+- **Population aus unterschiedlichen Individuen** (Lösungskandidaten, Agenten): Es existiert eine Population mit *NP* Individuen, wobei jedes Individuum eine mögliche gesuchte Lösung darstellt. Die Lösung kann direkt (Phänotyp) oder indirekt (Genotyp) kodiert sein. Die Individuen werden i. d. R. zufällig innerhalb eines festgelegten Suchraums initialisiert (*Exploration*).
+- **Selektion von Individuen**: Es findet eine Bewertung der Individuen statt, anhand derer diese ausgewählt werden, um Nachfolger zu produzieren oder direkt in die nächste Generation übernommen zu werden (*Exploitation*). Es kann auch die umgekehrte Selektion stattfinden, um Individuen zu entfernen, die keine Mindestbewertung erreicht haben (*Extinction*).
+- **Vererbung von Charakteristiken der Eltern auf Kind-Individuen**: Die Charakteristiken werden als Genom — im Computer als Bitfolge, Vektor oder strukturierter Datentyp — abgebildet.
+- **Zufällige Mutation des Genoms**: Beim Übergang von einer Generation auf die nächste gibt es zufällige Mutationen des Genoms einzelner (oder aller) Individuen. Damit werden immer neue Variationen der Lösungen produziert; die Mutationsrate wird typischerweise mit zunehmender Generation verringert.

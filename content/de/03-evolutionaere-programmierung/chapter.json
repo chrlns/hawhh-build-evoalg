@@ -4,6 +4,25 @@
   "description": "Grundlagen endlicher Automaten als Modell für die Kodierung in der evolutionären Programmierung.",
   "source": "materials/04_Skript/EvolAlgo/03_evolutionaereProgrammierung.tex",
   "lessons": [
-    { "slug": "03-01-endliche-automaten", "title": "Endliche Automaten" }
+    {
+      "slug": "03-01-definition-eines-endlichen-automaten",
+      "title": "Definition eines endlichen Automaten"
+    },
+    {
+      "slug": "03-02-zustandsdiagramm",
+      "title": "Zustandsdiagramm"
+    },
+    {
+      "slug": "03-03-arten-und-anwendung",
+      "title": "Arten endlicher Automaten"
+    },
+    {
+      "slug": "03-04-anwendung-fsm",
+      "title": "Anwendung: FSM interaktiv"
+    },
+    {
+      "slug": "03-05-quiz",
+      "title": "Quiz: Evolutionäre Programmierung"
+    }
   ]
 }

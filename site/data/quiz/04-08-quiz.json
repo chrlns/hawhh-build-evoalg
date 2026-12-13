@@ -1,0 +1,68 @@
+{
+  "lesson": "04-08-quiz",
+  "items": [
+    {
+      "type": "single-choice",
+      "question": "Was berechnet ein Perzeptron vor der Aktivierungsfunktion?",
+      "options": [
+        "Die gewichtete Summe z = wᵀ · x",
+        "Den Durchschnitt der Eingaben",
+        "Die maximale Eingabe",
+        "Die Verbindungsanzahl"
+      ],
+      "correct": 0,
+      "explanation": "z = Σ w_i · x_i = wᵀ · x; danach wird h = f(z) berechnet.",
+      "source": "materials/04_Skript/EvolAlgo/06_neuro.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "Welche Aktivierungsfunktion ist für tiefe KNN besser geeignet?",
+      "options": [
+        "Sigmoid",
+        "Tangens Hyperbolicus",
+        "ReLU",
+        "Sprungfunktion"
+      ],
+      "correct": 2,
+      "explanation": "ReLU gilt seit Glorot et al. (2011) für tiefe KNN als besser geeignet.",
+      "source": "materials/04_Skript/EvolAlgo/06_neuro.tex"
+    },
+    {
+      "type": "multiple-choice",
+      "question": "Welche Eigenheiten gehören zu NEAT?",
+      "options": [
+        "Minimale Starttopologie mit Komplexifizierung",
+        "Globale Innovation Numbers",
+        "Spezies mit innerer Selektion",
+        "Fest vorgegebene, nie mutierende Topologie"
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "NEAT evolviert gerade die Topologie; fest vorgegebene Netze sind das Gegenteil.",
+      "source": "materials/04_Skript/EvolAlgo/06_neuro.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "Warum kann die Fitness eines NEAT-Individuums durch Mutation zunächst sinken?",
+      "options": [
+        "Mutation verschlechtert immer die Gewichte",
+        "Die neue Topologie ist noch nicht auf die Gewichte trainiert",
+        "Spezies strafen Mutationen",
+        "Innovation Numbers begrenzen die Fitness"
+      ],
+      "correct": 1,
+      "explanation": "Nach neuen Neuronen/Verbindungen müssen die Gewichte erst neu abgestimmt werden; das Spezies-Konzept schützt die mutierten Individuen vorübergehend.",
+      "source": "materials/04_Skript/EvolAlgo/06_neuro.tex"
+    },
+    {
+      "type": "text",
+      "question": "Wie heißen Netze/Algorithmen, bei denen sowohl Topologie als auch Gewichte evolviert werden? (Akronym)",
+      "answer_pattern": "^TWEANNs?$",
+      "explanation": "TWEANN = Topology and Weight Evolving Artificial Neural Networks.",
+      "source": "materials/04_Skript/EvolAlgo/06_neuro.tex"
+    }
+  ]
+}

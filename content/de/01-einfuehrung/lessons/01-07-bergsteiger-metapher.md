@@ -1,0 +1,5 @@
+Als erste Hinführung zu den evolutionären Algorithmen dient oft der **Bergsteigeralgorithmus** (*hill climbing algorithm*). Hill Climbing ist eine Familie einfacher und doch oft effektiver Optimierungsalgorithmen.
+
+Angenommen, wir wollen den höchsten Punkt in einer Landschaft, z. B. einem Gebirge, erklimmen, in der wir vor lauter Nebel nicht alles überblicken können. Eine erste Strategie: einen Schritt in die Richtung mit der höchsten Steigung gehen. Nach dem (oder mehreren) Schritten prüfen wir, ob wir immer noch in die Richtung mit höchster Steigung gehen. Wir betrachten nur das, was sich direkt unter unseren Füßen befindet — wir verfolgen eine **lokale Suchstrategie**.
+
+Wenn kein Nebel herrschen würde, wäre es vermutlich klüger, sich ausgiebig umzuschauen und unseren Weg in Richtung der mutmaßlich höchsten Erhebung fortzusetzen. Eine solche **globale Suchstrategie** ist häufig praktisch nicht durchführbar — in unserem Beispiel laufen wir durch Nebel und haben keine Sicht auf die Gipfel.

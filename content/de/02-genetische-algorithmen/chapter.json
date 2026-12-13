@@ -1,10 +1,48 @@
 {
   "id": "02-genetische-algorithmen",
   "title": "Genetische Algorithmen",
-  "description": "Der (kontinuierliche) genetische Algorithmus vom Pseudocode bis zu Denkmustern wie Elitismus — und die Differential Evolution als spezielle Variante.",
+  "description": "Der genetische Algorithmus vom Pseudocode bis zu Denkmustern wie Elitismus — und die Differential Evolution.",
   "source": "materials/04_Skript/EvolAlgo/02_genetischeAlgorithmen.tex",
   "lessons": [
-    { "slug": "02-01-genetischer-algorithmus", "title": "Der genetische Algorithmus" },
-    { "slug": "02-02-differential-evolution", "title": "Differential Evolution" }
+    {
+      "slug": "02-01-geschichte-der-genetischen-algorithmen",
+      "title": "Geschichte der genetischen Algorithmen"
+    },
+    {
+      "slug": "02-02-der-ga-algorithmus",
+      "title": "Der GA-Algorithmus"
+    },
+    {
+      "slug": "02-03-initialisierung-und-abbruch",
+      "title": "Initialisierung und Abbruch"
+    },
+    {
+      "slug": "02-04-fitness-und-kostenfunktion",
+      "title": "Fitness- und Kostenfunktion"
+    },
+    {
+      "slug": "02-05-selektion-rekombination-mutation",
+      "title": "Selektion, Rekombination, Mutation"
+    },
+    {
+      "slug": "02-06-elitismus-und-kodierung",
+      "title": "Elitismus und Kodierung"
+    },
+    {
+      "slug": "02-07-anwendung-ga",
+      "title": "Anwendung: Ein Mini-GA interaktiv"
+    },
+    {
+      "slug": "02-08-differential-evolution",
+      "title": "Differential Evolution"
+    },
+    {
+      "slug": "02-09-de-mutation-vererbung-selektion",
+      "title": "DE: Mutation, Vererbung, Selektion"
+    },
+    {
+      "slug": "02-10-quiz",
+      "title": "Quiz: Genetische Algorithmen"
+    }
   ]
 }

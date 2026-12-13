@@ -1,0 +1,5 @@
+Wie ein Elternpaar für die Fortpflanzung ausgewählt wird, ist im Pseudocode noch nicht spezifiziert. In den meisten Varianten wird das Elternteil zufällig gewählt, wobei die **Auswahlwahrscheinlichkeit proportional zur Fitness** ist: Je näher das Individuum bereits an einer möglichen Lösung ist, desto wahrscheinlicher ist es, für die Reproduktion ausgewählt zu werden. Selbst die Anzahl der Eltern für die Fortpflanzung wird variiert.
+
+Auch die Erzeugung der Kind-Individuen ist unspezifisch; es existieren die unterschiedlichsten Varianten. In einer einfachen Variante werden die Vektoren der beiden Eltern **elemente-weise zufällig** für ein Kind ausgewählt.
+
+Mit einer bestimmten Wahrscheinlichkeit (der **Mutationsrate** `p_m`) wird jedes Individuum zufällig mutiert. Wird ein Individuum für die Mutation ausgewählt, so wird meist **eine Stelle im Genom** zufällig mutiert. Die Mutation kann dabei in einem kleinen Wertebereich bleiben oder sich über den kompletten zulässigen Wertebereich des Vektorelements erstrecken.

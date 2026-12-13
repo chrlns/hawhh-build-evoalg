@@ -1,0 +1,74 @@
+{
+  "lesson": "06-13-quiz",
+  "items": [
+    {
+      "type": "single-choice",
+      "question": "Was ist die richtige Reihenfolge, wenn ein EA sich seltsam verhält?",
+      "options": [
+        "Erst Parameter anpassen, dann den Code prüfen",
+        "Erst auf Programmierfehler prüfen (Debugger, Logging), dann Parameter anpassen",
+        "Sofort den Algorithmus wechseln",
+        "Ergebnisse ignorieren, wenn sie nur selten schlecht sind"
+      ],
+      "correct": 1,
+      "explanation": "Jede Software enthält Fehler: Bei seltsamem Verhalten erst den Code mit Debugger und Logging prüfen, dann Parameter anpassen.",
+      "source": "materials/01_Vorlesung/VL_EvoAlg_6_Anwendung.pptx"
+    },
+    {
+      "type": "single-choice",
+      "question": "Warum sollte beim Debugging eines EA ein fester Seed gesetzt werden?",
+      "options": [
+        "Damit die Ergebnisse reproduzierbar werden und Zufallseinflüsse kontrolliert bleiben",
+        "Damit der Algorithmus schneller läuft",
+        "Damit mehr Zufallszahlen erzeugt werden",
+        "Weil EAs ohne Seed nicht starten"
+      ],
+      "correct": 0,
+      "explanation": "EA sind stochastisch: Mit festem Seed wiederholt jeder Durchlauf dieselbe Entwicklung, und man kann Programmierfehler systematisch finden.",
+      "source": "materials/01_Vorlesung/VL_EvoAlg_6_Anwendung.pptx"
+    },
+    {
+      "type": "single-choice",
+      "question": "Was besagt das No-Free-Lunch-Theorem (Wolpert und Macready, 1997)?",
+      "options": [
+        "Jeder Optimierungsalgorithmus ist für jedes Problem gleich gut",
+        "Zufallssuche ist evolutionären Algorithmen immer überlegen",
+        "Alle Optimierungsalgorithmen sind im Mittel über alle möglichen Probleme gleich gut",
+        "Es gibt einen universell besten evolutionären Algorithmus"
+      ],
+      "correct": 2,
+      "explanation": "Im Mittel über alle möglichen Probleme sind alle Optimierungsalgorithmen gleich gut. Für bestimmte Teilmenge von Problemen kann einer besser sein — allgemeine Aussagen sind unmöglich.",
+      "source": "materials/01_Vorlesung/VL_EvoAlg_6_Anwendung.pptx"
+    },
+    {
+      "type": "multiple-choice",
+      "question": "Welche Vergleichsmetriken werden für wiederholte Durchläufe (Monte-Carlo-Simulation) genannt?",
+      "options": [
+        "Arithmetisches Mittel",
+        "Varianz",
+        "Best Case und Worst Case",
+        "Anzahl der Programmzeilen"
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Aus den wiederholten Durchläufen lassen sich Mittelwert, Varianz sowie Best Case und Worst Case bestimmen — ein einzelner Durchlauf genügt nicht.",
+      "source": "materials/01_Vorlesung/VL_EvoAlg_6_Anwendung.pptx"
+    },
+    {
+      "type": "single-choice",
+      "question": "Warum reicht die Erfolgsrate (Success Rate) allein nicht aus?",
+      "options": [
+        "Weil sie nur für lineare Probleme gilt",
+        "Weil sie immer exakt 100 % beträgt",
+        "Weil sie in der Evolutionstheorie keine Rolle spielt",
+        "Weil Schwellenwert und Anzahl der Durchläufe beliebig gewählt werden und das Ergebnis beeinflussen"
+      ],
+      "correct": 3,
+      "explanation": "Die Erfolgsrate hängt von der (beliebigen) Wahl des Schwellenwerts und der Durchlaufzahl ab und hat allein keine ausreichende Aussagekraft — sie sollte mit anderen Metriken ergänzt werden.",
+      "source": "materials/01_Vorlesung/VL_EvoAlg_6_Anwendung.pptx"
+    }
+  ]
+}

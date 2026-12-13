@@ -155,7 +155,15 @@
     "materials/06_Plots/fletcher-powel.gnu": {
       "sha256": "1861c9774353c302aaad71471c6ec3ed1b5537872d81af1b03a11a664f49217e",
       "consumed": "2026-12-12"
+    },
+    "materials/01_Vorlesung/LaTeX/EvoAlg_5_SpezielleOptimierungsprobleme.tex": {
+      "sha256": "d08196c8df824824c5e2e06a81c234d67fea6f093dab8380ff17de094267b43b",
+      "consumed": "2026-12-12"
+    },
+    "materials/01_Vorlesung/VL_EvoAlg_6_Anwendung.pptx": {
+      "sha256": "1c00a8afbd34b96c42cf407c7c913d34901510ac0dbc17026704d47f5b76dc66",
+      "consumed": "2026-12-12"
     }
   },
-  "unused_sources_note": "00_Literatur/*.pdf/epub nicht verarbeitet (PDF-Extraktion nicht zuverlässig möglich); 01_Vorlesung PPTX/Tex noch nicht in Lektionen umgesetzt; Skript-Kapitel 4,5,7-10 sind im Material Platzhalter (TODO)."
+  "unused_sources_note": "00_Literatur/*.pdf/epub nicht verarbeitet (PDF-Extraktion nicht zuverlässig möglich); weitere 01_Vorlesung-PPTX (Syllabus, Einführung, Komplexere EA, Neuroevolution, Genetische Programmierung) noch nicht in Lektionen umgesetzt; Skript-Kapitel 4,5,7-10 sind im Material Platzhalter (TODO). VL6 wurde per Stdlib-XML-Extraktion verarbeitet (python-pptx/libreoffice nicht verfügbar)."
 }
