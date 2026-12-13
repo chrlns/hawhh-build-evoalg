@@ -1,0 +1,78 @@
+{
+  "lesson": "02-10-quiz",
+  "machine_translated": true,
+  "items": [
+    {
+      "type": "single-choice",
+      "question": "What were genetic algorithms originally intended for?",
+      "options": [
+        "Solving optimization problems",
+        "As a tool for studying adaptive systems or simulation",
+        "Sorting large amounts of data",
+        "Data compression"
+      ],
+      "correct": 1,
+      "explanation": "GAs were the first EAs and were developed originally not for optimization, but for studying adaptive systems.",
+      "source": "materials/04_Skript/EvolAlgo/02_genetischeAlgorithmen.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "What do you call the objective function in a minimization problem?",
+      "options": [
+        "Fitness function",
+        "Cost function",
+        "Duration function",
+        "Utility function"
+      ],
+      "correct": 1,
+      "explanation": "Fitness and cost functions are objective functions; for minimization one says cost function, for maximization fitness function.",
+      "source": "materials/04_Skript/EvolAlgo/02_genetischeAlgorithmen.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "Why is elitism important in genetic algorithms?",
+      "options": [
+        "Because it speeds up recombination",
+        "Because otherwise no solution reaches the next generation and the GA does not converge reliably",
+        "Because it reduces the mutation rate",
+        "Because it shrinks the population"
+      ],
+      "correct": 1,
+      "explanation": "Without elitism, in the basic form no solution from the parent generation survives; the GA would behave like a random walk.",
+      "source": "materials/04_Skript/EvolAlgo/02_genetischeAlgorithmen.tex"
+    },
+    {
+      "type": "text",
+      "question": "What is the concept called in which the best individuals are carried over into the next generation unchanged? (English word)",
+      "answer_pattern": "^elit(ism|ismus|ist)$|^elitism$",
+      "explanation": "Elitism (elitism).",
+      "source": "materials/04_Skript/EvolAlgo/02_genetischeAlgorithmen.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "For which cost functions does differential evolution work particularly well?",
+      "options": [
+        "Only linear, differentiable ones",
+        "Nonlinear and non-differentiable ones",
+        "Only one-dimensional ones",
+        "Exclusively combinatorial ones"
+      ],
+      "correct": 1,
+      "explanation": "DE can deal particularly well with nonlinear and non-differentiable cost functions.",
+      "source": "materials/04_Skript/EvolAlgo/02_genetischeAlgorithmen.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "How does DE decide whether an individual reaches the next generation?",
+      "options": [
+        "Randomly",
+        "Greedy: the trial vector u replaces x only if f(u) < f(x)",
+        "According to the crossover rate CR",
+        "Always the youngest individual"
+      ],
+      "correct": 1,
+      "explanation": "DE compares the costs of the current individual and the trial vector; only a better u replaces x — hence DE converges reliably.",
+      "source": "materials/04_Skript/EvolAlgo/02_genetischeAlgorithmen.tex"
+    }
+  ]
+}

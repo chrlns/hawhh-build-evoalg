@@ -1,0 +1,6 @@
+Dozens of variants of EAs exist, which, however, usually exhibit common properties in different forms:
+
+- **Population of different individuals** (solution candidates, agents): there exists a population with *NP* individuals, where each individual represents a possible solution being sought. The solution can be encoded directly (phenotype) or indirectly (genotype). The individuals are usually initialized randomly within a defined search space (*exploration*).
+- **Selection of individuals**: an evaluation of the individuals takes place, based on which they are selected to produce successors or to be taken over directly into the next generation (*exploitation*). The reverse selection can also take place in order to remove individuals that have not reached a minimum score (*extinction*).
+- **Inheritance of the characteristics of the parents onto the child individuals**: the characteristics are represented as a genome — in the computer as a bit sequence, vector, or structured data type.
+- **Random mutation of the genome**: when transitioning from one generation to the next, there are random mutations of the genome of single (or all) individuals. This always produces new variations of the solutions; the mutation rate is typically reduced with increasing generation.

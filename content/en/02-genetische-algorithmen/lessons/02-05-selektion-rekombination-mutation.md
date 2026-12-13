@@ -1,0 +1,5 @@
+How a pair of parents is selected for reproduction is not yet specified in the pseudocode. In most variants, the parent is chosen randomly, where the **selection probability is proportional to fitness**: the closer the individual already is to a possible solution, the more likely it is to be selected for reproduction. Even the number of parents used for reproduction is varied.
+
+The generation of the child individuals is also unspecific; a great many variants exist. In one simple variant, the vectors of the two parents are chosen **randomly element by element** for a child.
+
+With a certain probability (the **mutation rate** `p_m`), each individual is randomly mutated. If an individual is selected for mutation, usually **one position in the genome** is randomly mutated. The mutation can either stay within a small range of values or extend over the entire admissible range of values of the vector element.

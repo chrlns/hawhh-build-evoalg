@@ -1,0 +1,61 @@
+{
+  "id": "05-spezielle-optimierungsprobleme",
+  "title": "Special Optimization Problems",
+  "description": "Constraints, multi-objective optimization, time-dependent problems and approximate evaluations — and how the standard algorithms are adapted for them.",
+  "source": "materials/01_Vorlesung/LaTeX/EvoAlg_5_SpezielleOptimierungsprobleme.tex",
+  "machine_translated": true,
+  "lessons": [
+    {
+      "slug": "05-01-randbedingungen",
+      "title": "Constraints"
+    },
+    {
+      "slug": "05-02-eigenschaften-von-randbedingungen",
+      "title": "Properties of Constraints"
+    },
+    {
+      "slug": "05-03-restriktive-methoden",
+      "title": "Restrictive Methods"
+    },
+    {
+      "slug": "05-04-tolerante-methoden",
+      "title": "Tolerant Methods"
+    },
+    {
+      "slug": "05-05-dekoder-und-straf",
+      "title": "Decoder Approach and Penalty Functions"
+    },
+    {
+      "slug": "05-06-mehrzieloptimierung",
+      "title": "Multi-Objective Optimization"
+    },
+    {
+      "slug": "05-07-pareto-dominanz-und-front",
+      "title": "Pareto Dominance and Pareto Front"
+    },
+    {
+      "slug": "05-08-techniken-zur-mehrzieloptimierung",
+      "title": "Techniques for Multi-Objective Optimization"
+    },
+    {
+      "slug": "05-09-hypervolume",
+      "title": "Hypervolume"
+    },
+    {
+      "slug": "05-10-zeitabhaengige-probleme",
+      "title": "Time-Dependent Optimization Problems"
+    },
+    {
+      "slug": "05-11-approximative-bewertung",
+      "title": "Approximate Evaluation"
+    },
+    {
+      "slug": "05-12-koevolution",
+      "title": "Co-evolution and Test Cases"
+    },
+    {
+      "slug": "05-13-quiz",
+      "title": "Quiz: Special Optimization Problems"
+    }
+  ]
+}

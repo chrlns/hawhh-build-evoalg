@@ -1,0 +1,49 @@
+{
+  "lesson": "03-05-quiz",
+  "machine_translated": true,
+  "items": [
+    {
+      "type": "multiple-choice",
+      "question": "What does the formal definition of a finite automaton M = (Q, Σ, δ, q₀, F) consist of?",
+      "options": [
+        "A finite set of states Q",
+        "An input alphabet Σ",
+        "A transition function δ",
+        "An infinite set of states"
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Q, Σ, and δ belong to the definition, along with the start state q₀ and the set of final states F. The set of states is always finite.",
+      "source": "materials/04_Skript/EvolAlgo/03_evolutionaereProgrammierung.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "When does a finite automaton accept an input sequence?",
+      "options": [
+        "Always",
+        "When it lands in a final state (F) after the processing",
+        "Only with correct symbols",
+        "When it passes through the start state"
+      ],
+      "correct": 1,
+      "explanation": "The FSM accepts an input only if it ends in a final state.",
+      "source": "materials/04_Skript/EvolAlgo/03_evolutionaereProgrammierung.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "What distinguishes a DFA from an NFA?",
+      "options": [
+        "DFAs have final states, NFAs do not",
+        "For a DFA there is exactly one successor state per state and symbol; an NFA can have several",
+        "NFAs are always faster",
+        "DFAs do not process symbols"
+      ],
+      "correct": 1,
+      "explanation": "DFAs process unambiguously (one successor state per pair); NFAs allow multiple transitions for the same symbol.",
+      "source": "materials/04_Skript/EvolAlgo/03_evolutionaereProgrammierung.tex"
+    }
+  ]
+}

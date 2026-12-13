@@ -1,0 +1,69 @@
+{
+  "lesson": "04-08-quiz",
+  "machine_translated": true,
+  "items": [
+    {
+      "type": "single-choice",
+      "question": "What does a perceptron compute before the activation function?",
+      "options": [
+        "The weighted sum z = wᵀ · x",
+        "The average of the inputs",
+        "The maximum input",
+        "The number of connections"
+      ],
+      "correct": 0,
+      "explanation": "z = Σ w_i · x_i = wᵀ · x; afterwards h = f(z) is computed.",
+      "source": "materials/04_Skript/EvolAlgo/06_neuro.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "Which activation function is better suited for deep ANNs?",
+      "options": [
+        "Sigmoid",
+        "Hyperbolic tangent",
+        "ReLU",
+        "Step function"
+      ],
+      "correct": 2,
+      "explanation": "Since Glorot et al. (2011), ReLU has been considered better suited for deep ANNs.",
+      "source": "materials/04_Skript/EvolAlgo/06_neuro.tex"
+    },
+    {
+      "type": "multiple-choice",
+      "question": "Which distinctive features belong to NEAT?",
+      "options": [
+        "Minimal initial topology with complexification",
+        "Global innovation numbers",
+        "Species with internal selection",
+        "Fixed, never-mutating topology"
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "NEAT evolves precisely the topology; fixed networks are the opposite.",
+      "source": "materials/04_Skript/EvolAlgo/06_neuro.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "Why can the fitness of a NEAT individual initially drop due to mutation?",
+      "options": [
+        "Mutation always worsens the weights",
+        "The new topology has not yet been trained on the weights",
+        "Species punish mutations",
+        "Innovation numbers limit the fitness"
+      ],
+      "correct": 1,
+      "explanation": "After new neurons/connections, the weights must first be readjusted; the species concept temporarily protects the mutated individuals.",
+      "source": "materials/04_Skript/EvolAlgo/06_neuro.tex"
+    },
+    {
+      "type": "text",
+      "question": "What are networks/algorithms called in which both topology and weights are evolved? (Acronym)",
+      "answer_pattern": "^TWEANNs?$",
+      "explanation": "TWEANN = Topology and Weight Evolving Artificial Neural Networks.",
+      "source": "materials/04_Skript/EvolAlgo/06_neuro.tex"
+    }
+  ]
+}

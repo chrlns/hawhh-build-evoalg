@@ -1,0 +1,78 @@
+{
+  "lesson": "01-14-quiz",
+  "machine_translated": true,
+  "items": [
+    {
+      "type": "single-choice",
+      "question": "What did Gregor Mendel describe in 1865 with his pea experiments?",
+      "options": [
+        "The theory of natural selection",
+        "The carrier element of inheritance that we today call the genome",
+        "The double helix structure of DNA",
+        "The emergence of new species through migration"
+      ],
+      "correct": 1,
+      "explanation": "Mendel recognized the carrier element for the different characteristics — the genome. The DNA structure was only discovered much later.",
+      "source": "materials/04_Skript/EvolAlgo/01_einfuehrung.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "Why are evolutionary algorithms heuristic algorithms?",
+      "options": [
+        "Because they do not produce any outputs",
+        "Because random mutation and selection make the result not exactly predictable",
+        "Because they always converge exactly",
+        "Because they are only applicable in biology"
+      ],
+      "correct": 1,
+      "explanation": "EAs are nature-inspired heuristics: chance causes them to deliver an approximately good, but not deterministically predictable result.",
+      "source": "materials/04_Skript/EvolAlgo/01_einfuehrung.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "Why does the hill climbing algorithm reach its limits with multimodal functions?",
+      "options": [
+        "Because it is too slow",
+        "Because it gets stuck in the nearest minimum due to the local search strategy",
+        "Because multimodal functions are not differentiable",
+        "Because the step size must become zero"
+      ],
+      "correct": 1,
+      "explanation": "Hill climbing is a local search strategy. For multimodal functions, a global strategy is additionally needed — e.g. multiple start points (population).",
+      "source": "materials/04_Skript/EvolAlgo/01_einfuehrung.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "What effect does a step size ε that is too small have in steepest descent hill climbing?",
+      "options": [
+        "The minimum is found faster",
+        "The target is reached more precisely, but very many iterations are required",
+        "The algorithm jumps past the minimum",
+        "There is no effect"
+      ],
+      "correct": 1,
+      "explanation": "Small step sizes deliver more precise results, but require many iterations. Large step sizes get closer faster, but can jump past the target.",
+      "source": "materials/04_Skript/EvolAlgo/01_einfuehrung.tex"
+    },
+    {
+      "type": "text",
+      "question": "What is the set of solution candidates managed simultaneously by an evolutionary algorithm called? (one word)",
+      "answer_pattern": "^population(en)?$",
+      "explanation": "The set of individuals (solution candidates) is called the population.",
+      "source": "materials/04_Skript/EvolAlgo/01_einfuehrung.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "How does selection differ between nature and EAs?",
+      "options": [
+        "In nature implicitly (survival of the adapted), in EAs explicitly (evaluation by the objective function)",
+        "In nature explicitly, in EAs implicitly",
+        "Both are identical",
+        "No selection takes place in EAs"
+      ],
+      "correct": 0,
+      "explanation": "In nature, survival selects implicitly; EAs evaluate individuals explicitly with the objective function.",
+      "source": "materials/04_Skript/EvolAlgo/01_einfuehrung.tex"
+    }
+  ]
+}

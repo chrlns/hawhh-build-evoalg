@@ -1,0 +1,75 @@
+{
+  "lesson": "06-13-quiz",
+  "machine_translated": true,
+  "items": [
+    {
+      "type": "single-choice",
+      "question": "What is the correct order when an EA behaves strangely?",
+      "options": [
+        "Adjust parameters first, then check the code",
+        "First check for programming errors (debugger, logging), then adjust parameters",
+        "Switch the algorithm immediately",
+        "Ignore results if they are only rarely poor"
+      ],
+      "correct": 1,
+      "explanation": "Every piece of software contains bugs: when behavior is strange, first check the code with a debugger and logging, then adjust parameters.",
+      "source": "materials/01_Vorlesung/VL_EvoAlg_6_Anwendung.pptx"
+    },
+    {
+      "type": "single-choice",
+      "question": "Why should a fixed seed be set when debugging an EA?",
+      "options": [
+        "So that the results become reproducible and random influences remain controlled",
+        "So that the algorithm runs faster",
+        "So that more random numbers are generated",
+        "Because EAs do not start without a seed"
+      ],
+      "correct": 0,
+      "explanation": "EAs are stochastic: with a fixed seed, every run repeats the same development, and programming errors can be found systematically.",
+      "source": "materials/01_Vorlesung/VL_EvoAlg_6_Anwendung.pptx"
+    },
+    {
+      "type": "single-choice",
+      "question": "What does the No-Free-Lunch theorem (Wolpert and Macready, 1997) state?",
+      "options": [
+        "Every optimization algorithm is equally good for every problem",
+        "Random search is always superior to evolutionary algorithms",
+        "All optimization algorithms are equally good on average over all possible problems",
+        "There is a universally best evolutionary algorithm"
+      ],
+      "correct": 2,
+      "explanation": "On average over all possible problems, all optimization algorithms are equally good. For certain subsets of problems, one can be better — general statements are impossible.",
+      "source": "materials/01_Vorlesung/VL_EvoAlg_6_Anwendung.pptx"
+    },
+    {
+      "type": "multiple-choice",
+      "question": "Which comparison metrics are named for repeated runs (Monte-Carlo simulation)?",
+      "options": [
+        "Arithmetic mean",
+        "Variance",
+        "Best Case and Worst Case",
+        "Number of lines of code"
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "From the repeated runs, one can determine the mean, the variance, as well as Best Case and Worst Case — a single run is not enough.",
+      "source": "materials/01_Vorlesung/VL_EvoAlg_6_Anwendung.pptx"
+    },
+    {
+      "type": "single-choice",
+      "question": "Why is the success rate alone not sufficient?",
+      "options": [
+        "Because it only applies to linear problems",
+        "Because it is always exactly 100%",
+        "Because it plays no role in evolutionary theory",
+        "Because the threshold and the number of runs are chosen arbitrarily and influence the result"
+      ],
+      "correct": 3,
+      "explanation": "The success rate depends on the (arbitrary) choice of the threshold and the number of runs and on its own has no sufficient insight — it should be supplemented with other metrics.",
+      "source": "materials/01_Vorlesung/VL_EvoAlg_6_Anwendung.pptx"
+    }
+  ]
+}

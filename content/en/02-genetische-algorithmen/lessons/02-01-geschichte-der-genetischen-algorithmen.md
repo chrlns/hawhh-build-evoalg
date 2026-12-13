@@ -1,0 +1,3 @@
+Genetic algorithms (GAs) were the **first EAs** and were originally intended not for optimization, but as a tool for studying adaptive systems.
+
+Several people were involved in the origin of the GA: **Nils Barricelli**, an Italian-Norwegian mathematician, was not interested in biology or optimization, but wanted to create artificial life in the computer using processes he found in nature (e.g. mutation or reproduction). **Alexander Fraser** and **James Barker**, on the other hand, were biologists interested in biological evolution, which they could not observe directly and therefore wanted to simulate with the computer.

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5.2 Properties of Constraints — Evolutionary Algorithms</title>
+<meta name="description" content="Constraints, multi-objective optimization, time-dependent problems and approximate evaluations — and how the standard algorithms are adapted for them.">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script id="manifest-data" type="application/json">{"module": {"id": "evo-algorithms", "title": {"de": "Evolutionäre Algorithmen", "en": "Evolutionary Algorithms"}, "semester": "SS 2027"}, "language": "en", "chapters": [{"id": "01-einfuehrung", "title": "Introduction to Evolutionary Algorithms", "lessons": ["01-01-anpassung-durch-mutation-und-selektion", "01-02-darwin-wallace-und-mendel", "01-03-was-ist-ein-algorithmus", "01-04-ea-als-heuristiken", "01-05-vier-grundeigenschaften", "01-06-klassische-varianten", "01-07-bergsteiger-metapher", "01-08-bergsteiger-algorithmus", "01-09-steepest-descent", "01-10-anwendung-hill-climbing", "01-11-multimodalitaet-und-population", "01-12-iterative-anpassung-und-population", "01-13-variation-und-rekombination", "01-14-quiz"]}, {"id": "02-genetische-algorithmen", "title": "Genetic Algorithms", "lessons": ["02-01-geschichte-der-genetischen-algorithmen", "02-02-der-ga-algorithmus", "02-03-initialisierung-und-abbruch", "02-04-fitness-und-kostenfunktion", "02-05-selektion-rekombination-mutation", "02-06-elitismus-und-kodierung", "02-07-anwendung-ga", "02-08-differential-evolution", "02-09-de-mutation-vererbung-selektion", "02-10-quiz"]}, {"id": "03-evolutionaere-programmierung", "title": "Evolutionary Programming", "lessons": ["03-01-definition-eines-endlichen-automaten", "03-02-zustandsdiagramm", "03-03-arten-und-anwendung", "03-04-anwendung-fsm", "03-05-quiz"]}, {"id": "04-neuroevolution", "title": "Neuroevolutionary Algorithms", "lessons": ["04-01-perzeptron", "04-02-aktivierungsfunktionen", "04-03-multilayer-perceptrons", "04-04-training-von-knn", "04-05-neat-grundlagen", "04-06-neat-drei-eigenheiten", "04-07-neat-algorithmus", "04-08-quiz"]}, {"id": "05-spezielle-optimierungsprobleme", "title": "Special Optimization Problems", "lessons": ["05-01-randbedingungen", "05-02-eigenschaften-von-randbedingungen", "05-03-restriktive-methoden", "05-04-tolerante-methoden", "05-05-dekoder-und-straf", "05-06-mehrzieloptimierung", "05-07-pareto-dominanz-und-front", "05-08-techniken-zur-mehrzieloptimierung", "05-09-hypervolume", "05-10-zeitabhaengige-probleme", "05-11-approximative-bewertung", "05-12-koevolution", "05-13-quiz"]}, {"id": "06-anwendung", "title": "Application", "lessons": ["06-01-check-for-bugs", "06-02-umgang-mit-zufall", "06-03-parameter-und-aenderungen", "06-04-population-und-diversitaet", "06-05-problem-spezifisches-wissen", "06-06-ergebnisse-sichern", "06-07-statistik-und-dokumentation", "06-08-theorie-und-praxis", "06-09-no-free-lunch", "06-10-monte-carlo-simulation", "06-11-fallstudie-owas", "06-12-fallstudie-pid-regler", "06-13-quiz"]}], "lessons": [{"chapter": 1, "chapter_id": "01-einfuehrung", "chapter_title": "Introduction to Evolutionary Algorithms", "number": "1.1", "slug": "01-01-anpassung-durch-mutation-und-selektion", "title": "Adaptation through Mutation and Selection"}, {"chapter": 1, "chapter_id": "01-einfuehrung", "chapter_title": "Introduction to Evolutionary Algorithms", "number": "1.2", "slug": "01-02-darwin-wallace-und-mendel", "title": "Darwin, Wallace and Mendel"}, {"chapter": 1, "chapter_id": "01-einfuehrung", "chapter_title": "Introduction to Evolutionary Algorithms", "number": "1.3", "slug": "01-03-was-ist-ein-algorithmus", "title": "What Is an Algorithm?"}, {"chapter": 1, "chapter_id": "01-einfuehrung", "chapter_title": "Introduction to Evolutionary Algorithms", "number": "1.4", "slug": "01-04-ea-als-heuristiken", "title": "Evolutionary Algorithms as Heuristics"}, {"chapter": 1, "chapter_id": "01-einfuehrung", "chapter_title": "Introduction to Evolutionary Algorithms", "number": "1.5", "slug": "01-05-vier-grundeigenschaften", "title": "Four Common Properties"}, {"chapter": 1, "chapter_id": "01-einfuehrung", "chapter_title": "Introduction to Evolutionary Algorithms", "number": "1.6", "slug": "01-06-klassische-varianten", "title": "The Classical Variants"}, {"chapter": 1, "chapter_id": "01-einfuehrung", "chapter_title": "Introduction to Evolutionary Algorithms", "number": "1.7", "slug": "01-07-bergsteiger-metapher", "title": "Hiking in the Fog"}, {"chapter": 1, "chapter_id": "01-einfuehrung", "chapter_title": "Introduction to Evolutionary Algorithms", "number": "1.8", "slug": "01-08-bergsteiger-algorithmus", "title": "The Hill Climbing Algorithm"}, {"chapter": 1, "chapter_id": "01-einfuehrung", "chapter_title": "Introduction to Evolutionary Algorithms", "number": "1.9", "slug": "01-09-steepest-descent", "title": "Steepest Descent Hill Climbing"}, {"chapter": 1, "chapter_id": "01-einfuehrung", "chapter_title": "Introduction to Evolutionary Algorithms", "number": "1.10", "slug": "01-10-anwendung-hill-climbing", "title": "Application: Hill Climbing Interactively"}, {"chapter": 1, "chapter_id": "01-einfuehrung", "chapter_title": "Introduction to Evolutionary Algorithms", "number": "1.11", "slug": "01-11-multimodalitaet-und-population", "title": "Multimodality and Population"}, {"chapter": 1, "chapter_id": "01-einfuehrung", "chapter_title": "Introduction to Evolutionary Algorithms", "number": "1.12", "slug": "01-12-iterative-anpassung-und-population", "title": "Iterative Adaptation and Population"}, {"chapter": 1, "chapter_id": "01-einfuehrung", "chapter_title": "Introduction to Evolutionary Algorithms", "number": "1.13", "slug": "01-13-variation-und-rekombination", "title": "Variation, Selection and Recombination"}, {"chapter": 1, "chapter_id": "01-einfuehrung", "chapter_title": "Introduction to Evolutionary Algorithms", "number": "1.14", "slug": "01-14-quiz", "title": "Quiz: Introduction"}, {"chapter": 2, "chapter_id": "02-genetische-algorithmen", "chapter_title": "Genetic Algorithms", "number": "2.1", "slug": "02-01-geschichte-der-genetischen-algorithmen", "title": "History of genetic algorithms"}, {"chapter": 2, "chapter_id": "02-genetische-algorithmen", "chapter_title": "Genetic Algorithms", "number": "2.2", "slug": "02-02-der-ga-algorithmus", "title": "The GA algorithm"}, {"chapter": 2, "chapter_id": "02-genetische-algorithmen", "chapter_title": "Genetic Algorithms", "number": "2.3", "slug": "02-03-initialisierung-und-abbruch", "title": "Initialization and termination"}, {"chapter": 2, "chapter_id": "02-genetische-algorithmen", "chapter_title": "Genetic Algorithms", "number": "2.4", "slug": "02-04-fitness-und-kostenfunktion", "title": "Fitness and cost function"}, {"chapter": 2, "chapter_id": "02-genetische-algorithmen", "chapter_title": "Genetic Algorithms", "number": "2.5", "slug": "02-05-selektion-rekombination-mutation", "title": "Selection, recombination, mutation"}, {"chapter": 2, "chapter_id": "02-genetische-algorithmen", "chapter_title": "Genetic Algorithms", "number": "2.6", "slug": "02-06-elitismus-und-kodierung", "title": "Elitism and encoding"}, {"chapter": 2, "chapter_id": "02-genetische-algorithmen", "chapter_title": "Genetic Algorithms", "number": "2.7", "slug": "02-07-anwendung-ga", "title": "Application: An interactive mini-GA"}, {"chapter": 2, "chapter_id": "02-genetische-algorithmen", "chapter_title": "Genetic Algorithms", "number": "2.8", "slug": "02-08-differential-evolution", "title": "Differential Evolution"}, {"chapter": 2, "chapter_id": "02-genetische-algorithmen", "chapter_title": "Genetic Algorithms", "number": "2.9", "slug": "02-09-de-mutation-vererbung-selektion", "title": "DE: Mutation, inheritance, selection"}, {"chapter": 2, "chapter_id": "02-genetische-algorithmen", "chapter_title": "Genetic Algorithms", "number": "2.10", "slug": "02-10-quiz", "title": "Quiz: Genetic Algorithms"}, {"chapter": 3, "chapter_id": "03-evolutionaere-programmierung", "chapter_title": "Evolutionary Programming", "number": "3.1", "slug": "03-01-definition-eines-endlichen-automaten", "title": "Definition of a Finite Automaton"}, {"chapter": 3, "chapter_id": "03-evolutionaere-programmierung", "chapter_title": "Evolutionary Programming", "number": "3.2", "slug": "03-02-zustandsdiagramm", "title": "State Diagram"}, {"chapter": 3, "chapter_id": "03-evolutionaere-programmierung", "chapter_title": "Evolutionary Programming", "number": "3.3", "slug": "03-03-arten-und-anwendung", "title": "Types of Finite Automata"}, {"chapter": 3, "chapter_id": "03-evolutionaere-programmierung", "chapter_title": "Evolutionary Programming", "number": "3.4", "slug": "03-04-anwendung-fsm", "title": "Application: Interactive FSM"}, {"chapter": 3, "chapter_id": "03-evolutionaere-programmierung", "chapter_title": "Evolutionary Programming", "number": "3.5", "slug": "03-05-quiz", "title": "Quiz: Evolutionary Programming"}, {"chapter": 4, "chapter_id": "04-neuroevolution", "chapter_title": "Neuroevolutionary Algorithms", "number": "4.1", "slug": "04-01-perzeptron", "title": "The Perceptron"}, {"chapter": 4, "chapter_id": "04-neuroevolution", "chapter_title": "Neuroevolutionary Algorithms", "number": "4.2", "slug": "04-02-aktivierungsfunktionen", "title": "Activation Functions"}, {"chapter": 4, "chapter_id": "04-neuroevolution", "chapter_title": "Neuroevolutionary Algorithms", "number": "4.3", "slug": "04-03-multilayer-perceptrons", "title": "Multilayer Perceptrons"}, {"chapter": 4, "chapter_id": "04-neuroevolution", "chapter_title": "Neuroevolutionary Algorithms", "number": "4.4", "slug": "04-04-training-von-knn", "title": "Training ANNs"}, {"chapter": 4, "chapter_id": "04-neuroevolution", "chapter_title": "Neuroevolutionary Algorithms", "number": "4.5", "slug": "04-05-neat-grundlagen", "title": "NEAT: Fundamentals"}, {"chapter": 4, "chapter_id": "04-neuroevolution", "chapter_title": "Neuroevolutionary Algorithms", "number": "4.6", "slug": "04-06-neat-drei-eigenheiten", "title": "NEAT: Three Distinctive Features"}, {"chapter": 4, "chapter_id": "04-neuroevolution", "chapter_title": "Neuroevolutionary Algorithms", "number": "4.7", "slug": "04-07-neat-algorithmus", "title": "NEAT: The Algorithm"}, {"chapter": 4, "chapter_id": "04-neuroevolution", "chapter_title": "Neuroevolutionary Algorithms", "number": "4.8", "slug": "04-08-quiz", "title": "Quiz: Neuroevolution"}, {"chapter": 5, "chapter_id": "05-spezielle-optimierungsprobleme", "chapter_title": "Special Optimization Problems", "number": "5.1", "slug": "05-01-randbedingungen", "title": "Constraints"}, {"chapter": 5, "chapter_id": "05-spezielle-optimierungsprobleme", "chapter_title": "Special Optimization Problems", "number": "5.2", "slug": "05-02-eigenschaften-von-randbedingungen", "title": "Properties of Constraints"}, {"chapter": 5, "chapter_id": "05-spezielle-optimierungsprobleme", "chapter_title": "Special Optimization Problems", "number": "5.3", "slug": "05-03-restriktive-methoden", "title": "Restrictive Methods"}, {"chapter": 5, "chapter_id": "05-spezielle-optimierungsprobleme", "chapter_title": "Special Optimization Problems", "number": "5.4", "slug": "05-04-tolerante-methoden", "title": "Tolerant Methods"}, {"chapter": 5, "chapter_id": "05-spezielle-optimierungsprobleme", "chapter_title": "Special Optimization Problems", "number": "5.5", "slug": "05-05-dekoder-und-straf", "title": "Decoder Approach and Penalty Functions"}, {"chapter": 5, "chapter_id": "05-spezielle-optimierungsprobleme", "chapter_title": "Special Optimization Problems", "number": "5.6", "slug": "05-06-mehrzieloptimierung", "title": "Multi-Objective Optimization"}, {"chapter": 5, "chapter_id": "05-spezielle-optimierungsprobleme", "chapter_title": "Special Optimization Problems", "number": "5.7", "slug": "05-07-pareto-dominanz-und-front", "title": "Pareto Dominance and Pareto Front"}, {"chapter": 5, "chapter_id": "05-spezielle-optimierungsprobleme", "chapter_title": "Special Optimization Problems", "number": "5.8", "slug": "05-08-techniken-zur-mehrzieloptimierung", "title": "Techniques for Multi-Objective Optimization"}, {"chapter": 5, "chapter_id": "05-spezielle-optimierungsprobleme", "chapter_title": "Special Optimization Problems", "number": "5.9", "slug": "05-09-hypervolume", "title": "Hypervolume"}, {"chapter": 5, "chapter_id": "05-spezielle-optimierungsprobleme", "chapter_title": "Special Optimization Problems", "number": "5.10", "slug": "05-10-zeitabhaengige-probleme", "title": "Time-Dependent Optimization Problems"}, {"chapter": 5, "chapter_id": "05-spezielle-optimierungsprobleme", "chapter_title": "Special Optimization Problems", "number": "5.11", "slug": "05-11-approximative-bewertung", "title": "Approximate Evaluation"}, {"chapter": 5, "chapter_id": "05-spezielle-optimierungsprobleme", "chapter_title": "Special Optimization Problems", "number": "5.12", "slug": "05-12-koevolution", "title": "Co-evolution and Test Cases"}, {"chapter": 5, "chapter_id": "05-spezielle-optimierungsprobleme", "chapter_title": "Special Optimization Problems", "number": "5.13", "slug": "05-13-quiz", "title": "Quiz: Special Optimization Problems"}, {"chapter": 6, "chapter_id": "06-anwendung", "chapter_title": "Application", "number": "6.1", "slug": "06-01-check-for-bugs", "title": "Check for Bugs!"}, {"chapter": 6, "chapter_id": "06-anwendung", "chapter_title": "Application", "number": "6.2", "slug": "06-02-umgang-mit-zufall", "title": "Dealing with Randomness"}, {"chapter": 6, "chapter_id": "06-anwendung", "chapter_title": "Application", "number": "6.3", "slug": "06-03-parameter-und-aenderungen", "title": "Parameters and Changes"}, {"chapter": 6, "chapter_id": "06-anwendung", "chapter_title": "Application", "number": "6.4", "slug": "06-04-population-und-diversitaet", "title": "Population and Diversity"}, {"chapter": 6, "chapter_id": "06-anwendung", "chapter_title": "Application", "number": "6.5", "slug": "06-05-problem-spezifisches-wissen", "title": "Using Problem-Specific Knowledge"}, {"chapter": 6, "chapter_id": "06-anwendung", "chapter_title": "Application", "number": "6.6", "slug": "06-06-ergebnisse-sichern", "title": "Securing Results"}, {"chapter": 6, "chapter_id": "06-anwendung", "chapter_title": "Application", "number": "6.7", "slug": "06-07-statistik-und-dokumentation", "title": "Statistics and Documentation"}, {"chapter": 6, "chapter_id": "06-anwendung", "chapter_title": "Application", "number": "6.8", "slug": "06-08-theorie-und-praxis", "title": "Theory and Practice in EA Research"}, {"chapter": 6, "chapter_id": "06-anwendung", "chapter_title": "Application", "number": "6.9", "slug": "06-09-no-free-lunch", "title": "No-Free-Lunch Theorem"}, {"chapter": 6, "chapter_id": "06-anwendung", "chapter_title": "Application", "number": "6.10", "slug": "06-10-monte-carlo-simulation", "title": "Monte-Carlo Simulation"}, {"chapter": 6, "chapter_id": "06-anwendung", "chapter_title": "Application", "number": "6.11", "slug": "06-11-fallstudie-owas", "title": "Case Study: OWAS Posture Classification"}, {"chapter": 6, "chapter_id": "06-anwendung", "chapter_title": "Application", "number": "6.12", "slug": "06-12-fallstudie-pid-regler", "title": "Case Study: Online Optimization of a PID Controller"}, {"chapter": 6, "chapter_id": "06-anwendung", "chapter_title": "Application", "number": "6.13", "slug": "06-13-quiz", "title": "Quiz: Application"}]}</script>
+<script id="ui-strings" type="application/json">{"progress_visited": "{visited} of {total} lessons visited", "quiz_score": "Interim score: {correct} of {total} questions answered correctly.", "runnable_error": "Error: ", "runnable_no_output": "(no output)"}</script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#inhalt">Skip to content</a>
+<button type="button" class="nav-toggle" aria-label="Toggle navigation">☰</button>
+<div class="layout">
+<nav class="sidebar" aria-label="Chapter navigation">
+<p class="sidebar-module"><a href="../index.html">Evolutionary Algorithms</a><br><span class="sidebar-semester">SS 2027</span></p>
+<p class="progress-indicator" data-progress>– of – lessons visited</p>
+<details class="sidebar-group"><summary class="sidebar-chapter"><span class="sidebar-chapter-num">1.</span> Introduction to Evolutionary Algorithms</summary>
+<ul class="sidebar-lessons">
+<li><a href="../pages/01-01-anpassung-durch-mutation-und-selektion.html">1.1 Adaptation through Mutation and Selection</a></li>
+<li><a href="../pages/01-02-darwin-wallace-und-mendel.html">1.2 Darwin, Wallace and Mendel</a></li>
+<li><a href="../pages/01-03-was-ist-ein-algorithmus.html">1.3 What Is an Algorithm?</a></li>
+<li><a href="../pages/01-04-ea-als-heuristiken.html">1.4 Evolutionary Algorithms as Heuristics</a></li>
+<li><a href="../pages/01-05-vier-grundeigenschaften.html">1.5 Four Common Properties</a></li>
+<li><a href="../pages/01-06-klassische-varianten.html">1.6 The Classical Variants</a></li>
+<li><a href="../pages/01-07-bergsteiger-metapher.html">1.7 Hiking in the Fog</a></li>
+<li><a href="../pages/01-08-bergsteiger-algorithmus.html">1.8 The Hill Climbing Algorithm</a></li>
+<li><a href="../pages/01-09-steepest-descent.html">1.9 Steepest Descent Hill Climbing</a></li>
+<li><a href="../pages/01-10-anwendung-hill-climbing.html">1.10 Application: Hill Climbing Interactively</a></li>
+<li><a href="../pages/01-11-multimodalitaet-und-population.html">1.11 Multimodality and Population</a></li>
+<li><a href="../pages/01-12-iterative-anpassung-und-population.html">1.12 Iterative Adaptation and Population</a></li>
+<li><a href="../pages/01-13-variation-und-rekombination.html">1.13 Variation, Selection and Recombination</a></li>
+<li><a href="../pages/01-14-quiz.html">1.14 Quiz: Introduction</a></li>
+</ul>
+</details>
+<details class="sidebar-group"><summary class="sidebar-chapter"><span class="sidebar-chapter-num">2.</span> Genetic Algorithms</summary>
+<ul class="sidebar-lessons">
+<li><a href="../pages/02-01-geschichte-der-genetischen-algorithmen.html">2.1 History of genetic algorithms</a></li>
+<li><a href="../pages/02-02-der-ga-algorithmus.html">2.2 The GA algorithm</a></li>
+<li><a href="../pages/02-03-initialisierung-und-abbruch.html">2.3 Initialization and termination</a></li>
+<li><a href="../pages/02-04-fitness-und-kostenfunktion.html">2.4 Fitness and cost function</a></li>
+<li><a href="../pages/02-05-selektion-rekombination-mutation.html">2.5 Selection, recombination, mutation</a></li>
+<li><a href="../pages/02-06-elitismus-und-kodierung.html">2.6 Elitism and encoding</a></li>
+<li><a href="../pages/02-07-anwendung-ga.html">2.7 Application: An interactive mini-GA</a></li>
+<li><a href="../pages/02-08-differential-evolution.html">2.8 Differential Evolution</a></li>
+<li><a href="../pages/02-09-de-mutation-vererbung-selektion.html">2.9 DE: Mutation, inheritance, selection</a></li>
+<li><a href="../pages/02-10-quiz.html">2.10 Quiz: Genetic Algorithms</a></li>
+</ul>
+</details>
+<details class="sidebar-group"><summary class="sidebar-chapter"><span class="sidebar-chapter-num">3.</span> Evolutionary Programming</summary>
+<ul class="sidebar-lessons">
+<li><a href="../pages/03-01-definition-eines-endlichen-automaten.html">3.1 Definition of a Finite Automaton</a></li>
+<li><a href="../pages/03-02-zustandsdiagramm.html">3.2 State Diagram</a></li>
+<li><a href="../pages/03-03-arten-und-anwendung.html">3.3 Types of Finite Automata</a></li>
+<li><a href="../pages/03-04-anwendung-fsm.html">3.4 Application: Interactive FSM</a></li>
+<li><a href="../pages/03-05-quiz.html">3.5 Quiz: Evolutionary Programming</a></li>
+</ul>
+</details>
+<details class="sidebar-group"><summary class="sidebar-chapter"><span class="sidebar-chapter-num">4.</span> Neuroevolutionary Algorithms</summary>
+<ul class="sidebar-lessons">
+<li><a href="../pages/04-01-perzeptron.html">4.1 The Perceptron</a></li>
+<li><a href="../pages/04-02-aktivierungsfunktionen.html">4.2 Activation Functions</a></li>
+<li><a href="../pages/04-03-multilayer-perceptrons.html">4.3 Multilayer Perceptrons</a></li>
+<li><a href="../pages/04-04-training-von-knn.html">4.4 Training ANNs</a></li>
+<li><a href="../pages/04-05-neat-grundlagen.html">4.5 NEAT: Fundamentals</a></li>
+<li><a href="../pages/04-06-neat-drei-eigenheiten.html">4.6 NEAT: Three Distinctive Features</a></li>
+<li><a href="../pages/04-07-neat-algorithmus.html">4.7 NEAT: The Algorithm</a></li>
+<li><a href="../pages/04-08-quiz.html">4.8 Quiz: Neuroevolution</a></li>
+</ul>
+</details>
+<details class="sidebar-group" open><summary class="sidebar-chapter"><span class="sidebar-chapter-num">5.</span> Special Optimization Problems</summary>
+<ul class="sidebar-lessons">
+<li><a href="../pages/05-01-randbedingungen.html">5.1 Constraints</a></li>
+<li class="active"><a href="../pages/05-02-eigenschaften-von-randbedingungen.html">5.2 Properties of Constraints</a></li>
+<li><a href="../pages/05-03-restriktive-methoden.html">5.3 Restrictive Methods</a></li>
+<li><a href="../pages/05-04-tolerante-methoden.html">5.4 Tolerant Methods</a></li>
+<li><a href="../pages/05-05-dekoder-und-straf.html">5.5 Decoder Approach and Penalty Functions</a></li>
+<li><a href="../pages/05-06-mehrzieloptimierung.html">5.6 Multi-Objective Optimization</a></li>
+<li><a href="../pages/05-07-pareto-dominanz-und-front.html">5.7 Pareto Dominance and Pareto Front</a></li>
+<li><a href="../pages/05-08-techniken-zur-mehrzieloptimierung.html">5.8 Techniques for Multi-Objective Optimization</a></li>
+<li><a href="../pages/05-09-hypervolume.html">5.9 Hypervolume</a></li>
+<li><a href="../pages/05-10-zeitabhaengige-probleme.html">5.10 Time-Dependent Optimization Problems</a></li>
+<li><a href="../pages/05-11-approximative-bewertung.html">5.11 Approximate Evaluation</a></li>
+<li><a href="../pages/05-12-koevolution.html">5.12 Co-evolution and Test Cases</a></li>
+<li><a href="../pages/05-13-quiz.html">5.13 Quiz: Special Optimization Problems</a></li>
+</ul>
+</details>
+<details class="sidebar-group"><summary class="sidebar-chapter"><span class="sidebar-chapter-num">6.</span> Application</summary>
+<ul class="sidebar-lessons">
+<li><a href="../pages/06-01-check-for-bugs.html">6.1 Check for Bugs!</a></li>
+<li><a href="../pages/06-02-umgang-mit-zufall.html">6.2 Dealing with Randomness</a></li>
+<li><a href="../pages/06-03-parameter-und-aenderungen.html">6.3 Parameters and Changes</a></li>
+<li><a href="../pages/06-04-population-und-diversitaet.html">6.4 Population and Diversity</a></li>
+<li><a href="../pages/06-05-problem-spezifisches-wissen.html">6.5 Using Problem-Specific Knowledge</a></li>
+<li><a href="../pages/06-06-ergebnisse-sichern.html">6.6 Securing Results</a></li>
+<li><a href="../pages/06-07-statistik-und-dokumentation.html">6.7 Statistics and Documentation</a></li>
+<li><a href="../pages/06-08-theorie-und-praxis.html">6.8 Theory and Practice in EA Research</a></li>
+<li><a href="../pages/06-09-no-free-lunch.html">6.9 No-Free-Lunch Theorem</a></li>
+<li><a href="../pages/06-10-monte-carlo-simulation.html">6.10 Monte-Carlo Simulation</a></li>
+<li><a href="../pages/06-11-fallstudie-owas.html">6.11 Case Study: OWAS Posture Classification</a></li>
+<li><a href="../pages/06-12-fallstudie-pid-regler.html">6.12 Case Study: Online Optimization of a PID Controller</a></li>
+<li><a href="../pages/06-13-quiz.html">6.13 Quiz: Application</a></li>
+</ul>
+</details>
+</nav>
+<main class="content" id="inhalt">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Evolutionary Algorithms</a> <span aria-hidden="true">›</span> Special Optimization Problems <span aria-hidden="true">›</span> <span aria-current="page">5.2 Properties of Constraints</span></nav>
+<nav class="lang-switch" aria-label="Language"><span class="lang-switch-label">Language</span> <a href="../../de/pages/05-02-eigenschaften-von-randbedingungen.html" hreflang="de" title="Deutsch">DE</a> <span class="lang-current" aria-current="page">EN</span> <a class="lang-all" href="../../index.html">All languages</a></nav>
+<article>
+<h1>5.2 Properties of Constraints</h1>
+<p>Before choosing a treatment method, one should check the constraints for five properties:</p>
+<ul><li>a) <strong>Gradability</strong>: Is the constraint a boolean condition? Or can we determine the <strong>degree of violation</strong>?</li><li>b) <strong>Evaluability</strong>: Can the evaluation function be computed at all for an invalid individual?</li><li>c) <strong>Effort/Difficulty</strong>: How laborious is it to find a valid individual?</li><li>d) <strong>Repairability</strong>: Can an invalid individual be modified and made valid?</li><li>e) <strong>Knowability</strong>: Is the boundary between valid and invalid individuals known (in advance)?</li></ul>
+<aside class="note"><p class="note-title">Why this matters</p><p>These properties determine the sensible choice of method: only what is repairable can be genetically repaired; only what is gradable allows a penalizing evaluation; the decoder approach requires knowability.</p></aside>
+</article>
+<nav class="pager" aria-label="Previous/next"><a class="pager-prev" href="05-01-randbedingungen.html">← 5.1 Constraints</a><a class="pager-next" href="05-03-restriktive-methoden.html">5.3 Restrictive Methods →</a></nav>
+<footer class="page-footer">
+<p>Evolutionary Algorithms · SS 2027 · Prof. Dr.-Ing. Christian Lins — learning platform, fully static, no server.</p>
+</footer>
+</main>
+<aside class="progress-rail" aria-label="Learning progress">
+<div class="progress-rail-inner">
+<p class="progress-rail-title">Learning progress</p>
+<div class="progress-bar" role="img" aria-label="Learning progress"><span class="progress-bar-fill" data-progress-bar></span></div>
+<p class="progress-rail-count" data-progress>– of – lessons visited</p>
+</div>
+</aside>
+</div>
+</body>
+</html>
