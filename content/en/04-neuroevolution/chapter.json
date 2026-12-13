@@ -1,0 +1,41 @@
+{
+  "id": "04-neuroevolution",
+  "title": "Neuroevolutionary Algorithms",
+  "description": "Evolving artificial neural networks: fundamentals of ANNs and the NEAT algorithm for topologies and weights.",
+  "source": "materials/04_Skript/EvolAlgo/06_neuro.tex",
+  "machine_translated": true,
+  "lessons": [
+    {
+      "slug": "04-01-perzeptron",
+      "title": "The Perceptron"
+    },
+    {
+      "slug": "04-02-aktivierungsfunktionen",
+      "title": "Activation Functions"
+    },
+    {
+      "slug": "04-03-multilayer-perceptrons",
+      "title": "Multilayer Perceptrons"
+    },
+    {
+      "slug": "04-04-training-von-knn",
+      "title": "Training ANNs"
+    },
+    {
+      "slug": "04-05-neat-grundlagen",
+      "title": "NEAT: Fundamentals"
+    },
+    {
+      "slug": "04-06-neat-drei-eigenheiten",
+      "title": "NEAT: Three Distinctive Features"
+    },
+    {
+      "slug": "04-07-neat-algorithmus",
+      "title": "NEAT: The Algorithm"
+    },
+    {
+      "slug": "04-08-quiz",
+      "title": "Quiz: Neuroevolution"
+    }
+  ]
+}

@@ -19,6 +19,31 @@
     try { return JSON.parse(el.textContent); } catch (e) { return null; }
   }
 
+  /* Lokalisierung: vom Build injizierte UI-Texte, mit deutschen Defaults */
+  var UI_DEFAULTS = {
+    progress_visited: "{visited} von {total} Lektionen besucht",
+    quiz_score: "Zwischenstand: {correct} von {total} Fragen richtig beantwortet.",
+    runnable_error: "Fehler: ",
+    runnable_no_output: "(keine Ausgabe)"
+  };
+  function uiStrings() {
+    var el = document.getElementById("ui-strings");
+    var s = {};
+    for (var k in UI_DEFAULTS) s[k] = UI_DEFAULTS[k];
+    if (el) {
+      try {
+        var parsed = JSON.parse(el.textContent);
+        for (var k2 in parsed) s[k2] = parsed[k2];
+      } catch (e) { /* Defaults behalten */ }
+    }
+    return s;
+  }
+  function fmt(template, vars) {
+    return template.replace(/\{(\w+)\}/g, function (m, key) {
+      return (key in vars) ? vars[key] : m;
+    });
+  }
+
   /* ---------------- Fortschritt: besuchte Lektionen ---------------- */
   function initProgress() {
     var m = manifest();
@@ -31,9 +56,14 @@
       visited.push(slug);
       safeSet(key, JSON.stringify(visited));
     }
+    var strings = uiStrings();
+    var text = fmt(strings.progress_visited, { visited: visited.length, total: m.lessons.length });
     var indicators = document.querySelectorAll("[data-progress]");
-    var text = visited.length + " von " + m.lessons.length + " Lektionen besucht";
     for (var i = 0; i < indicators.length; i++) indicators[i].textContent = text;
+    /* Fortschrittsbalken (rechte Rail, Desktop) */
+    var pct = m.lessons.length ? Math.round((visited.length / m.lessons.length) * 100) : 0;
+    var bars = document.querySelectorAll("[data-progress-bar]");
+    for (var b = 0; b < bars.length; b++) bars[b].style.width = pct + "%";
   }
 
   function currentSlug() {
@@ -50,6 +80,13 @@
     toggle.addEventListener("click", function () {
       sidebar.classList.toggle("open");
     });
+    /* Mobil: Drawer nach der Auswahl einer Lektion schließen */
+    var links = sidebar.querySelectorAll("a");
+    for (var i = 0; i < links.length; i++) {
+      links[i].addEventListener("click", function () {
+        sidebar.classList.remove("open");
+      });
+    }
   }
 
   /* ---------------- Quiz ---------------- */
@@ -71,6 +108,7 @@
     try { results = JSON.parse(safeGet(storeKey) || "{}"); } catch (e) { results = {}; }
 
     var scoreEl = section.querySelector(".quiz-score");
+    var strings = uiStrings();
 
     function updateScore() {
       var answered = 0, correct = 0;
@@ -80,7 +118,7 @@
       }
       if (answered > 0) {
         scoreEl.hidden = false;
-        scoreEl.textContent = "Zwischenstand: " + correct + " von " + quiz.items.length + " Fragen richtig beantwortet.";
+        scoreEl.textContent = fmt(strings.quiz_score, { correct: correct, total: quiz.items.length });
       }
     }
 
@@ -195,6 +233,7 @@
     var output = block.querySelector(".runnable-output");
     var btn = block.querySelector(".runnable-run");
     if (!input || !output || !btn) return;
+    var strings = uiStrings();
     btn.addEventListener("click", function () {
       var lines = [];
       var fakeConsole = {
@@ -207,9 +246,9 @@
         /* Sandboxed, lokal: Function-Konstruktor, keine Module, keine DOM-Zugriffe */
         var fn = new Function("console", input.value);
         fn(fakeConsole);
-        output.textContent = lines.join("\n") || "(keine Ausgabe)";
+        output.textContent = lines.join("\n") || strings.runnable_no_output;
       } catch (e) {
-        output.textContent = "Fehler: " + e.message;
+        output.textContent = strings.runnable_error + e.message;
       }
     });
   }

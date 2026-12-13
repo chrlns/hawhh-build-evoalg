@@ -1,0 +1,5 @@
+As a first introduction to the evolutionary algorithms, the **hill climbing algorithm** is often used. Hill climbing is a family of simple yet often effective optimization algorithms.
+
+Suppose we want to reach the highest point in a landscape, e.g. a mountain range, in which we cannot survey everything because of the thick fog. A first strategy: take a step in the direction with the steepest slope. After the step (or several steps), we check whether we are still going in the direction with the steepest slope. We only look at what is directly under our feet — we pursue a **local search strategy**.
+
+If there were no fog, it would probably be wiser to look around thoroughly and continue our path toward the presumably highest elevation. Such a **global search strategy** is often practically impossible to carry out — in our example, we are walking through fog and have no view of the peaks.

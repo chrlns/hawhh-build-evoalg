@@ -11,9 +11,18 @@
   "languages": [
     "de",
     "en",
-    "ar",
-    "uk",
-    "ru"
+    "fr",
+    "es",
+    "it",
+    "pt",
+    "nl",
+    "ru",
+    "zh",
+    "ja",
+    "ko",
+    "pl",
+    "cs",
+    "tr"
   ],
   "chapter_order": [
     "01-einfuehrung",

@@ -1,10 +1,15 @@
-#!/usr/bin/env python3
 """Statischer Build für die Lernplattform 'Evolutionäre Algorithmen'.
 
 Wandelt content/<lang>/** (Markdown-Subset + chapter.json + *.quiz.json)
-in eine vollständig statische Website unter publish_dir um.
-Keine externen Abhängigkeiten, nur Python-Standardbibliothek.
+in eine vollständig statische, mehrsprachige Website unter publish_dir um.
 
+Struktur:
+    publish_dir/index.html          -> neutrale Präambel + Sprachwahl
+    publish_dir/<lang>/index.html   -> Kursübersicht (Heimatseite der Sprache)
+    publish_dir/<lang>/pages/*.html -> Lektionen
+    publish_dir/<lang>/assets|data/ -> Framework + Manifest/Quizdaten (pro Sprache)
+
+Keine externen Abhängigkeiten, nur Python-Standardbibliothek.
 Aufruf:  python3 scripts/build.py   (aus der Repository-Wurzel)
 """
 import html
@@ -22,6 +27,110 @@ MEDIA_MAP = {
     "fletcher_powell.png": "materials/06_Plots/fletcher_powell.png",
 }
 
+# Anzeigename + ISO-Code für alle im Projekt geplanten Sprachen
+LANG_NAMES = {
+    "de": "Deutsch",
+    "en": "English",
+    "fr": "Français",
+    "es": "Español",
+    "it": "Italiano",
+    "pt": "Português",
+    "nl": "Nederlands",
+    "ru": "Русский",
+    "zh": "中文",
+    "ja": "日本語",
+    "ko": "한국어",
+    "pl": "Polski",
+    "cs": "Čeština",
+    "tr": "Türkçe",
+    "ar": "العربية",
+    "uk": "Українська",
+}
+
+# UI-Texte pro Sprache. Schlüssel mit {visited}/{total}/{correct} werden zur
+# Laufzeit (site.js) befüllt; der Rest wird vom Build-Script eingesetzt.
+UI_STRINGS = {
+    "de": {
+        "note_default_title": "Hinweis",
+        "runnable_hint": "Code bearbeiten und ausführen (läuft lokal im Browser, ohne JavaScript bleibt der Code als Text sichtbar):",
+        "runnable_run": "Ausführen",
+        "quiz_heading": "Überprüfe dein Verständnis",
+        "quiz_check": "Prüfen",
+        "quiz_solution": "Lösung & Erklärung",
+        "quiz_correct": "Richtig:",
+        "quiz_your_answer": "Ihre Antwort:",
+        "quiz_noscript": "JavaScript ist deaktiviert: Die Lösungen sind unten direkt einsehbar. Fortschritt und sofortige Rückmeldung werden ohne JavaScript nicht gespeichert.",
+        "skip_to_content": "Zum Inhalt springen",
+        "nav_toggle": "Navigation ein-/ausblenden",
+        "nav_label": "Kapitelnavigation",
+        "breadcrumb_label": "Brotkrumen",
+        "pager_label": "Vor/Zurück",
+        "progress_title": "Lernfortschritt",
+        "progress_label": "Lernfortschritt",
+        "progress_placeholder": "– von – Lektionen besucht",
+        "progress_visited": "{visited} von {total} Lektionen besucht",
+        "quiz_score": "Zwischenstand: {correct} von {total} Fragen richtig beantwortet.",
+        "runnable_error": "Fehler: ",
+        "runnable_no_output": "(keine Ausgabe)",
+        "footer_text": "{module} · {semester} · {author} — Lernplattform, rein statisch, ohne Server.",
+        "lang_label": "Sprache",
+        "lang_all": "Alle Sprachen",
+        "course_home": "Kursübersicht",
+        "machine_translated_badge": "maschinell übersetzt",
+        "original_badge": "Originalfassung",
+    },
+    "en": {
+        "note_default_title": "Note",
+        "runnable_hint": "Edit and run the code (runs locally in the browser; without JavaScript the code stays visible as text):",
+        "runnable_run": "Run",
+        "quiz_heading": "Check your understanding",
+        "quiz_check": "Check",
+        "quiz_solution": "Solution & explanation",
+        "quiz_correct": "Correct:",
+        "quiz_your_answer": "Your answer:",
+        "quiz_noscript": "JavaScript is disabled: the solutions are visible below. Progress and instant feedback are not saved without JavaScript.",
+        "skip_to_content": "Skip to content",
+        "nav_toggle": "Toggle navigation",
+        "nav_label": "Chapter navigation",
+        "breadcrumb_label": "Breadcrumb",
+        "pager_label": "Previous/next",
+        "progress_title": "Learning progress",
+        "progress_label": "Learning progress",
+        "progress_placeholder": "– of – lessons visited",
+        "progress_visited": "{visited} of {total} lessons visited",
+        "quiz_score": "Interim score: {correct} of {total} questions answered correctly.",
+        "runnable_error": "Error: ",
+        "runnable_no_output": "(no output)",
+        "footer_text": "{module} · {semester} · {author} — learning platform, fully static, no server.",
+        "lang_label": "Language",
+        "lang_all": "All languages",
+        "course_home": "Course overview",
+        "machine_translated_badge": "machine-translated",
+        "original_badge": "original version",
+    },
+}
+
+# Aktive Sprachtexte (wird pro Sprache gesetzt); Default = default_language
+STRINGS = dict(UI_STRINGS["de"])
+
+
+def set_strings(lang, default_lang="de"):
+    global STRINGS
+    STRINGS = dict(UI_STRINGS.get(default_lang, UI_STRINGS["de"]))
+    STRINGS.update(UI_STRINGS.get(lang, {}))
+
+
+def t(key):
+    return STRINGS.get(key, UI_STRINGS["de"].get(key, key))
+
+
+def runtime_strings(lang, default_lang="de"):
+    """Teilmenge der UI-Texte für site.js (Laufzeit)."""
+    base = dict(UI_STRINGS.get(default_lang, {}))
+    base.update(UI_STRINGS.get(lang, {}))
+    keys = ["progress_visited", "quiz_score", "runnable_error", "runnable_no_output"]
+    return {k: base[k] for k in keys if k in base}
+
 
 def read(path):
     with open(path, encoding="utf-8") as f:
@@ -32,6 +141,12 @@ def write(path, content):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
         f.write(content)
+
+
+def module_title(config, lang):
+    titles = config["module"].get("title", {})
+    default = config.get("default_language", "de")
+    return titles.get(lang) or titles.get(default) or next(iter(titles.values()), "")
 
 
 # ---------------------------------------------------------------------------
@@ -148,13 +263,13 @@ def convert(markdown):
             while i < n and lines[i].strip().startswith("|"):
                 rows.append([c.strip() for c in lines[i].strip().strip("|").split("|")])
                 i += 1
-            t = ["<table>", "<thead><tr>"]
-            t += [f"<th>{inline(c)}</th>" for c in header]
-            t.append("</tr></thead><tbody>")
+            t_ = ["<table>", "<thead><tr>"]
+            t_ += [f"<th>{inline(c)}</th>" for c in header]
+            t_.append("</tr></thead><tbody>")
             for row in rows:
-                t.append("<tr>" + "".join(f"<td>{inline(c)}</td>" for c in row) + "</tr>")
-            t.append("</tbody></table>")
-            out.append("".join(t))
+                t_.append("<tr>" + "".join(f"<td>{inline(c)}</td>" for c in row) + "</tr>")
+            t_.append("</tbody></table>")
+            out.append("".join(t_))
             continue
 
         # Listen (eine Ebene)
@@ -192,7 +307,7 @@ def convert(markdown):
 
 def component(name, attrs, body):
     if name == "note":
-        title = html.escape(attrs.get("title", "Hinweis"), quote=False)
+        title = html.escape(attrs.get("title", t("note_default_title")), quote=False)
         return (
             f'<aside class="note"><p class="note-title">{title}</p>'
             + convert(body)
@@ -203,9 +318,9 @@ def component(name, attrs, body):
         code = body.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
         return (
             f'<div class="runnable" data-lang="{html.escape(lang, quote=True)}">'
-            '<p class="runnable-hint">Code bearbeiten und ausführen (läuft lokal im Browser, ohne JavaScript bleibt der Code als Text sichtbar):</p>'
+            f'<p class="runnable-hint">{html.escape(t("runnable_hint"), quote=False)}</p>'
             f'<textarea class="runnable-input" spellcheck="false" rows="12">{code}</textarea>'
-            '<p><button type="button" class="runnable-run">Ausführen</button></p>'
+            f'<p><button type="button" class="runnable-run">{html.escape(t("runnable_run"), quote=False)}</button></p>'
             '<pre class="runnable-output" aria-live="polite"></pre>'
             "</div>"
         )
@@ -245,12 +360,12 @@ def render_quiz(quiz, slug):
             parts.append("</ul>")
         elif itype == "text":
             parts.append(
-                f'<p><label>Ihre Antwort: <input type="text" class="quiz-text" '
+                f'<p><label>{html.escape(t("quiz_your_answer"), quote=False)} <input type="text" class="quiz-text" '
                 f'data-pattern="{html.escape(item.get("answer_pattern", ""), quote=True)}"></label></p>'
             )
         else:
             raise ValueError(f"Unbekannter Quiz-Typ: {itype}")
-        parts.append('<p><button type="button" class="quiz-check">Prüfen</button></p>')
+        parts.append(f'<p><button type="button" class="quiz-check">{html.escape(t("quiz_check"), quote=False)}</button></p>')
         # Lösung + Erklärung: ohne JS sichtbar (details), mit JS verwaltet der Quiz-Code
         if itype == "text":
             correct_txt = item.get("answer_pattern", "")
@@ -261,8 +376,8 @@ def render_quiz(quiz, slug):
             else:
                 correct_txt = item["options"][correct]
         parts.append(
-            '<details class="quiz-solution"><summary>Lösung &amp; Erklärung</summary>'
-            f'<p class="quiz-correct"><strong>Richtig:</strong> {html.escape(correct_txt, quote=False)}</p>'
+            f'<details class="quiz-solution"><summary>{html.escape(t("quiz_solution"), quote=False)}</summary>'
+            f'<p class="quiz-correct"><strong>{html.escape(t("quiz_correct"), quote=False)}</strong> {html.escape(correct_txt, quote=False)}</p>'
             f'<p class="quiz-explanation">{inline(item.get("explanation", ""))}</p>'
             "</details>"
         )
@@ -273,10 +388,9 @@ def render_quiz(quiz, slug):
     quiz_json = json.dumps(quiz, ensure_ascii=False).replace("</", "<\\/")
     return (
         f'<section class="quiz" data-quiz="{html.escape(slug, quote=True)}">'
-        "<h2>Überprüfe dein Verständnis</h2>"
+        f'<h2>{html.escape(t("quiz_heading"), quote=False)}</h2>'
         f'<script type="application/json" class="quiz-data">{quiz_json}</script>'
-        '<noscript><p class="quiz-noscript">JavaScript ist deaktiviert: Die Lösungen sind unten direkt einsehbar. '
-        "Fortschritt und sofortige Rückmeldung werden ohne JavaScript nicht gespeichert.</p></noscript>"
+        f'<noscript><p class="quiz-noscript">{html.escape(t("quiz_noscript"), quote=False)}</p></noscript>'
         '<div class="quiz-score" hidden></div>'
         '<ol class="quiz-list">' + "".join(items_html) + "</ol>"
         "</section>"
@@ -284,11 +398,11 @@ def render_quiz(quiz, slug):
 
 
 # ---------------------------------------------------------------------------
-# Seiten
+# Templates
 # ---------------------------------------------------------------------------
 
 PAGE_TEMPLATE = """<!DOCTYPE html>
-<html lang="de">
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -296,35 +410,44 @@ PAGE_TEMPLATE = """<!DOCTYPE html>
 <meta name="description" content="{description}">
 <link rel="stylesheet" href="{root}assets/css/style.css">
 <script id="manifest-data" type="application/json">{manifest}</script>
+<script id="ui-strings" type="application/json">{ui_strings}</script>
 <script src="{root}assets/js/site.js" defer></script>
 </head>
 <body>
-<a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
-<button type="button" class="nav-toggle" aria-label="Navigation ein-/ausblenden">☰</button>
+<a class="skip-link" href="#inhalt">{skip_to_content}</a>
+<button type="button" class="nav-toggle" aria-label="{nav_toggle}">☰</button>
 <div class="layout">
-<nav class="sidebar" aria-label="Kapitelnavigation">
+<nav class="sidebar" aria-label="{nav_label}">
 <p class="sidebar-module"><a href="{root}index.html">{module_title}</a><br><span class="sidebar-semester">{semester}</span></p>
-<p class="progress-indicator" data-progress>– von – Lektionen besucht</p>
+<p class="progress-indicator" data-progress>{progress_placeholder}</p>
 {sidebar}
 </nav>
 <main class="content" id="inhalt">
-<nav class="breadcrumb" aria-label="Brotkrumen">{breadcrumb}</nav>
+<nav class="breadcrumb" aria-label="{breadcrumb_label}">{breadcrumb}</nav>
+{lang_switch}
 <article>
 <h1>{title}</h1>
 {body}
 </article>
-<nav class="pager" aria-label="Vor/Zurück">{pager}</nav>
+<nav class="pager" aria-label="{pager_label}">{pager}</nav>
 <footer class="page-footer">
-<p>{module_title} · {semester} · {author} — Lernplattform, rein statisch, ohne Server.</p>
+<p>{footer_text}</p>
 </footer>
 </main>
+<aside class="progress-rail" aria-label="{progress_label}">
+<div class="progress-rail-inner">
+<p class="progress-rail-title">{progress_title}</p>
+<div class="progress-bar" role="img" aria-label="{progress_title}"><span class="progress-bar-fill" data-progress-bar></span></div>
+<p class="progress-rail-count" data-progress>{progress_placeholder}</p>
+</div>
+</aside>
 </div>
 </body>
 </html>
 """
 
-INDEX_TEMPLATE = """<!DOCTYPE html>
-<html lang="de">
+HOME_TEMPLATE = """<!DOCTYPE html>
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -332,41 +455,154 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
 <meta name="description" content="Statische Lernplattform zum Modul {module_title} ({semester}).">
 <link rel="stylesheet" href="assets/css/style.css">
 <script id="manifest-data" type="application/json">{manifest}</script>
+<script id="ui-strings" type="application/json">{ui_strings}</script>
 <script src="assets/js/site.js" defer></script>
 </head>
 <body>
+<a class="skip-link" href="#inhalt">{skip_to_content}</a>
+<button type="button" class="nav-toggle" aria-label="{nav_toggle}">☰</button>
 <div class="layout">
-<nav class="sidebar" aria-label="Kapitelnavigation">
+<nav class="sidebar" aria-label="{nav_label}">
 <p class="sidebar-module"><a href="index.html">{module_title}</a><br><span class="sidebar-semester">{semester}</span></p>
-<p class="progress-indicator" data-progress>– von – Lektionen besucht</p>
+<p class="progress-indicator" data-progress>{progress_placeholder}</p>
 {sidebar}
 </nav>
 <main class="content" id="inhalt">
+{lang_switch}
 <h1>{module_title}</h1>
 <p class="lead">{intro}</p>
+{notice}
 {chapters}
 <footer class="page-footer">
-<p>{module_title} · {semester} · {author} — Lernplattform, rein statisch, ohne Server.</p>
+<p>{footer_text}</p>
 </footer>
 </main>
+<aside class="progress-rail" aria-label="{progress_label}">
+<div class="progress-rail-inner">
+<p class="progress-rail-title">{progress_title}</p>
+<div class="progress-bar" role="img" aria-label="{progress_title}"><span class="progress-bar-fill" data-progress-bar></span></div>
+<p class="progress-rail-count" data-progress>{progress_placeholder}</p>
+</div>
+</aside>
 </div>
 </body>
 </html>
 """
 
+PREAMBLE_TEMPLATE = """<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{module_title} — {semester}</title>
+<meta name="description" content="Statische, mehrsprachige Lernplattform zum Modul {module_title} ({semester}).">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="preamble-body">
+<main class="preamble">
+<header class="preamble-header">
+<p class="preamble-kicker">{semester} · {author}</p>
+<h1>{module_title}</h1>
+</header>
+<p class="lead">{intro}</p>
+<nav class="lang-grid" aria-label="{lang_label}">
+<p class="lang-grid-title">{lang_label}</p>
+<ul class="lang-grid-list">{lang_links}</ul>
+</nav>
+<aside class="note preamble-note">
+<p class="note-title">{note_title}</p>
+<p>{llm_body}</p>
+<p>{mt_body}</p>
+<p>{feedback_body}</p>
+</aside>
+<footer class="page-footer">
+<p>{footer_text}</p>
+</footer>
+</main>
+</body>
+</html>
+"""
 
-def build():
-    config = json.loads(read(os.path.join(ROOT, "site-config.json")))
-    site_dir = os.path.join(ROOT, config.get("publish_dir", "site"))
-    lang = config["default_language"]
+
+# ---------------------------------------------------------------------------
+# Bausteine
+# ---------------------------------------------------------------------------
+
+
+def sidebar_html(chapters, active_slug=None, prefix="../", open_chapter_id=None):
+    """Einklappbare Kapitel (<details>). Das aktuell offene Kapitel ist expanded."""
+    parts = []
+    for ci, ch in enumerate(chapters, start=1):
+        open_attr = " open" if ch["id"] == open_chapter_id else ""
+        parts.append(
+            f'<details class="sidebar-group"{open_attr}>'
+            f'<summary class="sidebar-chapter"><span class="sidebar-chapter-num">{ci}.</span> {html.escape(ch["title"], quote=False)}</summary>'
+        )
+        parts.append('<ul class="sidebar-lessons">')
+        for li, lesson in enumerate(ch["lessons"], start=1):
+            cls = ' class="active"' if lesson["slug"] == active_slug else ""
+            parts.append(
+                f'<li{cls}><a href="{prefix}pages/{lesson["slug"]}.html">{ci}.{li} {html.escape(lesson["title"], quote=False)}</a></li>'
+            )
+        parts.append("</ul>")
+        parts.append("</details>")
+    return "\n".join(parts)
+
+
+def lang_switch_html(lang, built_langs, kind, slug=None):
+    """Sprachumschalter. kind='page' (gleiche Lektion) oder kind='home' (Kursheimat).
+
+    built_langs: Liste von Sprachcodes, die tatsächlich gebaut wurden.
+    """
+    label = html.escape(t("lang_label"), quote=False)
+    links = []
+    for other in built_langs:
+        if other == lang:
+            links.append(f'<span class="lang-current" aria-current="page">{other.upper()}</span>')
+        else:
+            if kind == "page":
+                href = f"../../{other}/pages/{slug}.html"
+            else:
+                href = f"../{other}/index.html"
+            name = LANG_NAMES.get(other, other.upper())
+            links.append(f'<a href="{href}" hreflang="{other}" title="{html.escape(name, quote=False)}">{other.upper()}</a>')
+    home_href = "../../index.html" if kind == "page" else "../index.html"
+    all_link = f'<a class="lang-all" href="{home_href}">{html.escape(t("lang_all"), quote=False)}</a>'
+    return (
+        f'<nav class="lang-switch" aria-label="{label}">'
+        f'<span class="lang-switch-label">{label}</span> '
+        + " ".join(links)
+        + " "
+        + all_link
+        + "</nav>"
+    )
+
+
+def build_language(lang, config, site_root):
+    """Baut eine Sprache nach site_root/<lang>/. Gibt Info oder None zurück (kein Inhalt)."""
     content_root = os.path.join(ROOT, "content", lang)
+    if not os.path.isdir(content_root):
+        return None
+    # Vollständigkeit prüfen: jedes Kapitel aus chapter_order braucht chapter.json
+    for ch_id in config["chapter_order"]:
+        if not os.path.exists(os.path.join(content_root, ch_id, "chapter.json")):
+            print(f"Überspringe {lang}: Kapitel {ch_id} ohne chapter.json (unvollständig).")
+            return None
+
+    set_strings(lang, config.get("default_language", "de"))
+    out = os.path.join(site_root, lang)
+    m_title = html.escape(module_title(config, lang), quote=False)
+    semester = html.escape(config["module"]["semester"], quote=False)
+    author = html.escape(config["author"], quote=False)
+    footer_text = html.escape(
+        t("footer_text").format(module=m_title, semester=semester, author=author), quote=False
+    )
 
     chapters = []
     for ch_id in config["chapter_order"]:
         chapter = json.loads(read(os.path.join(content_root, ch_id, "chapter.json")))
         chapters.append(chapter)
 
-    # Flache Listen für Navigation/Progress
     flat = []
     for ci, ch in enumerate(chapters, start=1):
         for li, lesson in enumerate(ch["lessons"], start=1):
@@ -385,19 +621,16 @@ def build():
         "module": config["module"],
         "language": lang,
         "chapters": [
-            {
-                "id": ch["id"],
-                "title": ch["title"],
-                "lessons": [l["slug"] for l in ch["lessons"]],
-            }
+            {"id": ch["id"], "title": ch["title"], "lessons": [l["slug"] for l in ch["lessons"]]}
             for ch in chapters
         ],
         "lessons": flat,
     }
     manifest_json = json.dumps(manifest, ensure_ascii=False)
+    ui_strings_json = json.dumps(runtime_strings(lang, config.get("default_language", "de")), ensure_ascii=False)
     total = len(flat)
 
-    # Medien kopieren (nur referenzierte)
+    # Medien kopieren (nur referenzierte) + ungenutzte entfernen
     all_md = {}
     for ch in chapters:
         for lesson in ch["lessons"]:
@@ -406,7 +639,7 @@ def build():
     referenced = set()
     for md in all_md.values():
         referenced.update(re.findall(r"\.\./assets/media/([\w.\-]+)", md))
-    os.makedirs(os.path.join(site_dir, "assets", "media"), exist_ok=True)
+    os.makedirs(os.path.join(out, "assets", "media"), exist_ok=True)
     copied = {}
     for name in sorted(referenced):
         if name not in MEDIA_MAP:
@@ -414,61 +647,46 @@ def build():
         src = os.path.join(ROOT, MEDIA_MAP[name])
         if not os.path.exists(src):
             raise SystemExit(f"Quelldatei fehlt: {src}")
-        shutil.copyfile(src, os.path.join(site_dir, "assets", "media", name))
+        shutil.copyfile(src, os.path.join(out, "assets", "media", name))
         copied[name] = MEDIA_MAP[name]
-    # Nicht mehr referenzierte Medien entfernen (z. B. nach Kapitel-Entfernung)
-    media_dir = os.path.join(site_dir, "assets", "media")
+    media_dir = os.path.join(out, "assets", "media")
     for existing in os.listdir(media_dir):
         if existing not in referenced:
             os.remove(os.path.join(media_dir, existing))
 
     # Framework-Dateien
-    os.makedirs(os.path.join(site_dir, "assets", "css"), exist_ok=True)
-    os.makedirs(os.path.join(site_dir, "assets", "js"), exist_ok=True)
+    os.makedirs(os.path.join(out, "assets", "css"), exist_ok=True)
+    os.makedirs(os.path.join(out, "assets", "js"), exist_ok=True)
     shutil.copyfile(os.path.join(ROOT, "scripts", "site", "style.css"),
-                    os.path.join(site_dir, "assets", "css", "style.css"))
+                    os.path.join(out, "assets", "css", "style.css"))
     shutil.copyfile(os.path.join(ROOT, "scripts", "site", "site.js"),
-                    os.path.join(site_dir, "assets", "js", "site.js"))
+                    os.path.join(out, "assets", "js", "site.js"))
 
     # Manifest + Quizdaten
-    write(os.path.join(site_dir, "data", "manifest.json"), json.dumps(manifest, ensure_ascii=False, indent=2))
-    os.makedirs(os.path.join(site_dir, "data", "quiz"), exist_ok=True)
+    write(os.path.join(out, "data", "manifest.json"), json.dumps(manifest, ensure_ascii=False, indent=2))
+    os.makedirs(os.path.join(out, "data", "quiz"), exist_ok=True)
 
-    def sidebar_html(active_slug=None, prefix="../"):
-        parts = []
-        for ci, ch in enumerate(chapters, start=1):
-            parts.append(f'<p class="sidebar-chapter"><a href="#kap-{ch["id"]}">{ci}. {html.escape(ch["title"], quote=False)}</a></p>')
-            parts.append(f'<ul class="sidebar-lessons" id="kap-{ch["id"]}">')
-            for li, lesson in enumerate(ch["lessons"], start=1):
-                cls = ' class="active"' if lesson["slug"] == active_slug else ""
-                parts.append(
-                    f'<li{cls}><a href="{prefix}pages/{lesson["slug"]}.html">{ci}.{li} {html.escape(lesson["title"], quote=False)}</a></li>'
-                )
-            parts.append("</ul>")
-        return "\n".join(parts)
-
-    # Seiten erzeugen
-    os.makedirs(os.path.join(site_dir, "pages"), exist_ok=True)
+    # Lektionsseiten
+    os.makedirs(os.path.join(out, "pages"), exist_ok=True)
     for pos, entry in enumerate(flat):
         ch = next(c for c in chapters if c["id"] == entry["chapter_id"])
         md = all_md[entry["slug"]]
         body = convert(md)
 
-        # Quiz-Einbindung
         quiz_path = os.path.join(content_root, ch["id"], "lessons", entry["slug"] + ".quiz.json")
         if os.path.exists(quiz_path):
             quiz = json.loads(read(quiz_path))
-            write(os.path.join(site_dir, "data", "quiz", entry["slug"] + ".json"),
+            write(os.path.join(out, "data", "quiz", entry["slug"] + ".json"),
                   json.dumps(quiz, ensure_ascii=False, indent=2))
             body = body.replace(
                 f'<!--QUIZ:{html.escape(entry["slug"] + ".quiz.json", quote=True)}-->',
                 render_quiz(quiz, entry["slug"]),
             )
-            body = re.sub(r"<!--QUIZ:[^>]*-->", "", body)  # Namensabweichungen absichern
+            body = re.sub(r"<!--QUIZ:[^>]*-->", "", body)
 
         breadcrumb = (
-            f'<a href="../index.html">{html.escape(config["module"]["title"][lang], quote=False)}</a> '
-            f'<span aria-hidden="true">›</span> {entry["chapter_title"]} '
+            f'<a href="../index.html">{m_title}</a> '
+            f'<span aria-hidden="true">›</span> {html.escape(entry["chapter_title"], quote=False)} '
             f'<span aria-hidden="true">›</span> <span aria-current="page">{entry["number"]} {html.escape(entry["title"], quote=False)}</span>'
         )
 
@@ -481,32 +699,43 @@ def build():
             pager.append(f'<a class="pager-next" href="{nx["slug"]}.html">{nx["number"]} {html.escape(nx["title"], quote=False)} →</a>')
 
         page = PAGE_TEMPLATE.format(
+            lang=lang,
             title=html.escape(f'{entry["number"]} {entry["title"]}', quote=False),
-            module_title=html.escape(config["module"]["title"][lang], quote=False),
-            semester=html.escape(config["module"]["semester"], quote=False),
-            author=html.escape(config["author"], quote=False),
+            module_title=m_title,
+            semester=semester,
             description=html.escape(ch.get("description", ""), quote=False),
             root="../",
             manifest=manifest_json,
-            sidebar=sidebar_html(entry["slug"], prefix="../"),
+            ui_strings=ui_strings_json,
+            skip_to_content=html.escape(t("skip_to_content"), quote=False),
+            nav_toggle=html.escape(t("nav_toggle"), quote=False),
+            nav_label=html.escape(t("nav_label"), quote=False),
+            breadcrumb_label=html.escape(t("breadcrumb_label"), quote=False),
+            pager_label=html.escape(t("pager_label"), quote=False),
+            progress_title=html.escape(t("progress_title"), quote=False),
+            progress_label=html.escape(t("progress_label"), quote=False),
+            progress_placeholder=html.escape(t("progress_placeholder"), quote=False),
+            sidebar=sidebar_html(chapters, entry["slug"], prefix="../", open_chapter_id=entry["chapter_id"]),
+            lang_switch=lang_switch_html(lang, BUILD_LANGS, "page", entry["slug"]),
             breadcrumb=breadcrumb,
             body=body,
             pager="".join(pager),
+            footer_text=footer_text,
         )
-        write(os.path.join(site_dir, "pages", entry["slug"] + ".html"), page)
+        write(os.path.join(out, "pages", entry["slug"] + ".html"), page)
 
-    # Veraltete Seiten und Quizdaten entfernen (Strukturänderungen)
+    # Veraltete Seiten/Quizdaten in dieser Sprache entfernen
     current = {entry["slug"] for entry in flat}
-    for name in os.listdir(os.path.join(site_dir, "pages")):
+    for name in os.listdir(os.path.join(out, "pages")):
         if name.endswith(".html") and name[:-5] not in current:
-            os.remove(os.path.join(site_dir, "pages", name))
-    quiz_dir = os.path.join(site_dir, "data", "quiz")
+            os.remove(os.path.join(out, "pages", name))
+    quiz_dir = os.path.join(out, "data", "quiz")
     if os.path.isdir(quiz_dir):
         for name in os.listdir(quiz_dir):
             if name.endswith(".json") and name[:-5] not in current:
                 os.remove(os.path.join(quiz_dir, name))
 
-    # Indexseite
+    # Kurs-Heimatseite (index.html dieser Sprache)
     chapter_cards = []
     for ci, ch in enumerate(chapters, start=1):
         items = []
@@ -519,25 +748,189 @@ def build():
             f'<p>{html.escape(ch.get("description", ""), quote=False)}</p>'
             f'<ul>{" ".join(items)}</ul></section>'
         )
-    intro = (
-        "Evolutionäre Algorithmen sind eine faszinierende Klasse von naturinspirierten Optimierungsverfahren, "
-        "die sich an der biologischen Evolution orientieren. Diese Plattform führt durch die "
-        "Grundprinzipien, die klassischen Varianten, spezielle Optimierungsprobleme und die Anwendung zum Modul."
-    )
-    index = INDEX_TEMPLATE.format(
-        module_title=html.escape(config["module"]["title"][lang], quote=False),
-        semester=html.escape(config["module"]["semester"], quote=False),
-        author=html.escape(config["author"], quote=False),
+
+    intro = INTROS.get(lang) or INTROS["de"]
+
+    # Kurzer Hinweis (auch auf der Sprach-Heimatseite), vor allem für MT-Versionen
+    if lang == config.get("default_language", "de"):
+        notice = (
+            '<aside class="note"><p class="note-title">Hinweis zur Erstellung</p>'
+            "<p>Diese Lernplattform wurde mit Hilfe eines lokal laufenden Sprachmodells erstellt "
+            "und kann Fehler enthalten. Bitte Informationen kritisch hinterfragen und mit dem Dozenten besprechen.</p></aside>"
+        )
+    else:
+        notice = (
+            '<aside class="note"><p class="note-title">'
+            f'{html.escape(t("machine_translated_badge"), quote=False)}</p>'
+            "<p>Diese Sprachversion wurde maschinell übersetzt und kann sprachliche Fehler enthalten. "
+            "Bitte Informationen kritisch hinterfragen und Verbesserungshinweise an den Dozenten senden.</p></aside>"
+        )
+
+    home = HOME_TEMPLATE.format(
+        lang=lang,
+        module_title=m_title,
+        semester=semester,
+        footer_text=footer_text,
         manifest=manifest_json,
-        sidebar=sidebar_html(prefix=""),
+        ui_strings=ui_strings_json,
+        skip_to_content=html.escape(t("skip_to_content"), quote=False),
+        nav_toggle=html.escape(t("nav_toggle"), quote=False),
+        nav_label=html.escape(t("nav_label"), quote=False),
+        progress_title=html.escape(t("progress_title"), quote=False),
+        progress_label=html.escape(t("progress_label"), quote=False),
+        progress_placeholder=html.escape(t("progress_placeholder"), quote=False),
+        sidebar=sidebar_html(chapters, None, prefix="", open_chapter_id=None),
+        lang_switch=lang_switch_html(lang, BUILD_LANGS, "home"),
         intro=intro,
+        notice=notice,
         chapters=" ".join(chapter_cards),
     )
-    write(os.path.join(site_dir, "index.html"), index)
+    write(os.path.join(out, "index.html"), home)
 
-    # Build-Bericht
-    print(f"Build abgeschlossen: {total} Lektionen, {len(chapters)} Kapitel.")
-    print("Kopierte Medien: " + (", ".join(f"{k} <- {v}" for k, v in copied.items()) or "keine"))
+    return {
+        "lang": lang,
+        "title": module_title(config, lang),
+        "lessons": total,
+        "is_default": lang == config.get("default_language", "de"),
+    }
+
+
+INTROS = {
+    "de": (
+        "Evolutionäre Algorithmen sind eine faszinierende Klasse von naturinspirierten "
+        "Optimierungsverfahren, die sich an der biologischen Evolution orientieren. Diese "
+        "Plattform führt durch die Grundprinzipien, die klassischen Varianten, spezielle "
+        "Optimierungsprobleme und die Anwendung zum Modul."
+    ),
+    "en": (
+        "Evolutionary algorithms are a fascinating class of nature-inspired optimization "
+        "methods oriented on biological evolution. This platform covers the fundamental "
+        "principles, the classical variants, special optimization problems, and applications "
+        "of the module."
+    ),
+}
+
+# Sprachcodes, die in diesem Build tatsächlich erzeugt wurden (für den Sprachumschalter)
+BUILD_LANGS = []
+
+
+def build_preamble(config, site_root, built):
+    """Neutrale Startseite (Präambel + Sprachwahl) unter site_root/index.html."""
+    default = config.get("default_language", "de")
+    set_strings(default, default)
+    m_title = html.escape(module_title(config, default), quote=False)
+    semester = html.escape(config["module"]["semester"], quote=False)
+    author = html.escape(config["author"], quote=False)
+
+    lang_links = []
+    for info in built:
+        lang = info["lang"]
+        name = html.escape(LANG_NAMES.get(lang, lang.upper()), quote=False)
+        badge = t("original_badge") if info["is_default"] else t("machine_translated_badge")
+        badge_html = f' <span class="lang-badge">{html.escape(badge, quote=False)}</span>'
+        lang_links.append(
+            f'<li><a class="lang-card" href="{lang}/index.html" hreflang="{lang}">'
+            f'<span class="lang-card-name">{name}</span>'
+            f'<span class="lang-card-code">{lang.upper()}</span>{badge_html}</a></li>'
+        )
+
+    intro = INTROS.get(default, INTROS["de"])
+    # Präambel braucht ihr eigenes CSS unter site/assets/css/style.css
+    os.makedirs(os.path.join(site_root, "assets", "css"), exist_ok=True)
+    shutil.copyfile(os.path.join(ROOT, "scripts", "site", "style.css"),
+                    os.path.join(site_root, "assets", "css", "style.css"))
+    preamble = PREAMBLE_TEMPLATE.format(
+        lang=default,
+        module_title=m_title,
+        semester=semester,
+        author=author,
+        intro=intro,
+        lang_label=html.escape(t("lang_label"), quote=False),
+        lang_links=" ".join(lang_links),
+        note_title=html.escape(t("note_default_title"), quote=False) + " zur Erstellung",
+        llm_body=(
+            "Diese Lernplattform wurde mit Hilfe eines <strong>lokal laufenden</strong> und "
+            "mit <strong>regenerativ erzeugtem Strom</strong> betriebenen Sprachmodell "
+            "(LLM <em>Qwen4-35B-A3B</em>) erstellt. Sie kann <strong>Fehler</strong> enthalten. "
+            "Bitte hinterfragen Sie alle Informationen kritisch und besprechen Sie sie mit Ihrem Professor."
+        ),
+        mt_body=(
+            "Auch die übrigen Sprachversionen wurden mit diesem LLM erzeugt und können "
+            "<strong>sprachliche Fehler</strong> enthalten."
+        ),
+        feedback_body=(
+            'Über Fehler- und Verbesserungshinweise freut sich '
+            '<a href="mailto:christian.lins@haw-hamburg.de">Prof. Lins</a> '
+            'unter <a href="mailto:christian.lins@haw-hamburg.de">christian.lins@haw-hamburg.de</a> '
+            'oder als <a href="https://github.com/chrlns/hawhh-build-evoalg/issues">GitHub-Issue</a>.'
+        ),
+        footer_text=html.escape(
+            t("footer_text").format(module=m_title, semester=semester, author=author), quote=False
+        ),
+    )
+    write(os.path.join(site_root, "index.html"), preamble)
+
+
+def cleanup_stale(site_root, built_langs):
+    """Entfernt alte Strukturen aus Vorläufer-Builds (de lag früher in site/ root).
+
+    Die Präambel nutzt weiterhin site/assets/css/style.css; root-level pages/,
+    data/ und assets/js/ sind veraltet und werden entfernt.
+    """
+    for stale in ("pages", "data", os.path.join("assets", "js"), os.path.join("assets", "media")):
+        p = os.path.join(site_root, stale)
+        if os.path.isdir(p):
+            shutil.rmtree(p)
+            print(f"Entferne veraltete root-Struktur: {stale}/")
+    # Sprachverzeichnisse, die nicht (mehr) gebaut wurden
+    for name in os.listdir(site_root):
+        p = os.path.join(site_root, name)
+        if os.path.isdir(p) and name in LANG_NAMES and name not in built_langs:
+            shutil.rmtree(p)
+            print(f"Entferne veraltetes Sprachverzeichnis: {name}/")
+
+
+def complete_languages(config):
+    """Vorlauf: Sprachcodes mit vollständiger Kapitelstruktur."""
+    candidates = []
+    for lang in config["languages"]:
+        content_root = os.path.join(ROOT, "content", lang)
+        if not os.path.isdir(content_root):
+            continue
+        missing = [
+            ch_id for ch_id in config["chapter_order"]
+            if not os.path.exists(os.path.join(content_root, ch_id, "chapter.json"))
+        ]
+        if missing:
+            print(f"Überspringe {lang}: unvollständig (fehlt {', '.join(missing)}).")
+            continue
+        candidates.append(lang)
+    return candidates
+
+
+def build():
+    config = json.loads(read(os.path.join(ROOT, "site-config.json")))
+    site_root = os.path.join(ROOT, config.get("publish_dir", "site"))
+
+    global BUILD_LANGS
+    BUILD_LANGS = complete_languages(config)
+
+    built = []
+    for lang in BUILD_LANGS:
+        info = build_language(lang, config, site_root)
+        if info:
+            built.append(info)
+            print(f"Gebaut: {lang} ({info['lessons']} Lektionen) -> {lang}/")
+
+    if not built:
+        raise SystemExit("Keine Sprache mit vollständigen Inhalten gefunden.")
+
+    build_preamble(config, site_root, built)
+    print(f"Präambel geschrieben: index.html ({len(built)} Sprachen: {', '.join(BUILD_LANGS)})")
+
+    cleanup_stale(site_root, BUILD_LANGS)
+
+    print(f"Build abgeschlossen: {len(built)} Sprache(n), {built[0]['lessons']} Lektionen pro Sprache.")
 
 
 if __name__ == "__main__":

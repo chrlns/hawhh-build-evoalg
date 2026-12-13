@@ -1,0 +1,75 @@
+{
+  "lesson": "05-13-quiz",
+  "machine_translated": true,
+  "items": [
+    {
+      "type": "single-choice",
+      "question": "How do hard and soft constraints differ?",
+      "options": [
+        "Hard ones must necessarily be fulfilled (otherwise invalid); soft ones should be fulfilled, but violating individuals remain valid",
+        "Hard ones are mathematical, soft ones are numerical",
+        "Soft ones are always more important than hard ones",
+        "There is no difference"
+      ],
+      "correct": 0,
+      "explanation": "Hard constraint: not fulfillable → individual invalid. Soft: violation allowed, but undesirable.",
+      "source": "materials/01_Vorlesung/LaTeX/EvoAlg_5_SpezielleOptimierungsprobleme.tex"
+    },
+    {
+      "type": "multiple-choice",
+      "question": "Which properties of constraints are distinguished?",
+      "options": [
+        "Gradability",
+        "Repairability",
+        "Knowability",
+        "Colorfulness"
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Gradability, evaluability, effort/difficulty, repairability and knowability — not colorfulness.",
+      "source": "materials/01_Vorlesung/LaTeX/EvoAlg_5_SpezielleOptimierungsprobleme.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "When does individual B dominate individual A (Pareto dominance)?",
+      "options": [
+        "If B is better in every evaluation",
+        "If B is better in at least one evaluation and not worse in the others",
+        "If B is younger than A",
+        "If B is closer to the optimum"
+      ],
+      "correct": 1,
+      "explanation": "B dominates A if B is better with respect to at least one function and worse in none.",
+      "source": "materials/01_Vorlesung/LaTeX/EvoAlg_5_SpezielleOptimierungsprobleme.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "What does the hypervolume criterion state for minimization problems?",
+      "options": [
+        "The smaller the hypervolume, the better the approximation of the Pareto front",
+        "The larger, the better",
+        "It is irrelevant for the evaluation",
+        "It only counts the number of points"
+      ],
+      "correct": 0,
+      "explanation": "For minimization: smaller hypervolume = better approximation (with improvements: normalization and reference point r).",
+      "source": "materials/01_Vorlesung/LaTeX/EvoAlg_5_SpezielleOptimierungsprobleme.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "How does an EA most sensibly deal with a noisy fitness function?",
+      "options": [
+        "Evaluate once and derive selection from that",
+        "Evaluate the individual multiple times at different points in time and average",
+        "Ignore the sensor data",
+        "Reduce the population size"
+      ],
+      "correct": 1,
+      "explanation": "Multiple evaluation and averaging prevent random noise from dominating the selection.",
+      "source": "materials/01_Vorlesung/LaTeX/EvoAlg_5_SpezielleOptimierungsprobleme.tex"
+    }
+  ]
+}

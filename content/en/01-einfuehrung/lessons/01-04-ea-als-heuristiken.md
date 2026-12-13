@@ -1,0 +1,5 @@
+With evolutionary algorithms, this generally does not work for us, because here **chance** comes into play. EAs therefore belong to the class of *heuristic algorithms*. They form a subgroup there, because EAs are special heuristic algorithms that are modeled on processes of nature — they are sometimes also called nature-inspired algorithms.
+
+If one regards the environment acting on an organism as the input and the best-adapted organism as the output, then the process of evolution corresponds to the (evolutionary) algorithm.
+
+Due to the random mutation and selection, EAs are no longer deterministic with respect to their result: a specific result is not predictable (unless one controls the chance). EAs deliver an approximately predictable, but not necessarily exact result. A proof of the convergence of EAs has been provided at least in part (GAs with elitism).

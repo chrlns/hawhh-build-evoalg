@@ -3,6 +3,25 @@
 Agent-geführtes Änderungsprotokoll der Lernplattform. Alle Einträge sind mit
 `added`, `generated`, `changed`, `translated`, `fixed` oder `orphaned-source` getaggt.
 
+## 2026-12-13 — Mehrsprachigkeit, Präambel, Navigations-UX (Feedback-Runde 2)
+
+Umsetzung von vier Feedback-Punkten: leichtgewichtige Präambel als Startseite, einklappbares Seitenmenü mit Fortschrittsanzeige, Sprachumschalter und erste Sprachversionen.
+
+- **added**: Neutraler Präambel-Startseite (`site/index.html`) an Stelle der textlastigen Übersicht: kurze Intro-Sätze, Sprachwahl-Kacheln und ein „Hinweis zur Erstellung" — die Plattform wurde mit Hilfe eines **lokal laufenden, mit regenerativ erzeugtem Strom betriebenen** Sprachmodells (**LLM Qwen4-35B-A3B**) erstellt, kann Fehler enthalten; Lernende sollen Informationen kritisch hinterfragen und mit dem Dozenten besprechen. Hinweis, dass auch die übrigen Sprachversionen maschinell erzeugt wurden, plus Feedback-Kontakt (mailto:christian.lins@haw-hamburg.de bzw. GitHub-Issue).
+- **added**: Mehrsprach-Build. Jede Sprache wird unter `site/<lang>/` selbständig gebaut (eigene `index.html`, `pages/`, `assets/`, `data/`); `site/index.html` ist die neutrale Präambel. **Achtung (Strukturänderung):** Die deutsche Fassung liegt jetzt unter `site/de/` statt zuvor unter `site/`-Wurzel — alte Lektions-URLs ändern sich entsprechend.
+- **added**: Einklappbares Seitenmenü — Kapitel als `<details>`/`<summary>` (ohne JS bedienbar), das Kapitel der aktuellen Seite ist aufgeklappt, der Rest zugeklappt. Mobil bleibt das Menü ein Drawer.
+- **added**: Lernfortschritts-Anzeige in der rechten Whitespace (Desktop, `min-width: 64rem`): Fortschrittsbalken + „X von N Lektionen besucht", sticky. Nutzt denselben localStorage-Progress (`evo-alg.progress.visited`) wie bisher; auf Mobile/blenden aus und der bisherige Sidebar-Indikator greift.
+- **added**: Sprachumschalter auf jeder Lektions- und Kursseite — verlinkt die aktuelle Seite in den jeweils anderen **gebauten** Sprachen (derzeit DE/EN), mit Link „Alle Sprachen" zurück zur Präambel. Noch nicht gebaute Sprachen werden nicht angezeigt (keine 404-Links); sie erscheinen automatisch, sobald übersetzt.
+- **changed**: `site-config.json` — Sprachliste ersetzt durch die vom Dozenten genannte Zielmenge: `de, en, fr, es, it, pt, nl, ru, zh, ja, ko, pl, cs, tr` (ar/uk entfernt, 11 Sprachen ergänzt; ru beibehalten).
+- **changed**: `scripts/build.py` auf Mehrsprachigkeit umgebaut (`build_language()` pro Sprache, Präambel-Erzeugung, Aufräumen veralteter Root-Strukturen und nicht mehr gebauter Sprachverzeichnisse). Markdown-Converter unverändert.
+- **changed**: UI-Begriffe lokalisiert (de/en) für Quiz („Prüfen"/„Check", „Lösung & Erklärung"), Fortschritt, Code-Runner und Seitenchrome; Laufzeit-Texte werden als `#ui-strings` an `site.js` übergeben.
+- **translated**: **Vollständige englische Sprachversion** (`content/en/`) — alle 6 Kapitel, 63 Lektionen und 6 Kapitel-Quizze. **Maschinell übersetzt** (per `machine_translated: true` in jeder `chapter.json` und jedem Quiz-JSON gekennzeichnet) — **Review dringend empfohlen**. Pseudocode-Schlüsselwörter adaptiert (SOLANGE→WHILE, ENDE SOLANGE→END WHILE, WENN→IF, FÜR→FOR, SONST→ELSE); Code-Beispiele inkl. Bezeichner und Ausgabe-Strings durchgängig englisch.
+- **fixed**: Runnable-Code-Blöcke in der englischen Fassung vollständig englich gemacht (deutsche Bezeichner wie `pruefe`/`kinder`/`links` sowie deutsche `console.log`-Ausgabetexte übersetzt), Logik unverändert.
+- **orphaned-source**: keine.
+- **open questions**:
+  - Die übrigen 12 Ziel-Sprachen (fr, es, it, pt, nl, ru, zh, ja, ko, pl, cs, tr) sind laut Absprache **noch nicht** übersetzt — folgt in einem separaten Lauf. Der Sprachumschalter zeigt aktuell nur DE/EN.
+  - Englisch wurde als Maschinenübersetzung ohne menschliche Verifikation erzeugt; fachliche und sprachliche Korrektur durch den Dozenten erbeten.
+
 ## 2026-12-12 — Umstrukturierung nach Dozenten-Feedback (PR #2)
 
 Umsetzung des Feedbacks aus AGENTS.md §13 (Farbdesign beibehalten; Struktur, Pseudocode-Begriffe, Praktikum, fehlende Vorlesungsteile).

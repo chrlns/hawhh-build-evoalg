@@ -1,0 +1,65 @@
+{
+  "id": "01-einfuehrung",
+  "title": "Introduction to Evolutionary Algorithms",
+  "description": "Biological backgrounds of evolution, fundamental principles of evolutionary algorithms, and the hill climbing algorithm.",
+  "source": "materials/04_Skript/EvolAlgo/01_einfuehrung.tex",
+  "machine_translated": true,
+  "lessons": [
+    {
+      "slug": "01-01-anpassung-durch-mutation-und-selektion",
+      "title": "Adaptation through Mutation and Selection"
+    },
+    {
+      "slug": "01-02-darwin-wallace-und-mendel",
+      "title": "Darwin, Wallace and Mendel"
+    },
+    {
+      "slug": "01-03-was-ist-ein-algorithmus",
+      "title": "What Is an Algorithm?"
+    },
+    {
+      "slug": "01-04-ea-als-heuristiken",
+      "title": "Evolutionary Algorithms as Heuristics"
+    },
+    {
+      "slug": "01-05-vier-grundeigenschaften",
+      "title": "Four Common Properties"
+    },
+    {
+      "slug": "01-06-klassische-varianten",
+      "title": "The Classical Variants"
+    },
+    {
+      "slug": "01-07-bergsteiger-metapher",
+      "title": "Hiking in the Fog"
+    },
+    {
+      "slug": "01-08-bergsteiger-algorithmus",
+      "title": "The Hill Climbing Algorithm"
+    },
+    {
+      "slug": "01-09-steepest-descent",
+      "title": "Steepest Descent Hill Climbing"
+    },
+    {
+      "slug": "01-10-anwendung-hill-climbing",
+      "title": "Application: Hill Climbing Interactively"
+    },
+    {
+      "slug": "01-11-multimodalitaet-und-population",
+      "title": "Multimodality and Population"
+    },
+    {
+      "slug": "01-12-iterative-anpassung-und-population",
+      "title": "Iterative Adaptation and Population"
+    },
+    {
+      "slug": "01-13-variation-und-rekombination",
+      "title": "Variation, Selection and Recombination"
+    },
+    {
+      "slug": "01-14-quiz",
+      "title": "Quiz: Introduction"
+    }
+  ]
+}
