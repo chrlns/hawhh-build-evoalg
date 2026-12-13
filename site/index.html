@@ -7,9 +7,15 @@
 <title>Evolutionäre Algorithmen — SoSe 2027</title>
 <meta name="description" content="Statische, mehrsprachige Lernplattform zum Modul Evolutionäre Algorithmen (SoSe 2027).">
 <link rel="stylesheet" href="assets/css/style.css">
+<script id="ui-strings" type="application/json">{"progress_visited": "{visited} von {total} Lektionen besucht", "quiz_score": "Zwischenstand: {correct} von {total} Fragen richtig beantwortet.", "runnable_error": "Fehler: ", "runnable_no_output": "(keine Ausgabe)", "theme_label": "Erscheinungsbild", "theme_auto": "Auto", "theme_dark": "Dunkel", "theme_light": "Hell"}</script>
+<script src="assets/js/site.js" defer></script>
 </head>
 <body class="preamble-body">
-<button type="button" class="theme-toggle theme-toggle-top" data-theme-toggle aria-label="Erscheinungsbild">Auto</button>
+<div class="theme-switch theme-switch-top" data-theme-switch role="group" aria-label="Erscheinungsbild">
+<button type="button" data-theme-set="auto" aria-pressed="true">Auto</button>
+<button type="button" data-theme-set="dark" aria-pressed="false">Dunkel</button>
+<button type="button" data-theme-set="light" aria-pressed="false">Hell</button>
+</div>
 <main class="preamble">
 <header class="preamble-header">
 <p class="preamble-kicker">SoSe 2027 · Prof. Dr.-Ing. Christian Lins</p>

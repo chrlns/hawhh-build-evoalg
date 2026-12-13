@@ -484,7 +484,11 @@ PAGE_TEMPLATE = """<!DOCTYPE html>
 <nav class="sidebar" aria-label="{nav_label}">
 <p class="sidebar-module"><a href="{root}index.html">{module_title}</a><br><span class="sidebar-semester">{semester}</span></p>
 <p class="progress-indicator" data-progress>{progress_placeholder}</p>
-<button type="button" class="theme-toggle" data-theme-toggle aria-label="{theme_label}">{theme_auto}</button>
+<div class="theme-switch" data-theme-switch role="group" aria-label="{theme_label}">
+<button type="button" data-theme-set="auto" aria-pressed="true">{theme_auto}</button>
+<button type="button" data-theme-set="dark" aria-pressed="false">{theme_dark}</button>
+<button type="button" data-theme-set="light" aria-pressed="false">{theme_light}</button>
+</div>
 {sidebar}
 </nav>
 <main class="content" id="inhalt">
@@ -531,7 +535,11 @@ HOME_TEMPLATE = """<!DOCTYPE html>
 <nav class="sidebar" aria-label="{nav_label}">
 <p class="sidebar-module"><a href="index.html">{module_title}</a><br><span class="sidebar-semester">{semester}</span></p>
 <p class="progress-indicator" data-progress>{progress_placeholder}</p>
-<button type="button" class="theme-toggle" data-theme-toggle aria-label="{theme_label}">{theme_auto}</button>
+<div class="theme-switch" data-theme-switch role="group" aria-label="{theme_label}">
+<button type="button" data-theme-set="auto" aria-pressed="true">{theme_auto}</button>
+<button type="button" data-theme-set="dark" aria-pressed="false">{theme_dark}</button>
+<button type="button" data-theme-set="light" aria-pressed="false">{theme_light}</button>
+</div>
 {sidebar}
 </nav>
 <main class="content" id="inhalt">
@@ -565,9 +573,15 @@ PREAMBLE_TEMPLATE = """<!DOCTYPE html>
 <title>{module_title} — {semester}</title>
 <meta name="description" content="Statische, mehrsprachige Lernplattform zum Modul {module_title} ({semester}).">
 <link rel="stylesheet" href="assets/css/style.css">
+<script id="ui-strings" type="application/json">{ui_strings}</script>
+<script src="assets/js/site.js" defer></script>
 </head>
 <body class="preamble-body">
-<button type="button" class="theme-toggle theme-toggle-top" data-theme-toggle aria-label="{theme_label}">{theme_auto}</button>
+<div class="theme-switch theme-switch-top" data-theme-switch role="group" aria-label="{theme_label}">
+<button type="button" data-theme-set="auto" aria-pressed="true">{theme_auto}</button>
+<button type="button" data-theme-set="dark" aria-pressed="false">{theme_dark}</button>
+<button type="button" data-theme-set="light" aria-pressed="false">{theme_light}</button>
+</div>
 <main class="preamble">
 <header class="preamble-header">
 <p class="preamble-kicker">{semester} · {author}</p>
@@ -795,6 +809,8 @@ def build_language(lang, config, site_root):
             progress_placeholder=html.escape(t("progress_placeholder"), quote=False),
             theme_label=html.escape(t("theme_label"), quote=False),
             theme_auto=html.escape(t("theme_auto"), quote=False),
+            theme_dark=html.escape(t("theme_dark"), quote=False),
+            theme_light=html.escape(t("theme_light"), quote=False),
             sidebar=sidebar_html(chapters, entry["slug"], prefix="../", open_chapter_id=entry["chapter_id"]),
             lang_switch=lang_switch_html(lang, BUILD_LANGS, "page", entry["slug"]),
             breadcrumb=breadcrumb,
@@ -860,6 +876,8 @@ def build_language(lang, config, site_root):
         progress_placeholder=html.escape(t("progress_placeholder"), quote=False),
         theme_label=html.escape(t("theme_label"), quote=False),
         theme_auto=html.escape(t("theme_auto"), quote=False),
+        theme_dark=html.escape(t("theme_dark"), quote=False),
+        theme_light=html.escape(t("theme_light"), quote=False),
         sidebar=sidebar_html(chapters, None, prefix="", open_chapter_id=None),
         lang_switch=lang_switch_html(lang, BUILD_LANGS, "home"),
         intro=intro,
@@ -922,10 +940,13 @@ def build_preamble(config, site_root, built):
         )
 
     intro = INTROS.get(default, INTROS["de"])
-    # Präambel braucht ihr eigenes CSS unter site/assets/css/style.css
+    # Präambel braucht ihr eigenes CSS und JS unter site/assets/
     os.makedirs(os.path.join(site_root, "assets", "css"), exist_ok=True)
     shutil.copyfile(os.path.join(ROOT, "scripts", "site", "style.css"),
                     os.path.join(site_root, "assets", "css", "style.css"))
+    os.makedirs(os.path.join(site_root, "assets", "js"), exist_ok=True)
+    shutil.copyfile(os.path.join(ROOT, "scripts", "site", "site.js"),
+                    os.path.join(site_root, "assets", "js", "site.js"))
     preamble = PREAMBLE_TEMPLATE.format(
         lang=default,
         module_title=m_title,
@@ -935,6 +956,9 @@ def build_preamble(config, site_root, built):
         lang_label=html.escape(t("lang_label"), quote=False),
         theme_label=html.escape(t("theme_label"), quote=False),
         theme_auto=html.escape(t("theme_auto"), quote=False),
+        theme_dark=html.escape(t("theme_dark"), quote=False),
+        theme_light=html.escape(t("theme_light"), quote=False),
+        ui_strings=json.dumps(runtime_strings(default, default), ensure_ascii=False),
         lang_links=" ".join(lang_links),
         note_title=html.escape(t("note_default_title"), quote=False) + " zur Erstellung",
         llm_body=(
@@ -963,10 +987,11 @@ def build_preamble(config, site_root, built):
 def cleanup_stale(site_root, built_langs):
     """Entfernt alte Strukturen aus Vorläufer-Builds (de lag früher in site/ root).
 
-    Die Präambel nutzt weiterhin site/assets/css/style.css; root-level pages/,
-    data/ und assets/js/ sind veraltet und werden entfernt.
+    Die Präambel nutzt weiterhin site/assets/css/style.css und site/assets/js/site.js
+    (Theme-Umschalter); root-level pages/ und data/ sowie assets/media/ sind veraltet
+    und werden entfernt.
     """
-    for stale in ("pages", "data", os.path.join("assets", "js"), os.path.join("assets", "media")):
+    for stale in ("pages", "data", os.path.join("assets", "media")):
         p = os.path.join(site_root, stale)
         if os.path.isdir(p):
             shutil.rmtree(p)

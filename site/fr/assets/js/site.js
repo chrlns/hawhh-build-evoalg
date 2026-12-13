@@ -255,12 +255,14 @@
   }
 
   /* ---------------- Dark Mode: Auto / Dunkel / Hell ----------------
-     Ohne JS greift nur die System-Präferenz (CSS prefers-color-scheme);
-     der Umschalter wird per .js-Klasse eingeblendet. */
+     Explizite Wahl per Umschalter; Standard ist Auto (System-Präferenz
+     via prefers-color-scheme). Ohne JS bleibt die Auswahl verborgen und
+     allein die System-Präferenz wirkt. */
   function initTheme() {
-    var btns = document.querySelectorAll("[data-theme-toggle]");
-    if (!btns.length) return;
+    var sw = document.querySelector("[data-theme-switch]");
+    if (!sw) return;
     var strings = uiStrings();
+    var btns = sw.querySelectorAll("[data-theme-set]");
     var labels = {
       auto: strings.theme_auto,
       dark: strings.theme_dark,
@@ -270,26 +272,28 @@
       var m = safeGet(NS + ".theme");
       return (m === "dark" || m === "light") ? m : "auto";
     }
-    function render(btn, mode) {
-      btn.textContent = labels[mode];
-      btn.setAttribute("data-theme-mode", mode);
-      btn.setAttribute("aria-label", strings.theme_label + ": " + labels[mode]);
+    function render(mode) {
+      for (var i = 0; i < btns.length; i++) {
+        var b = btns[i];
+        var m = b.getAttribute("data-theme-set");
+        b.setAttribute("aria-pressed", m === mode ? "true" : "false");
+        if (labels[m]) b.textContent = labels[m];
+      }
+      sw.setAttribute("data-theme-mode", mode);
     }
     function apply(mode) {
       var root = document.documentElement;
       if (mode === "auto") root.removeAttribute("data-theme");
       else root.setAttribute("data-theme", mode);
       safeSet(NS + ".theme", mode);
-      for (var i = 0; i < btns.length; i++) render(btns[i], mode);
+      render(mode);
     }
-    var mode = getMode();
     for (var i = 0; i < btns.length; i++) {
-      render(btns[i], mode);
       btns[i].addEventListener("click", function () {
-        var cur = this.getAttribute("data-theme-mode") || "auto";
-        apply(cur === "auto" ? "dark" : cur === "dark" ? "light" : "auto");
+        apply(this.getAttribute("data-theme-set"));
       });
     }
+    render(getMode());
   }
 
   function init() {

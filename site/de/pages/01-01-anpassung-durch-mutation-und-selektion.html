@@ -18,7 +18,11 @@
 <nav class="sidebar" aria-label="Kapitelnavigation">
 <p class="sidebar-module"><a href="../index.html">Evolutionäre Algorithmen</a><br><span class="sidebar-semester">SoSe 2027</span></p>
 <p class="progress-indicator" data-progress>– von – Lektionen besucht</p>
-<button type="button" class="theme-toggle" data-theme-toggle aria-label="Erscheinungsbild">Auto</button>
+<div class="theme-switch" data-theme-switch role="group" aria-label="Erscheinungsbild">
+<button type="button" data-theme-set="auto" aria-pressed="true">Auto</button>
+<button type="button" data-theme-set="dark" aria-pressed="false">Dunkel</button>
+<button type="button" data-theme-set="light" aria-pressed="false">Hell</button>
+</div>
 <details class="sidebar-group" open><summary class="sidebar-chapter"><span class="sidebar-chapter-num">1.</span> Einführung in evolutionäre Algorithmen</summary>
 <ul class="sidebar-lessons">
 <li class="active"><a href="../pages/01-01-anpassung-durch-mutation-und-selektion.html">1.1 Anpassung durch Mutation und Selektion</a></li>

@@ -172,7 +172,7 @@ Feedback der Dozentin/des Dozenten aus Review-Runden. Diese Punkte sind verbindl
 
 ### 2026-12-13 (Runde 3 — Feedback nach Merge von PR #3)
 
-- **Dark Mode**: Umschalter zwischen **Auto (System), An und Aus** für bessere Lesbarkeit. Umsetzung: dreistufiger Toggle (Auto → Dunkel → Hell), Wahl persistent in `localStorage` (`evo-alg.theme`), System-Präferenz via `prefers-color-scheme` wenn Auto. Ohne JavaScript greift allein die System-Präferenz; der Umschalter wird dann ausgeblendet (Progressive Enhancement). Dunkles Farbschema an die grüne Akzentfarbe anpassen.
+- **Dark Mode**: Umschalter zwischen **Auto (System), Dunkel und Hell** für bessere Lesbarkeit. Umsetzung: explizite Dreifach-Auswahl (Buttons Auto/Dunkel/Hell, aktive Wahl markiert via `aria-pressed`), **Standard ist Auto**; Wahl persistent in `localStorage` (`evo-alg.theme`), System-Präferenz via `prefers-color-scheme` wenn Auto. Ohne JavaScript greift allein die System-Präferenz; die Auswahl wird dann ausgeblendet (Progressive Enhancement). Dunkles Farbschema an die grüne Akzentfarbe anpassen. **Achtung**: Die Präambel (`site/index.html`) bindet `site.js` und `#ui-strings` ein — ohne das wäre der Schalter dort tot (war ein Fehler im ersten Umsetzungslauf).
 - **Semester ausschreiben**: „SS 2027" vermeiden — deutsch **„SoSe 2027"**, englisch „Summer Semester 2027". Auch im Footer ausschreiben, nicht „SS".
 - **Footer-Kürzung**: Der Halbsatz „— Lernplattform, rein statisch, ohne Server" ist für Studierende irrelevant und entfällt.
 - **MT-Hinweis übersetzen**: Der „machine-translated"-Hinweis muss in der jeweiligen Sprache der Seite erscheinen (nicht auf Deutsch), auch auf der Sprach-Heimatseite.
