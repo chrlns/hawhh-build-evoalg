@@ -170,6 +170,22 @@ Every item must be tagged `added`, `generated`, `changed`, `translated`, `fixed`
 
 Feedback der Dozentin/des Dozenten aus Review-Runden. Diese Punkte sind verbindlich für alle weiteren Läufe und haben Vorrang vor übersehbaren Default-Interpretationen. Neuste Einträge oben.
 
+### 2026-12-13 (Runde 3 — Feedback nach Merge von PR #3)
+
+- **Dark Mode**: Umschalter zwischen **Auto (System), An und Aus** für bessere Lesbarkeit. Umsetzung: dreistufiger Toggle (Auto → Dunkel → Hell), Wahl persistent in `localStorage` (`evo-alg.theme`), System-Präferenz via `prefers-color-scheme` wenn Auto. Ohne JavaScript greift allein die System-Präferenz; der Umschalter wird dann ausgeblendet (Progressive Enhancement). Dunkles Farbschema an die grüne Akzentfarbe anpassen.
+- **Semester ausschreiben**: „SS 2027" vermeiden — deutsch **„SoSe 2027"**, englisch „Summer Semester 2027". Auch im Footer ausschreiben, nicht „SS".
+- **Footer-Kürzung**: Der Halbsatz „— Lernplattform, rein statisch, ohne Server" ist für Studierende irrelevant und entfällt.
+- **MT-Hinweis übersetzen**: Der „machine-translated"-Hinweis muss in der jeweiligen Sprache der Seite erscheinen (nicht auf Deutsch), auch auf der Sprach-Heimatseite.
+- **Sprachversionen**: Französisch (`fr`) umgesetzt (maschinenübersetzt). Weitere geplant: es, it, pt, nl, ru, zh, ja, ko, pl, cs, tr.
+
+### 2026-12-13 (Runde 2 — Feedback zur ersten mehrsprachigen Fassung)
+
+- **Präambel als erste Seite**: Disclaimer (Hilfe eines lokal laufenden, mit regenerativem Strom betriebenen LLM „Qwen4-35B-A3B"; Fehler möglich; Informationen kritisch hinterfragen und mit dem Professor besprechen), Hinweis auf maschinelle Übersetzung weiterer Sprachversionen, Feedback an Prof. Lins (christian.lins@haw-hamburg.de) oder als GitHub-Issue.
+- **Sidebar**: einklappbar, zeigt zunächst die Punkte des jeweiligen Kapitels; Kapitel selbst einklappbar.
+- **Fortschrittsanzeige**: in der rechten Whitespace (Desktop), Mobilverhalten bleibt funktional.
+- **Sprachumschalter**: jederzeit auf die jeweilige Seite in anderen Sprachen wechseln können.
+- **Sprachversionen**: Englisch, Französisch, Spanisch, Italienisch, Portugiesisch, Niederländisch, Russisch, Chinesisch (Mandarin), Japanisch, Koreanisch, Polnisch, Tschechisch, Türkisch — Framework + Englisch zuerst, Rest in Folgeläufen.
+
 ### 2026-12-12 (Review PR #1, initiale deutsche Fassung)
 
 - **Design**: Die Farbdarstellung (Grün) gefällt — beibehalten.

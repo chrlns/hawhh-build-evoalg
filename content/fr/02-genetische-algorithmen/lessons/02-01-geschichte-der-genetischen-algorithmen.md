@@ -1,0 +1,3 @@
+Les algorithmes génétiques (GA) ont été les **premiers algorithmes évolutionnaires** et n’étaient pas à l’origine destinés à l’optimisation, mais conçus comme un outil d’étude des systèmes adaptatifs.
+
+Plusieurs personnes ont contribué à la création du GA : **Nils Barricelli**, mathématicien italo-norvégien, ne s’intéressait ni à la biologie ni à l’optimisation ; il voulait plutôt créer de la vie artificielle dans l’ordinateur à l’aide de processus qu’il trouvait dans la nature (p. ex. la mutation ou la reproduction). **Alexander Fraser** et **James Barker**, biologistes, s’intéressaient quant à eux à l’évolution biologique, qu’ils ne pouvaient pas observer directement et qu’ils voulaient simuler avec l’ordinateur.

@@ -1,0 +1,49 @@
+{
+  "lesson": "03-05-quiz",
+  "machine_translated": true,
+  "items": [
+    {
+      "type": "multiple-choice",
+      "question": "De quoi se compose la définition formelle d’un automate fini M = (Q, Σ, δ, q₀, F) ?",
+      "options": [
+        "D’un ensemble fini d’états Q",
+        "D’un alphabet d’entrée Σ",
+        "D’une fonction de transition δ",
+        "D’un ensemble infini d’états"
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Q, Σ et δ font partie de la définition, avec l’état initial q₀ et l’ensemble des états finaux F. L’ensemble des états est toujours fini.",
+      "source": "materials/04_Skript/EvolAlgo/03_evolutionaereProgrammierung.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "Quand un automate fini accepte-t-il une séquence d’entrée ?",
+      "options": [
+        "Toujours",
+        "S’il se termine dans un état final (F) après le traitement",
+        "Seulement si les symboles sont corrects",
+        "S’il traverse l’état initial"
+      ],
+      "correct": 1,
+      "explanation": "Le FSM n’accepte une entrée que s’il se termine dans un état final.",
+      "source": "materials/04_Skript/EvolAlgo/03_evolutionaereProgrammierung.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "Qu’est-ce qui distingue un AFD d’un ANF ?",
+      "options": [
+        "Les AFD ont des états finaux, les ANF non",
+        "Pour un AFD, il existe exactement un état successeur par état et par symbole ; un ANF peut en avoir plusieurs",
+        "Les ANF sont toujours plus rapides",
+        "Les AFD ne traitent aucun symbole"
+      ],
+      "correct": 1,
+      "explanation": "Les AFD traitent de manière univoque (un état successeur par couple) ; les ANF permettent plusieurs transitions pour un même symbole.",
+      "source": "materials/04_Skript/EvolAlgo/03_evolutionaereProgrammierung.tex"
+    }
+  ]
+}

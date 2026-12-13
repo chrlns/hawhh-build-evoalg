@@ -1,0 +1,78 @@
+{
+  "lesson": "01-14-quiz",
+  "machine_translated": true,
+  "items": [
+    {
+      "type": "single-choice",
+      "question": "Qu’a décrit Gregor Mendel en 1865 avec ses expériences sur les pois ?",
+      "options": [
+        "La théorie de la sélection naturelle",
+        "L’élément porteur de l’hérédité, que nous appelons aujourd’hui génome",
+        "La structure en double hélice de l’ADN",
+        "L’apparition de nouvelles espèces par la migration"
+      ],
+      "correct": 1,
+      "explanation": "Mendel a reconnu l’élément porteur des différentes caractéristiques — le génome. La structure de l’ADN n’a été découverte que beaucoup plus tard.",
+      "source": "materials/04_Skript/EvolAlgo/01_einfuehrung.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "Pourquoi les algorithmes évolutionnaires sont-ils des algorithmes heuristiques ?",
+      "options": [
+        "Parce qu’ils ne produisent aucune sortie",
+        "Parce que la mutation et la sélection aléatoires rendent le résultat non prévisible de manière exacte",
+        "Parce qu’ils convergent toujours de manière exacte",
+        "Parce qu’ils ne sont applicables qu’en biologie"
+      ],
+      "correct": 1,
+      "explanation": "Les EA sont des heuristiques inspirées de la nature : le hasard fait qu’ils fournissent un résultat approximativement bon, mais non prévisible de manière déterministe.",
+      "source": "materials/04_Skript/EvolAlgo/01_einfuehrung.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "Pourquoi l’algorithme du grimpeur atteint-il ses limites avec les fonctions multimodales ?",
+      "options": [
+        "Parce qu’il est trop lent",
+        "Parce qu’il reste bloqué dans le minimum le plus proche à cause de sa stratégie de recherche locale",
+        "Parce que les fonctions multimodales ne sont pas dérivables",
+        "Parce que la taille de pas doit devenir nulle"
+      ],
+      "correct": 1,
+      "explanation": "Hill Climbing est une stratégie de recherche locale. Pour les fonctions multimodales, il faut en plus une stratégie globale — par exemple plusieurs points de départ (population).",
+      "source": "materials/04_Skript/EvolAlgo/01_einfuehrung.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "Quelle est l’effet d’une taille de pas ε trop petite dans le Steepest-Descent-Hill-Climbing ?",
+      "options": [
+        "Le minimum est trouvé plus vite",
+        "La cible est atteinte plus précisément, mais cela nécessite un très grand nombre d’itérations",
+        "L’algorithme saute par-dessus le minimum",
+        "Il n’y a aucune influence"
+      ],
+      "correct": 1,
+      "explanation": "De petites tailles de pas donnent des résultats plus précis, mais nécessitent beaucoup d’itérations. De grandes tailles de pas arrivent plus vite à proximité, mais peuvent sauter par-dessus.",
+      "source": "materials/04_Skript/EvolAlgo/01_einfuehrung.tex"
+    },
+    {
+      "type": "text",
+      "question": "Comment s’appelle l’ensemble des candidats à solution qu’un algorithme évolutionnaire gère en même temps ? (un seul mot)",
+      "answer_pattern": "^population(s?)$",
+      "explanation": "L’ensemble des individus (candidats à solution) s’appelle la population.",
+      "source": "materials/04_Skript/EvolAlgo/01_einfuehrung.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "En quoi la sélection diffère-t-elle entre la nature et les EA ?",
+      "options": [
+        "En nature de manière implicite (survie des mieux adaptés), dans les EA de manière explicite (évaluation par la fonction objectif)",
+        "En nature de manière explicite, dans les EA de manière implicite",
+        "Elles sont identiques",
+        "Il n’y a pas de sélection dans les EA"
+      ],
+      "correct": 0,
+      "explanation": "En nature, la survie sélectionne de manière implicite ; les EA évaluent explicitement les individus avec la fonction objectif.",
+      "source": "materials/04_Skript/EvolAlgo/01_einfuehrung.tex"
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 /* Evolutionäre Algorithmen — statische Lernplattform, keine externen Ressourcen */
 
 :root {
+  color-scheme: light;
   --accent: #2a6e46;
   --accent-dark: #1e5233;
   --bg: #ffffff;
@@ -9,6 +10,48 @@
   --muted: #5a6560;
   --border: #d7ded9;
   --code-bg: #f0f2f1;
+  --on-accent: #ffffff;
+  --card-bg: #ffffff;
+  --hover-bg: #e8ece9;
+  --hover-soft: #eef5f0;
+  --danger: #b3261e;
+}
+
+/* Dark Mode: explizite Wahl via [data-theme] (Umschalter) oder System-Präferenz.
+   Hinweis: Die beiden Dark-Blöcke müssen identisch bleiben. */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --accent: #4c9a6e;
+  --accent-dark: #8fd0a9;
+  --bg: #151b17;
+  --bg-soft: #1b231e;
+  --text: #e4eae6;
+  --muted: #9db0a5;
+  --border: #324038;
+  --code-bg: #212b25;
+  --on-accent: #0e1a12;
+  --card-bg: #202a24;
+  --hover-bg: #27332c;
+  --hover-soft: #243129;
+  --danger: #ef9a92;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --accent: #4c9a6e;
+    --accent-dark: #8fd0a9;
+    --bg: #151b17;
+    --bg-soft: #1b231e;
+    --text: #e4eae6;
+    --muted: #9db0a5;
+    --border: #324038;
+    --code-bg: #212b25;
+    --on-accent: #0e1a12;
+    --card-bg: #202a24;
+    --hover-bg: #27332c;
+    --hover-soft: #243129;
+    --danger: #ef9a92;
+  }
 }
 
 * { box-sizing: border-box; }
@@ -25,7 +68,7 @@ body {
 
 .skip-link {
   position: absolute; left: -9999px; top: 0;
-  background: var(--accent); color: #fff; padding: .5rem 1rem; z-index: 100;
+  background: var(--accent); color: var(--on-accent); padding: .5rem 1rem; z-index: 100;
 }
 .skip-link:focus { left: 0; }
 
@@ -43,7 +86,7 @@ body {
 .sidebar-semester { font-weight: 400; color: var(--muted); font-size: .9rem; }
 .progress-indicator {
   font-size: .85rem; color: var(--muted);
-  background: #fff; border: 1px solid var(--border); border-radius: .5rem;
+  background: var(--card-bg); border: 1px solid var(--border); border-radius: .5rem;
   padding: .4rem .6rem;
 }
 /* Einklappbare Kapitel (<details>) — ohne JS bedienbar */
@@ -52,7 +95,7 @@ body {
   cursor: pointer; font-weight: 700; font-size: .95rem; color: var(--text);
   padding: .3rem .35rem; border-radius: .35rem;
 }
-.sidebar-chapter:hover { background: #e8ece9; }
+.sidebar-chapter:hover { background: var(--hover-bg); }
 .sidebar-chapter-num { color: var(--muted); font-weight: 600; }
 .sidebar-lessons { list-style: none; margin: .15rem 0 .5rem; padding-left: .35rem; }
 .sidebar-lessons li { margin: .15rem 0; }
@@ -60,8 +103,8 @@ body {
   display: block; padding: .2rem .4rem; border-radius: .35rem;
   color: var(--muted); text-decoration: none; font-size: .9rem;
 }
-.sidebar-lessons a:hover { background: #e8ece9; color: var(--text); }
-.sidebar-lessons .active a { background: var(--accent); color: #fff; font-weight: 600; }
+.sidebar-lessons a:hover { background: var(--hover-bg); color: var(--text); }
+.sidebar-lessons .active a { background: var(--accent); color: var(--on-accent); font-weight: 600; }
 
 /* Sprachumschalter */
 .lang-switch {
@@ -71,11 +114,26 @@ body {
 .lang-switch-label { color: var(--muted); margin-right: .15rem; }
 .lang-switch a, .lang-current {
   padding: .12rem .5rem; border: 1px solid var(--border); border-radius: .4rem;
-  text-decoration: none; color: var(--accent-dark); background: #fff; font-weight: 600;
+  text-decoration: none; color: var(--accent-dark); background: var(--card-bg); font-weight: 600;
 }
-.lang-switch a:hover { border-color: var(--accent); background: #eef5f0; }
-.lang-current { background: var(--accent); color: #fff; border-color: var(--accent); }
+.lang-switch a:hover { border-color: var(--accent); background: var(--hover-soft); }
+.lang-current { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 .lang-all { margin-left: auto; }
+
+/* Theme-Umschalter (Auto/Dunkel/Hell); ohne JS ausgeblendet,
+   dann greift allein die System-Präferenz (prefers-color-scheme) */
+[data-theme-toggle] { display: none; }
+.js [data-theme-toggle] {
+  display: block; width: 100%; margin: .6rem 0 .25rem;
+  background: var(--card-bg); color: var(--text);
+  border: 1px solid var(--border); border-radius: .5rem;
+  padding: .35rem .6rem; font-size: .85rem; text-align: left; cursor: pointer;
+}
+.js [data-theme-toggle]:hover { border-color: var(--accent); background: var(--hover-soft); }
+.js .theme-toggle-top {
+  position: fixed; top: .5rem; right: .5rem; width: auto; z-index: 50;
+  text-align: center; margin: 0;
+}
 
 /* Fortschritts-Rail (rechte Whitespace, nur Desktop) */
 .progress-rail { display: none; }
@@ -118,7 +176,7 @@ th { background: var(--bg-soft); }
 img { max-width: 100%; height: auto; border-radius: .5rem; }
 
 .note {
-  background: #eef5f0; border-left: 4px solid var(--accent);
+  background: var(--hover-soft); border-left: 4px solid var(--accent);
   border-radius: 0 .5rem .5rem 0; padding: .5rem 1rem; margin: 1.25rem 0;
 }
 .note-title { font-weight: 700; margin: .25rem 0; color: var(--accent-dark); }
@@ -132,7 +190,7 @@ img { max-width: 100%; height: auto; border-radius: .5rem; }
 .quiz-options li { margin: .2rem 0; }
 .quiz-options label { cursor: pointer; }
 .quiz-item.correct .quiz-question::after { content: " ✓"; color: var(--accent); }
-.quiz-item.incorrect .quiz-question::after { content: " ✗"; color: #b3261e; }
+.quiz-item.incorrect .quiz-question::after { content: " ✗"; color: var(--danger); }
 .quiz-correct { color: var(--accent-dark); }
 .quiz-score { font-weight: 700; margin-bottom: 1rem; }
 .quiz-noscript { color: var(--muted); font-size: .9rem; }
@@ -145,7 +203,7 @@ img { max-width: 100%; height: auto; border-radius: .5rem; }
   border: 1px solid var(--border); border-radius: .5rem; padding: .6rem; background: var(--code-bg);
 }
 button {
-  background: var(--accent); color: #fff; border: none; border-radius: .5rem;
+  background: var(--accent); color: var(--on-accent); border: none; border-radius: .5rem;
   padding: .45rem 1rem; font-size: .95rem; cursor: pointer;
 }
 button:hover { background: var(--accent-dark); }
@@ -186,10 +244,10 @@ button:hover { background: var(--accent-dark); }
 }
 .lang-card {
   display: flex; flex-direction: column; gap: .15rem;
-  padding: .75rem 1rem; background: #fff; border: 1px solid var(--border);
+  padding: .75rem 1rem; background: var(--card-bg); border: 1px solid var(--border);
   border-radius: .6rem; text-decoration: none; color: var(--text);
 }
-.lang-card:hover { border-color: var(--accent); background: #eef5f0; }
+.lang-card:hover { border-color: var(--accent); background: var(--hover-soft); }
 .lang-card-name { font-weight: 700; color: var(--accent-dark); }
 .lang-card-code { font-size: .78rem; color: var(--muted); letter-spacing: .05em; }
 .lang-badge {

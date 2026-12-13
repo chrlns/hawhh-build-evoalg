@@ -1,0 +1,41 @@
+{
+  "id": "04-neuroevolution",
+  "title": "Algorithmes neuroévolutionnaires",
+  "description": "L'évolution appliquée aux réseaux de neurones artificiels : bases des RNA et de l'algorithme NEAT pour la topologie et les poids.",
+  "source": "materials/04_Skript/EvolAlgo/06_neuro.tex",
+  "machine_translated": true,
+  "lessons": [
+    {
+      "slug": "04-01-perzeptron",
+      "title": "Le perceptron"
+    },
+    {
+      "slug": "04-02-aktivierungsfunktionen",
+      "title": "Fonctions d'activation"
+    },
+    {
+      "slug": "04-03-multilayer-perceptrons",
+      "title": "Multilayer Perceptrons"
+    },
+    {
+      "slug": "04-04-training-von-knn",
+      "title": "Entraînement des réseaux de neurones"
+    },
+    {
+      "slug": "04-05-neat-grundlagen",
+      "title": "NEAT : bases"
+    },
+    {
+      "slug": "04-06-neat-drei-eigenheiten",
+      "title": "NEAT : trois particularités"
+    },
+    {
+      "slug": "04-07-neat-algorithmus",
+      "title": "NEAT : l'algorithme"
+    },
+    {
+      "slug": "04-08-quiz",
+      "title": "Quiz : neuroévolution"
+    }
+  ]
+}

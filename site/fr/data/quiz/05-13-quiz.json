@@ -1,0 +1,75 @@
+{
+  "lesson": "05-13-quiz",
+  "machine_translated": true,
+  "items": [
+    {
+      "type": "single-choice",
+      "question": "En quoi les conditions aux limites dures et souples diffèrent-elles ?",
+      "options": [
+        "Les dures doivent impérativement être satisfaites (sinon l’individu est invalide) ; les souples devraient l’être, mais les individus qui les violent restent valides",
+        "Les dures sont mathématiques, les souples sont numériques",
+        "Les souples sont toujours plus importantes que les dures",
+        "Il n’y a aucune différence"
+      ],
+      "correct": 0,
+      "explanation": "Condition aux limites dure : non satisfiable → individu invalide. Souple : la violation est autorisée, mais indésirable.",
+      "source": "materials/01_Vorlesung/LaTeX/EvoAlg_5_SpezielleOptimierungsprobleme.tex"
+    },
+    {
+      "type": "multiple-choice",
+      "question": "Quelles propriétés des conditions aux limites distingue-t-on ?",
+      "options": [
+        "La graduation",
+        "La réparabilité",
+        "La connaissance",
+        "La couleur"
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Graduation, évaluabilité, coût/difficulté, réparabilité et connaissance — pas la couleur.",
+      "source": "materials/01_Vorlesung/LaTeX/EvoAlg_5_SpezielleOptimierungsprobleme.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "Quand l’individu B domine-t-il l’individu A (dominance de Pareto) ?",
+      "options": [
+        "Si B est meilleur sur chaque évaluation",
+        "Si B est meilleur sur au moins une évaluation et n’est pas moins bon pour le reste",
+        "Si B est plus jeune que A",
+        "Si B est plus proche de l’optimum"
+      ],
+      "correct": 1,
+      "explanation": "B domine A si B est meilleur par rapport à au moins une fonction et n’est moins bon sur aucune.",
+      "source": "materials/01_Vorlesung/LaTeX/EvoAlg_5_SpezielleOptimierungsprobleme.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "Que dit le critère de l’hypervolume pour les problèmes de minimisation ?",
+      "options": [
+        "Plus l’hypervolume est petit, meilleure est l’approximation du front de Pareto",
+        "Plus il est grand, mieux c’est",
+        "Il est sans importance pour l’évaluation",
+        "Il ne compte que le nombre de points"
+      ],
+      "correct": 0,
+      "explanation": "En minimisation : un hypervolume plus petit = une meilleure approximation (avec les améliorations : normalisation et point de référence r).",
+      "source": "materials/01_Vorlesung/LaTeX/EvoAlg_5_SpezielleOptimierungsprobleme.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "Comment un algorithme évolutionnaire gère-t-il au mieux une fonction de fitness bruitée ?",
+      "options": [
+        "Évaluer une seule fois et en déduire la sélection",
+        "Évaluer l’individu plusieurs fois à différents moments et moyenner",
+        "Ignorer les données des capteurs",
+        "Réduire la taille de la population"
+      ],
+      "correct": 1,
+      "explanation": "Les évaluations multiples et la moyenne empêchent que le bruit aléatoire ne domine la sélection.",
+      "source": "materials/01_Vorlesung/LaTeX/EvoAlg_5_SpezielleOptimierungsprobleme.tex"
+    }
+  ]
+}

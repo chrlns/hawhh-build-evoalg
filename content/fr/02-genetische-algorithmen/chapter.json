@@ -1,0 +1,49 @@
+{
+  "id": "02-genetische-algorithmen",
+  "title": "Algorithmes génétiques",
+  "description": "L’algorithme génétique, du pseudocode aux concepts comme l’élitisme — et l’évolution différentielle.",
+  "source": "materials/04_Skript/EvolAlgo/02_genetischeAlgorithmen.tex",
+  "machine_translated": true,
+  "lessons": [
+    {
+      "slug": "02-01-geschichte-der-genetischen-algorithmen",
+      "title": "Histoire des algorithmes génétiques"
+    },
+    {
+      "slug": "02-02-der-ga-algorithmus",
+      "title": "L’algorithme GA"
+    },
+    {
+      "slug": "02-03-initialisierung-und-abbruch",
+      "title": "Initialisation et critère d’arrêt"
+    },
+    {
+      "slug": "02-04-fitness-und-kostenfunktion",
+      "title": "Fonction de fitness et fonction de coût"
+    },
+    {
+      "slug": "02-05-selektion-rekombination-mutation",
+      "title": "Sélection, rekombination, mutation"
+    },
+    {
+      "slug": "02-06-elitismus-und-kodierung",
+      "title": "Élitisme et codage"
+    },
+    {
+      "slug": "02-07-anwendung-ga",
+      "title": "Application : un mini-GA interactif"
+    },
+    {
+      "slug": "02-08-differential-evolution",
+      "title": "Évolution différentielle"
+    },
+    {
+      "slug": "02-09-de-mutation-vererbung-selektion",
+      "title": "DE : mutation, héritage, sélection"
+    },
+    {
+      "slug": "02-10-quiz",
+      "title": "Quiz : algorithmes génétiques"
+    }
+  ]
+}

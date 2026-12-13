@@ -19,12 +19,13 @@
     try { return JSON.parse(el.textContent); } catch (e) { return null; }
   }
 
-  /* Lokalisierung: vom Build injizierte UI-Texte, mit deutschen Defaults */
+  /* Lokalisierung: vom Build injizierte UI-Texte, mit englischen Defaults
+     (alle Seiten haben das ui-strings-Tag; Defaults sind nur Fallback) */
   var UI_DEFAULTS = {
-    progress_visited: "{visited} von {total} Lektionen besucht",
-    quiz_score: "Zwischenstand: {correct} von {total} Fragen richtig beantwortet.",
-    runnable_error: "Fehler: ",
-    runnable_no_output: "(keine Ausgabe)"
+    progress_visited: "{visited} of {total} lessons visited",
+    quiz_score: "Interim score: {correct} of {total} questions answered correctly.",
+    runnable_error: "Error: ",
+    runnable_no_output: "(no output)"
   };
   function uiStrings() {
     var el = document.getElementById("ui-strings");
@@ -253,11 +254,50 @@
     });
   }
 
+  /* ---------------- Dark Mode: Auto / Dunkel / Hell ----------------
+     Ohne JS greift nur die System-Präferenz (CSS prefers-color-scheme);
+     der Umschalter wird per .js-Klasse eingeblendet. */
+  function initTheme() {
+    var btns = document.querySelectorAll("[data-theme-toggle]");
+    if (!btns.length) return;
+    var strings = uiStrings();
+    var labels = {
+      auto: strings.theme_auto,
+      dark: strings.theme_dark,
+      light: strings.theme_light
+    };
+    function getMode() {
+      var m = safeGet(NS + ".theme");
+      return (m === "dark" || m === "light") ? m : "auto";
+    }
+    function render(btn, mode) {
+      btn.textContent = labels[mode];
+      btn.setAttribute("data-theme-mode", mode);
+      btn.setAttribute("aria-label", strings.theme_label + ": " + labels[mode]);
+    }
+    function apply(mode) {
+      var root = document.documentElement;
+      if (mode === "auto") root.removeAttribute("data-theme");
+      else root.setAttribute("data-theme", mode);
+      safeSet(NS + ".theme", mode);
+      for (var i = 0; i < btns.length; i++) render(btns[i], mode);
+    }
+    var mode = getMode();
+    for (var i = 0; i < btns.length; i++) {
+      render(btns[i], mode);
+      btns[i].addEventListener("click", function () {
+        var cur = this.getAttribute("data-theme-mode") || "auto";
+        apply(cur === "auto" ? "dark" : cur === "dark" ? "light" : "auto");
+      });
+    }
+  }
+
   function init() {
     initProgress();
     initNav();
     initQuizzes();
     initRunnables();
+    initTheme();
   }
 
   if (document.readyState === "loading") {

@@ -1,0 +1,69 @@
+{
+  "lesson": "04-08-quiz",
+  "machine_translated": true,
+  "items": [
+    {
+      "type": "single-choice",
+      "question": "Que calcule un perceptron avant la fonction d’activation ?",
+      "options": [
+        "La somme pondérée z = wᵀ · x",
+        "La moyenne des entrées",
+        "L’entrée maximale",
+        "Le nombre de connexions"
+      ],
+      "correct": 0,
+      "explanation": "z = Σ w_i · x_i = wᵀ · x ; ensuite h = f(z) est calculé.",
+      "source": "materials/04_Skript/EvolAlgo/06_neuro.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "Quelle fonction d’activation est mieux adaptée aux RNA profonds ?",
+      "options": [
+        "Sigmoïde",
+        "Tangente hyperbolique",
+        "ReLU",
+        "Fonction échelon"
+      ],
+      "correct": 2,
+      "explanation": "Depuis Glorot et al. (2011), ReLU est considérée comme mieux adaptée aux RNA profonds.",
+      "source": "materials/04_Skript/EvolAlgo/06_neuro.tex"
+    },
+    {
+      "type": "multiple-choice",
+      "question": "Quelles particularités appartiennent à NEAT ?",
+      "options": [
+        "Topologie de départ minimale avec complexification",
+        "Innovation Numbers globales",
+        "Espèces avec sélection interne",
+        "Topologie fixée d’avance, jamais mutante"
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "NEAT fait justement évoluer la topologie ; les réseaux fixés d’avance sont le contraire.",
+      "source": "materials/04_Skript/EvolAlgo/06_neuro.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "Pourquoi la fitness d’un individu NEAT peut-elle d’abord diminuer après une mutation ?",
+      "options": [
+        "La mutation dégrade toujours les poids",
+        "La nouvelle topologie n’est pas encore entraînée avec les poids",
+        "Les espèces punissent les mutations",
+        "Les Innovation Numbers limitent la fitness"
+      ],
+      "correct": 1,
+      "explanation": "Après l’ajout de nouveaux neurones ou connexions, les poids doivent d’abord être réajustés ; le concept d’espèces protège temporairement les individus mutés.",
+      "source": "materials/04_Skript/EvolAlgo/06_neuro.tex"
+    },
+    {
+      "type": "text",
+      "question": "Comment appelle-t-on les réseaux/algorithmes dans lesquels la topologie ainsi que les poids sont évolués ? (acronyme)",
+      "answer_pattern": "^TWEANNs?$",
+      "explanation": "TWEANN = Topology and Weight Evolving Artificial Neural Networks.",
+      "source": "materials/04_Skript/EvolAlgo/06_neuro.tex"
+    }
+  ]
+}

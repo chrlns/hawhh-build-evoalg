@@ -1,0 +1,5 @@
+Avec les algorithmes évolutionnaires, cela ne nous réussit généralement pas, car le **hasard** entre en jeu. Les EA appartiennent donc à la classe des *algorithmes heuristiques*. Ils y forment un sous-groupe, car les EA sont des algorithmes heuristiques spéciaux, inspirés de processus de la nature — on parle aussi parfois d’algorithmes inspirés de la nature.
+
+Si l’on considère l’environnement agissant sur un organisme comme l’entrée et l’organisme au mieux adapté comme la sortie, alors le processus de l’évolution correspond à l’algorithme (évolutionnaire).
+
+Par la mutation et la sélection aléatoires, les EA ne sont plus déterministes en ce qui concerne leur résultat : un résultat donné n’est pas prévisible (à moins de contrôler le hasard). Les EA fournissent un résultat approximativement prévisible, mais pas nécessairement exact. La preuve de la convergence des EA a été apportée, au moins en partie (GA avec élitisme).

@@ -1,0 +1,61 @@
+{
+  "id": "05-spezielle-optimierungsprobleme",
+  "title": "Problèmes d’optimisation spéciaux",
+  "description": "Les conditions aux limites, l’optimisation multiobjectif, les problèmes dépendant du temps et les évaluations approximatives — et comment les algorithmes standard sont adaptés pour les traiter.",
+  "source": "materials/01_Vorlesung/LaTeX/EvoAlg_5_SpezielleOptimierungsprobleme.tex",
+  "machine_translated": true,
+  "lessons": [
+    {
+      "slug": "05-01-randbedingungen",
+      "title": "Conditions aux limites"
+    },
+    {
+      "slug": "05-02-eigenschaften-von-randbedingungen",
+      "title": "Propriétés des conditions aux limites"
+    },
+    {
+      "slug": "05-03-restriktive-methoden",
+      "title": "Méthodes restrictives"
+    },
+    {
+      "slug": "05-04-tolerante-methoden",
+      "title": "Méthodes tolérantes"
+    },
+    {
+      "slug": "05-05-dekoder-und-straf",
+      "title": "Approche par décodeur et fonctions de pénalité"
+    },
+    {
+      "slug": "05-06-mehrzieloptimierung",
+      "title": "Optimisation multiobjectif"
+    },
+    {
+      "slug": "05-07-pareto-dominanz-und-front",
+      "title": "Dominance de Pareto et front de Pareto"
+    },
+    {
+      "slug": "05-08-techniken-zur-mehrzieloptimierung",
+      "title": "Techniques d’optimisation multiobjectif"
+    },
+    {
+      "slug": "05-09-hypervolume",
+      "title": "Hypervolume"
+    },
+    {
+      "slug": "05-10-zeitabhaengige-probleme",
+      "title": "Problèmes d’optimisation dépendant du temps"
+    },
+    {
+      "slug": "05-11-approximative-bewertung",
+      "title": "Évaluation approximative"
+    },
+    {
+      "slug": "05-12-koevolution",
+      "title": "Coevolution et cas de test"
+    },
+    {
+      "slug": "05-13-quiz",
+      "title": "Quiz : problèmes d’optimisation spéciaux"
+    }
+  ]
+}
