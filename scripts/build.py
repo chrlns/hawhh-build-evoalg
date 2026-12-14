@@ -67,8 +67,10 @@ UI_STRINGS = {
         "pager_label": "Vor/Zurück",
         "progress_title": "Lernfortschritt",
         "progress_label": "Lernfortschritt",
-        "progress_placeholder": "– von – Lektionen besucht",
-        "progress_visited": "{visited} von {total} Lektionen besucht",
+        "progress_placeholder": "– von – Lektionen erledigt",
+        "progress_done": "{visited} von {total} Lektionen erledigt",
+        "done_mark": "Als erledigt markieren",
+        "done_unmark": "Erledigt — anklicken zum Zurücksetzen",
         "quiz_score": "Zwischenstand: {correct} von {total} Fragen richtig beantwortet.",
         "runnable_error": "Fehler: ",
         "runnable_no_output": "(keine Ausgabe)",
@@ -104,8 +106,10 @@ UI_STRINGS = {
         "pager_label": "Previous/next",
         "progress_title": "Learning progress",
         "progress_label": "Learning progress",
-        "progress_placeholder": "– of – lessons visited",
-        "progress_visited": "{visited} of {total} lessons visited",
+        "progress_placeholder": "– of – lessons completed",
+        "progress_done": "{visited} of {total} lessons completed",
+        "done_mark": "Mark as completed",
+        "done_unmark": "Completed — click to reset",
         "quiz_score": "Interim score: {correct} of {total} questions answered correctly.",
         "runnable_error": "Error: ",
         "runnable_no_output": "(no output)",
@@ -141,8 +145,10 @@ UI_STRINGS = {
         "pager_label": "Précédent/Suivant",
         "progress_title": "Progression",
         "progress_label": "Progression",
-        "progress_placeholder": "– leçons sur – visitées",
-        "progress_visited": "{visited} leçons sur {total} visitées",
+        "progress_placeholder": "– leçons sur – terminées",
+        "progress_done": "{visited} leçons sur {total} terminées",
+        "done_mark": "Marquer comme terminée",
+        "done_unmark": "Terminée — cliquer pour annuler",
         "quiz_score": "Score intermédiaire : {correct} questions sur {total} répondues correctement.",
         "runnable_error": "Erreur : ",
         "runnable_no_output": "(aucune sortie)",
@@ -181,7 +187,8 @@ def runtime_strings(lang, default_lang="de"):
     """Teilmenge der UI-Texte für site.js (Laufzeit)."""
     base = dict(UI_STRINGS.get(default_lang, {}))
     base.update(UI_STRINGS.get(lang, {}))
-    keys = ["progress_visited", "quiz_score", "runnable_error", "runnable_no_output",
+    keys = ["progress_done", "done_mark", "done_unmark", "quiz_score",
+            "runnable_error", "runnable_no_output",
             "theme_label", "theme_auto", "theme_dark", "theme_light"]
     return {k: base[k] for k in keys if k in base}
 
@@ -502,6 +509,7 @@ PAGE_TEMPLATE = """<!DOCTYPE html>
 <article>
 <h1>{title}</h1>
 {body}
+<div class="done-box" data-done-toggle hidden><button type="button" class="done-toggle" data-done aria-pressed="false"><span class="done-check" aria-hidden="true">✓</span><span data-done-label></span></button></div>
 </article>
 <nav class="pager" aria-label="{pager_label}">{pager}</nav>
 <footer class="page-footer">

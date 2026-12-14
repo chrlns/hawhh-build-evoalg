@@ -12,6 +12,9 @@
   function safeSet(key, value) {
     try { window.localStorage.setItem(key, value); } catch (e) { /* Speicher nicht verfügbar */ }
   }
+  function safeRemove(key) {
+    try { window.localStorage.removeItem(key); } catch (e) { /* ignore */ }
+  }
 
   function manifest() {
     var el = document.getElementById("manifest-data");
@@ -22,7 +25,9 @@
   /* Lokalisierung: vom Build injizierte UI-Texte, mit englischen Defaults
      (alle Seiten haben das ui-strings-Tag; Defaults sind nur Fallback) */
   var UI_DEFAULTS = {
-    progress_visited: "{visited} of {total} lessons visited",
+    progress_done: "{visited} of {total} lessons completed",
+    done_mark: "Mark as completed",
+    done_unmark: "Completed — click to reset",
     quiz_score: "Interim score: {correct} of {total} questions answered correctly.",
     runnable_error: "Error: ",
     runnable_no_output: "(no output)"
@@ -45,26 +50,56 @@
     });
   }
 
-  /* ---------------- Fortschritt: besuchte Lektionen ---------------- */
+  /* ---------------- Fortschritt: explizit als erledigt markierte Lektionen
+     Speicherung schlüsselbasiert (evo-alg.progress.done, Array von Slugs).
+     Da die Slugs über alle Sprachversionen identisch sind, ist der Status
+     sprachübergreifend einheitlich. Kein automatisches Markieren beim
+     Besuchen — nur per Button. Ohne JS bleibt der Button verborgen. */
+  var DONE_KEY = "evo-alg.progress.done";
+  function loadDone() {
+    try {
+      var d = JSON.parse(safeGet(DONE_KEY) || "[]");
+      return Array.isArray(d) ? d : [];
+    } catch (e) { return []; }
+  }
   function initProgress() {
     var m = manifest();
     if (!m || !m.lessons) return;
+    /* Altes automatisches Besuchs-Schema aufräumen (andere Semantik) */
+    safeRemove(NS + ".progress.visited");
     var slug = currentSlug();
-    var key = NS + ".progress.visited";
-    var visited = [];
-    try { visited = JSON.parse(safeGet(key) || "[]"); } catch (e) { visited = []; }
-    if (slug && visited.indexOf(slug) === -1) {
-      visited.push(slug);
-      safeSet(key, JSON.stringify(visited));
-    }
     var strings = uiStrings();
-    var text = fmt(strings.progress_visited, { visited: visited.length, total: m.lessons.length });
-    var indicators = document.querySelectorAll("[data-progress]");
-    for (var i = 0; i < indicators.length; i++) indicators[i].textContent = text;
-    /* Fortschrittsbalken (rechte Rail, Desktop) */
-    var pct = m.lessons.length ? Math.round((visited.length / m.lessons.length) * 100) : 0;
-    var bars = document.querySelectorAll("[data-progress-bar]");
-    for (var b = 0; b < bars.length; b++) bars[b].style.width = pct + "%";
+    function render() {
+      var done = loadDone();
+      var text = fmt(strings.progress_done, { visited: done.length, total: m.lessons.length });
+      var indicators = document.querySelectorAll("[data-progress]");
+      for (var i = 0; i < indicators.length; i++) indicators[i].textContent = text;
+      /* Fortschrittsbalken (rechte Rail, Desktop) */
+      var pct = m.lessons.length ? Math.round((done.length / m.lessons.length) * 100) : 0;
+      var bars = document.querySelectorAll("[data-progress-bar]");
+      for (var b = 0; b < bars.length; b++) bars[b].style.width = pct + "%";
+    }
+    var box = document.querySelector("[data-done-toggle]");
+    if (box && slug) {
+      var btn = box.querySelector("[data-done]");
+      var label = box.querySelector("[data-done-label]");
+      function renderBtn() {
+        var isDone = loadDone().indexOf(slug) !== -1;
+        btn.setAttribute("aria-pressed", isDone ? "true" : "false");
+        if (label) label.textContent = isDone ? strings.done_unmark : strings.done_mark;
+      }
+      btn.addEventListener("click", function () {
+        var done = loadDone();
+        var idx = done.indexOf(slug);
+        if (idx === -1) done.push(slug); else done.splice(idx, 1);
+        safeSet(DONE_KEY, JSON.stringify(done));
+        renderBtn();
+        render();
+      });
+      box.hidden = false;
+      renderBtn();
+    }
+    render();
   }
 
   function currentSlug() {

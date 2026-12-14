@@ -8,7 +8,7 @@
 <meta name="description" content="Randbedingungen, Mehrzieloptimierung, zeitabhängige Probleme und approximative Bewertungen — und wie die Standardalgorithmen dafür angepasst werden.">
 <link rel="stylesheet" href="../assets/css/style.css">
 <script id="manifest-data" type="application/json">{"language": "de", "lessons": [{"slug": "01-01-anpassung-durch-mutation-und-selektion"}, {"slug": "01-02-darwin-wallace-und-mendel"}, {"slug": "01-03-was-ist-ein-algorithmus"}, {"slug": "01-04-ea-als-heuristiken"}, {"slug": "01-05-vier-grundeigenschaften"}, {"slug": "01-06-klassische-varianten"}, {"slug": "01-07-bergsteiger-metapher"}, {"slug": "01-08-bergsteiger-algorithmus"}, {"slug": "01-09-steepest-descent"}, {"slug": "01-10-anwendung-hill-climbing"}, {"slug": "01-11-multimodalitaet-und-population"}, {"slug": "01-12-iterative-anpassung-und-population"}, {"slug": "01-13-variation-und-rekombination"}, {"slug": "01-14-quiz"}, {"slug": "02-01-geschichte-der-genetischen-algorithmen"}, {"slug": "02-02-der-ga-algorithmus"}, {"slug": "02-03-initialisierung-und-abbruch"}, {"slug": "02-04-fitness-und-kostenfunktion"}, {"slug": "02-05-selektion-rekombination-mutation"}, {"slug": "02-06-elitismus-und-kodierung"}, {"slug": "02-07-anwendung-ga"}, {"slug": "02-08-differential-evolution"}, {"slug": "02-09-de-mutation-vererbung-selektion"}, {"slug": "02-10-quiz"}, {"slug": "03-01-definition-eines-endlichen-automaten"}, {"slug": "03-02-zustandsdiagramm"}, {"slug": "03-03-arten-und-anwendung"}, {"slug": "03-04-anwendung-fsm"}, {"slug": "03-05-quiz"}, {"slug": "04-01-perzeptron"}, {"slug": "04-02-aktivierungsfunktionen"}, {"slug": "04-03-multilayer-perceptrons"}, {"slug": "04-04-training-von-knn"}, {"slug": "04-05-neat-grundlagen"}, {"slug": "04-06-neat-drei-eigenheiten"}, {"slug": "04-07-neat-algorithmus"}, {"slug": "04-08-quiz"}, {"slug": "05-01-randbedingungen"}, {"slug": "05-02-eigenschaften-von-randbedingungen"}, {"slug": "05-03-restriktive-methoden"}, {"slug": "05-04-tolerante-methoden"}, {"slug": "05-05-dekoder-und-straf"}, {"slug": "05-06-mehrzieloptimierung"}, {"slug": "05-07-pareto-dominanz-und-front"}, {"slug": "05-08-techniken-zur-mehrzieloptimierung"}, {"slug": "05-09-hypervolume"}, {"slug": "05-10-zeitabhaengige-probleme"}, {"slug": "05-11-approximative-bewertung"}, {"slug": "05-12-koevolution"}, {"slug": "05-13-quiz"}, {"slug": "06-01-check-for-bugs"}, {"slug": "06-02-umgang-mit-zufall"}, {"slug": "06-03-parameter-und-aenderungen"}, {"slug": "06-04-population-und-diversitaet"}, {"slug": "06-05-problem-spezifisches-wissen"}, {"slug": "06-06-ergebnisse-sichern"}, {"slug": "06-07-statistik-und-dokumentation"}, {"slug": "06-08-theorie-und-praxis"}, {"slug": "06-09-no-free-lunch"}, {"slug": "06-10-monte-carlo-simulation"}, {"slug": "06-11-fallstudie-owas"}, {"slug": "06-12-fallstudie-pid-regler"}, {"slug": "06-13-quiz"}]}</script>
-<script id="ui-strings" type="application/json">{"progress_visited": "{visited} von {total} Lektionen besucht", "quiz_score": "Zwischenstand: {correct} von {total} Fragen richtig beantwortet.", "runnable_error": "Fehler: ", "runnable_no_output": "(keine Ausgabe)", "theme_label": "Erscheinungsbild", "theme_auto": "Auto", "theme_dark": "Dunkel", "theme_light": "Hell"}</script>
+<script id="ui-strings" type="application/json">{"progress_done": "{visited} von {total} Lektionen erledigt", "done_mark": "Als erledigt markieren", "done_unmark": "Erledigt — anklicken zum Zurücksetzen", "quiz_score": "Zwischenstand: {correct} von {total} Fragen richtig beantwortet.", "runnable_error": "Fehler: ", "runnable_no_output": "(keine Ausgabe)", "theme_label": "Erscheinungsbild", "theme_auto": "Auto", "theme_dark": "Dunkel", "theme_light": "Hell"}</script>
 <script src="../assets/js/site.js" defer></script>
 </head>
 <body>
@@ -22,7 +22,7 @@
 <div class="layout">
 <nav class="sidebar" aria-label="Kapitelnavigation">
 <p class="sidebar-module"><a href="../index.html">Evolutionäre Algorithmen</a><br><span class="sidebar-semester">SoSe 2027</span></p>
-<p class="progress-indicator" data-progress>– von – Lektionen besucht</p>
+<p class="progress-indicator" data-progress>– von – Lektionen erledigt</p>
 <div class="theme-switch" data-theme-switch role="group" aria-label="Erscheinungsbild">
 <button type="button" data-theme-set="auto" aria-pressed="true">Auto</button>
 <button type="button" data-theme-set="dark" aria-pressed="false">Dunkel</button>
@@ -125,6 +125,7 @@
 <p>Typisches Beispiel bei der Optimierung von Produktionsprozessen:</p>
 <pre><code>Kosten  ←→  Qualität  ←→  Zeit</code></pre>
 <p>Wer niedrigere Kosten will, muss oft Qualität oder Zeit opfern. Was ist hier also „optimal"? Es gibt im Allgemeinen <strong>nicht die eine</strong> optimale Lösung, sondern eine Menge von Kompromissen — dafür brauchen wir neue Begriffe: <a href="05-07-pareto-dominanz-und-front.html">Pareto-Dominanz und Pareto-Front</a>.</p>
+<div class="done-box" data-done-toggle hidden><button type="button" class="done-toggle" data-done aria-pressed="false"><span class="done-check" aria-hidden="true">✓</span><span data-done-label></span></button></div>
 </article>
 <nav class="pager" aria-label="Vor/Zurück"><a class="pager-prev" href="05-05-dekoder-und-straf.html">← 5.5 Dekoder-Ansatz und Straffunktionen</a><a class="pager-next" href="05-07-pareto-dominanz-und-front.html">5.7 Pareto-Dominanz und Pareto-Front →</a></nav>
 <footer class="page-footer">
@@ -135,7 +136,7 @@
 <div class="progress-rail-inner">
 <p class="progress-rail-title">Lernfortschritt</p>
 <div class="progress-bar" role="img" aria-label="Lernfortschritt"><span class="progress-bar-fill" data-progress-bar></span></div>
-<p class="progress-rail-count" data-progress>– von – Lektionen besucht</p>
+<p class="progress-rail-count" data-progress>– von – Lektionen erledigt</p>
 </div>
 </aside>
 </div>

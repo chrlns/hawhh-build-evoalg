@@ -8,7 +8,7 @@
 <meta name="description" content="Les conditions aux limites, l’optimisation multiobjectif, les problèmes dépendant du temps et les évaluations approximatives — et comment les algorithmes standard sont adaptés pour les traiter.">
 <link rel="stylesheet" href="../assets/css/style.css">
 <script id="manifest-data" type="application/json">{"language": "fr", "lessons": [{"slug": "01-01-anpassung-durch-mutation-und-selektion"}, {"slug": "01-02-darwin-wallace-und-mendel"}, {"slug": "01-03-was-ist-ein-algorithmus"}, {"slug": "01-04-ea-als-heuristiken"}, {"slug": "01-05-vier-grundeigenschaften"}, {"slug": "01-06-klassische-varianten"}, {"slug": "01-07-bergsteiger-metapher"}, {"slug": "01-08-bergsteiger-algorithmus"}, {"slug": "01-09-steepest-descent"}, {"slug": "01-10-anwendung-hill-climbing"}, {"slug": "01-11-multimodalitaet-und-population"}, {"slug": "01-12-iterative-anpassung-und-population"}, {"slug": "01-13-variation-und-rekombination"}, {"slug": "01-14-quiz"}, {"slug": "02-01-geschichte-der-genetischen-algorithmen"}, {"slug": "02-02-der-ga-algorithmus"}, {"slug": "02-03-initialisierung-und-abbruch"}, {"slug": "02-04-fitness-und-kostenfunktion"}, {"slug": "02-05-selektion-rekombination-mutation"}, {"slug": "02-06-elitismus-und-kodierung"}, {"slug": "02-07-anwendung-ga"}, {"slug": "02-08-differential-evolution"}, {"slug": "02-09-de-mutation-vererbung-selektion"}, {"slug": "02-10-quiz"}, {"slug": "03-01-definition-eines-endlichen-automaten"}, {"slug": "03-02-zustandsdiagramm"}, {"slug": "03-03-arten-und-anwendung"}, {"slug": "03-04-anwendung-fsm"}, {"slug": "03-05-quiz"}, {"slug": "04-01-perzeptron"}, {"slug": "04-02-aktivierungsfunktionen"}, {"slug": "04-03-multilayer-perceptrons"}, {"slug": "04-04-training-von-knn"}, {"slug": "04-05-neat-grundlagen"}, {"slug": "04-06-neat-drei-eigenheiten"}, {"slug": "04-07-neat-algorithmus"}, {"slug": "04-08-quiz"}, {"slug": "05-01-randbedingungen"}, {"slug": "05-02-eigenschaften-von-randbedingungen"}, {"slug": "05-03-restriktive-methoden"}, {"slug": "05-04-tolerante-methoden"}, {"slug": "05-05-dekoder-und-straf"}, {"slug": "05-06-mehrzieloptimierung"}, {"slug": "05-07-pareto-dominanz-und-front"}, {"slug": "05-08-techniken-zur-mehrzieloptimierung"}, {"slug": "05-09-hypervolume"}, {"slug": "05-10-zeitabhaengige-probleme"}, {"slug": "05-11-approximative-bewertung"}, {"slug": "05-12-koevolution"}, {"slug": "05-13-quiz"}, {"slug": "06-01-check-for-bugs"}, {"slug": "06-02-umgang-mit-zufall"}, {"slug": "06-03-parameter-und-aenderungen"}, {"slug": "06-04-population-und-diversitaet"}, {"slug": "06-05-problem-spezifisches-wissen"}, {"slug": "06-06-ergebnisse-sichern"}, {"slug": "06-07-statistik-und-dokumentation"}, {"slug": "06-08-theorie-und-praxis"}, {"slug": "06-09-no-free-lunch"}, {"slug": "06-10-monte-carlo-simulation"}, {"slug": "06-11-fallstudie-owas"}, {"slug": "06-12-fallstudie-pid-regler"}, {"slug": "06-13-quiz"}]}</script>
-<script id="ui-strings" type="application/json">{"progress_visited": "{visited} leçons sur {total} visitées", "quiz_score": "Score intermédiaire : {correct} questions sur {total} répondues correctement.", "runnable_error": "Erreur : ", "runnable_no_output": "(aucune sortie)", "theme_label": "Apparence", "theme_auto": "Auto", "theme_dark": "Sombre", "theme_light": "Clair"}</script>
+<script id="ui-strings" type="application/json">{"progress_done": "{visited} leçons sur {total} terminées", "done_mark": "Marquer comme terminée", "done_unmark": "Terminée — cliquer pour annuler", "quiz_score": "Score intermédiaire : {correct} questions sur {total} répondues correctement.", "runnable_error": "Erreur : ", "runnable_no_output": "(aucune sortie)", "theme_label": "Apparence", "theme_auto": "Auto", "theme_dark": "Sombre", "theme_light": "Clair"}</script>
 <script src="../assets/js/site.js" defer></script>
 </head>
 <body>
@@ -22,7 +22,7 @@
 <div class="layout">
 <nav class="sidebar" aria-label="Navigation par chapitre">
 <p class="sidebar-module"><a href="../index.html">Algorithmes évolutionnaires</a><br><span class="sidebar-semester">Semestre d'été 2027</span></p>
-<p class="progress-indicator" data-progress>– leçons sur – visitées</p>
+<p class="progress-indicator" data-progress>– leçons sur – terminées</p>
 <div class="theme-switch" data-theme-switch role="group" aria-label="Apparence">
 <button type="button" data-theme-set="auto" aria-pressed="true">Auto</button>
 <button type="button" data-theme-set="dark" aria-pressed="false">Sombre</button>
@@ -136,6 +136,7 @@ f̃(x) = f'(x)           si x est invalide</code></pre>
 <pre><code>f̃(x) = f(x)             si x est valide
 f̃(x) = f(x) + pénal(x)  si x est invalide</code></pre>
 <p>Il est important qu’un individu invalide soit, malgré la pénalité, évalué moins bien que n’importe quel individu valide : pour tout x invalide et tout y valide, <code>f̃(x) &lt; max f̃(y)</code>, autrement dit <code>f̃(y)</code> est supérieur à tout x invalide.</p>
+<div class="done-box" data-done-toggle hidden><button type="button" class="done-toggle" data-done aria-pressed="false"><span class="done-check" aria-hidden="true">✓</span><span data-done-label></span></button></div>
 </article>
 <nav class="pager" aria-label="Précédent/Suivant"><a class="pager-prev" href="05-04-tolerante-methoden.html">← 5.4 Méthodes tolérantes</a><a class="pager-next" href="05-06-mehrzieloptimierung.html">5.6 Optimisation multiobjectif →</a></nav>
 <footer class="page-footer">
@@ -146,7 +147,7 @@ f̃(x) = f(x) + pénal(x)  si x est invalide</code></pre>
 <div class="progress-rail-inner">
 <p class="progress-rail-title">Progression</p>
 <div class="progress-bar" role="img" aria-label="Progression"><span class="progress-bar-fill" data-progress-bar></span></div>
-<p class="progress-rail-count" data-progress>– leçons sur – visitées</p>
+<p class="progress-rail-count" data-progress>– leçons sur – terminées</p>
 </div>
 </aside>
 </div>

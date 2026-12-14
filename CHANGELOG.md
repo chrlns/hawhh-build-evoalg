@@ -3,6 +3,14 @@
 Agent-geführtes Änderungsprotokoll der Lernplattform. Alle Einträge sind mit
 `added`, `generated`, `changed`, `translated`, `fixed` oder `orphaned-source` getaggt.
 
+## 2026-12-14 — Explizite Erledigt-Markierung statt automatischem Fortschritts-Tracking
+
+Umsetzung der Feedback-Punkte aus AGENTS.md §13 (Runde 4).
+
+- **changed**: **Lernfortschritt jetzt explizit**: Ein Seitenbesuch markiert mehr nicht (altes Schema war inkonsistent wahrgenommen). Statt dessen pro Lektionsseite ein Umschalter „Als erledigt markieren" (Checkbox-Optik, am Seitenende unterhalb des Inhalts), der bewusst gesetzt **und wieder aufgehoben** werden kann. Sidebar-Anzeige und Fortschrittsbalken zeigen jetzt „X von N Lektionen erledigt" und zählen nur explizit markierte Lektionen. Alle UI-Texte in de/en/fr lokalisiert. Ohne JavaScript bleibt der Umschalter verborgen (Progressive Enhancement — die Markierung ließe sich sonst nicht speichern).
+- **changed**: **Sprachübergreifend einheitlicher Status**: Speicherung schlüsselbasiert pro Lektions-Slug unter `evo-alg.progress.done` (Array); die Slugs sind über alle Sprachversionen identisch, daher bleibt der Erledigt-Status beim Sprachwechsel erhalten. Das alte Automatik-Schema `evo-alg.progress.visited` wird beim ersten Aufruf einer Seite automatisch entfernt.
+- **orphaned-source**: keine.
+
 ## 2026-12-13 — Korrektur 05-10 (Material-Update) + Theme-Auswahl mobil erreichbar
 
 - **changed**: Lektion 05-10 (Onlinemonitoring), Punkt „Beschränkte Paarung": Text aus aktualisiertem Material übernommen (`materials/01_Vorlesung/LaTeX/EvoAlg_5_SpezielleOptimierungsprobleme.tex`, Commit „Fehler in EvoAlg_5 in einer Notiz behoben") — heißt jetzt „Kinder sollen bspw. stärker in der Gegend ihrer Eltern bleiben, um bestimmte Konvergenz zu fördern" (zuvor: „…um Konvergenz zu vermeiden"). In allen drei Sprachversionen aktualisiert (de an der Quelle; en/fr entsprechend angepasst). Die offene Frage aus dem Vortag ist damit erledigt.

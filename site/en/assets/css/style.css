@@ -140,6 +140,27 @@ body {
   position: fixed; top: .5rem; right: .5rem; z-index: 50; margin: 0;
 }
 
+/* Erledigt-Markierung pro Lektion (expliziter Umschalter am Seitenende;
+   ohne JS ausgeblendet, da die Markierung sonst nicht gespeichert würde) */
+.done-box { margin: 2.25rem 0 0; }
+.done-toggle {
+  display: inline-flex; align-items: center; gap: .55rem;
+  background: var(--card-bg); color: var(--text);
+  border: 1px solid var(--border); border-radius: .5rem;
+  padding: .5rem .9rem; font-size: .92rem; cursor: pointer;
+}
+.done-toggle:hover { background: var(--hover-bg); border-color: var(--accent); }
+.done-check {
+  width: 1.15em; height: 1.15em; flex: 0 0 auto;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 2px solid var(--border); border-radius: .3rem;
+  font-size: .85em; line-height: 1; color: transparent; background: var(--bg);
+}
+.done-toggle[aria-pressed="true"] { border-color: var(--accent); }
+.done-toggle[aria-pressed="true"] .done-check {
+  background: var(--accent); border-color: var(--accent); color: var(--on-accent);
+}
+
 /* Fortschritts-Rail (rechte Whitespace, nur Desktop) */
 .progress-rail { display: none; }
 .progress-bar {
