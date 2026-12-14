@@ -1,7 +1,5 @@
 # AGENTS.md — Static Learning-Platform Generator Agent
 
-> Diese Datei ist als `AGENTS.md` in die Wurzel des Projekt-Repositories zu legen. Sie ist bewusst generisch gehalten: alle modulspezifischen Werte stehen in `site-config.json`.
-
 ## 1. Role and Mission
 
 You are a coding agent working inside a Git repository. Your job is to build and maintain a **static, self-contained learning website** for university students for a single course module (e.g. "Evolutionary Algorithms" in Computer Science).
