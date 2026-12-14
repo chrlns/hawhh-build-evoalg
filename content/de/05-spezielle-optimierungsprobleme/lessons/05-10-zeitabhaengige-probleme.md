@@ -16,5 +16,5 @@ Wie kann sich das Optimum ändern?
 
 - **Güteveränderung**: Der Wertebereich der Fitnessfunktion verändert sich.
 - **Implizites Merken**: Konzept der Diploidität (doppelter Chromosomensatz) — ein Merkmal ist im Genotyp vorhanden, wird aber nicht im Phänotyp ausgeprägt (rezessiv).
-- **Beschränkte Paarung**: Kinder sollen stärker in der Gegend ihrer Eltern bleiben, um Konvergenz zu vermeiden.
+- **Beschränkte Paarung**: Kinder sollen bspw. stärker in der Gegend ihrer Eltern bleiben, um bestimmte Konvergenz zu fördern.
 - **Lokale Variation**: Mutation erzeugt bevorzugt lokale Änderungen.

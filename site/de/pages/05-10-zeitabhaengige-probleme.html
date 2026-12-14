@@ -14,6 +14,11 @@
 <body>
 <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
 <button type="button" class="nav-toggle" aria-label="Navigation ein-/ausblenden">☰</button>
+<div class="theme-switch theme-switch-mobile" data-theme-switch role="group" aria-label="Erscheinungsbild">
+<button type="button" data-theme-set="auto" aria-pressed="true">Auto</button>
+<button type="button" data-theme-set="dark" aria-pressed="false">Dunkel</button>
+<button type="button" data-theme-set="light" aria-pressed="false">Hell</button>
+</div>
 <div class="layout">
 <nav class="sidebar" aria-label="Kapitelnavigation">
 <p class="sidebar-module"><a href="../index.html">Evolutionäre Algorithmen</a><br><span class="sidebar-semester">SoSe 2027</span></p>
@@ -122,7 +127,7 @@
 <p>Wie kann sich das Optimum ändern?</p>
 <ul><li><strong>Keine Veränderung</strong> → statisch wie bisher.</li><li><strong>Langsam wandernde Bewegung</strong> → das Optimum verschiebt sich pro Zeiteinheit linear um eine kleine Differenz.</li><li><strong>Drehende Bewegung</strong> → das Optimum rotiert um einen bestimmten Punkt.</li><li><strong>Schnelle Bewegungen</strong>.</li><li><strong>Abrupte, große Veränderungen</strong> → das Optimum springt im Suchraum umher.</li></ul>
 <h2>Anpassungsmöglichkeiten</h2>
-<ul><li><strong>Güteveränderung</strong>: Der Wertebereich der Fitnessfunktion verändert sich.</li><li><strong>Implizites Merken</strong>: Konzept der Diploidität (doppelter Chromosomensatz) — ein Merkmal ist im Genotyp vorhanden, wird aber nicht im Phänotyp ausgeprägt (rezessiv).</li><li><strong>Beschränkte Paarung</strong>: Kinder sollen stärker in der Gegend ihrer Eltern bleiben, um Konvergenz zu vermeiden.</li><li><strong>Lokale Variation</strong>: Mutation erzeugt bevorzugt lokale Änderungen.</li></ul>
+<ul><li><strong>Güteveränderung</strong>: Der Wertebereich der Fitnessfunktion verändert sich.</li><li><strong>Implizites Merken</strong>: Konzept der Diploidität (doppelter Chromosomensatz) — ein Merkmal ist im Genotyp vorhanden, wird aber nicht im Phänotyp ausgeprägt (rezessiv).</li><li><strong>Beschränkte Paarung</strong>: Kinder sollen bspw. stärker in der Gegend ihrer Eltern bleiben, um bestimmte Konvergenz zu fördern.</li><li><strong>Lokale Variation</strong>: Mutation erzeugt bevorzugt lokale Änderungen.</li></ul>
 </article>
 <nav class="pager" aria-label="Vor/Zurück"><a class="pager-prev" href="05-09-hypervolume.html">← 5.9 Hypervolume</a><a class="pager-next" href="05-11-approximative-bewertung.html">5.11 Approximative Bewertung →</a></nav>
 <footer class="page-footer">

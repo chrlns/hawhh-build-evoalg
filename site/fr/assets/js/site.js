@@ -259,10 +259,15 @@
      via prefers-color-scheme). Ohne JS bleibt die Auswahl verborgen und
      allein die System-Präferenz wirkt. */
   function initTheme() {
-    var sw = document.querySelector("[data-theme-switch]");
-    if (!sw) return;
+    var switches = document.querySelectorAll("[data-theme-switch]");
+    if (!switches.length) return;
+    /* Alle Instancen einsammeln (Desktop: Sidebar, Mobil: fixe Leiste) */
+    var btns = [];
+    for (var s = 0; s < switches.length; s++) {
+      var found = switches[s].querySelectorAll("[data-theme-set]");
+      for (var f = 0; f < found.length; f++) btns.push(found[f]);
+    }
     var strings = uiStrings();
-    var btns = sw.querySelectorAll("[data-theme-set]");
     var labels = {
       auto: strings.theme_auto,
       dark: strings.theme_dark,
@@ -279,7 +284,9 @@
         b.setAttribute("aria-pressed", m === mode ? "true" : "false");
         if (labels[m]) b.textContent = labels[m];
       }
-      sw.setAttribute("data-theme-mode", mode);
+      for (var j = 0; j < switches.length; j++) {
+        switches[j].setAttribute("data-theme-mode", mode);
+      }
     }
     function apply(mode) {
       var root = document.documentElement;

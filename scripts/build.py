@@ -480,6 +480,11 @@ PAGE_TEMPLATE = """<!DOCTYPE html>
 <body>
 <a class="skip-link" href="#inhalt">{skip_to_content}</a>
 <button type="button" class="nav-toggle" aria-label="{nav_toggle}">☰</button>
+<div class="theme-switch theme-switch-mobile" data-theme-switch role="group" aria-label="{theme_label}">
+<button type="button" data-theme-set="auto" aria-pressed="true">{theme_auto}</button>
+<button type="button" data-theme-set="dark" aria-pressed="false">{theme_dark}</button>
+<button type="button" data-theme-set="light" aria-pressed="false">{theme_light}</button>
+</div>
 <div class="layout">
 <nav class="sidebar" aria-label="{nav_label}">
 <p class="sidebar-module"><a href="{root}index.html">{module_title}</a><br><span class="sidebar-semester">{semester}</span></p>
@@ -531,6 +536,11 @@ HOME_TEMPLATE = """<!DOCTYPE html>
 <body>
 <a class="skip-link" href="#inhalt">{skip_to_content}</a>
 <button type="button" class="nav-toggle" aria-label="{nav_toggle}">☰</button>
+<div class="theme-switch theme-switch-mobile" data-theme-switch role="group" aria-label="{theme_label}">
+<button type="button" data-theme-set="auto" aria-pressed="true">{theme_auto}</button>
+<button type="button" data-theme-set="dark" aria-pressed="false">{theme_dark}</button>
+<button type="button" data-theme-set="light" aria-pressed="false">{theme_light}</button>
+</div>
 <div class="layout">
 <nav class="sidebar" aria-label="{nav_label}">
 <p class="sidebar-module"><a href="index.html">{module_title}</a><br><span class="sidebar-semester">{semester}</span></p>

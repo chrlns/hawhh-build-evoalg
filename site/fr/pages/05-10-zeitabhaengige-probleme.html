@@ -14,6 +14,11 @@
 <body>
 <a class="skip-link" href="#inhalt">Aller au contenu</a>
 <button type="button" class="nav-toggle" aria-label="Afficher ou masquer la navigation">☰</button>
+<div class="theme-switch theme-switch-mobile" data-theme-switch role="group" aria-label="Apparence">
+<button type="button" data-theme-set="auto" aria-pressed="true">Auto</button>
+<button type="button" data-theme-set="dark" aria-pressed="false">Sombre</button>
+<button type="button" data-theme-set="light" aria-pressed="false">Clair</button>
+</div>
 <div class="layout">
 <nav class="sidebar" aria-label="Navigation par chapitre">
 <p class="sidebar-module"><a href="../index.html">Algorithmes évolutionnaires</a><br><span class="sidebar-semester">Semestre d'été 2027</span></p>
@@ -122,7 +127,7 @@
 <p>Comment l’optimum peut-il évoluer ?</p>
 <ul><li><strong>Aucun changement</strong> → statique, comme jusqu’ici.</li><li><strong>Mouvement lentement errant</strong> → l’optimum se déplace linéairement d’une petite différence par unité de temps.</li><li><strong>Mouvement tournant</strong> → l’optimum pivote autour d’un point déterminé.</li><li><strong>Mouvements rapides</strong>.</li><li><strong>Changements brusques et importants</strong> → l’optimum bondit à travers l’espace de recherche.</li></ul>
 <h2>Possibilités d’adaptation</h2>
-<ul><li><strong>Variation de la qualité</strong> : la plage de valeurs de la fonction de fitness change.</li><li><strong>Mémorisation implicite</strong> : concept de diploïdie (jeu de chromosomes double) — un caractère est présent dans le génotype, mais ne s’exprime pas dans le phénotype (récessif).</li><li><strong>Accouplement restreint</strong> : les enfants doivent rester davantage dans la région de leurs parents, afin d’éviter la convergence.</li><li><strong>Variation locale</strong> : la mutation produit de préférence des changements locaux.</li></ul>
+<ul><li><strong>Variation de la qualité</strong> : la plage de valeurs de la fonction de fitness change.</li><li><strong>Mémorisation implicite</strong> : concept de diploïdie (jeu de chromosomes double) — un caractère est présent dans le génotype, mais ne s’exprime pas dans le phénotype (récessif).</li><li><strong>Accouplement restreint</strong> : les enfants doivent par exemple rester davantage dans la région de leurs parents, afin de favoriser une certaine convergence.</li><li><strong>Variation locale</strong> : la mutation produit de préférence des changements locaux.</li></ul>
 </article>
 <nav class="pager" aria-label="Précédent/Suivant"><a class="pager-prev" href="05-09-hypervolume.html">← 5.9 Hypervolume</a><a class="pager-next" href="05-11-approximative-bewertung.html">5.11 Évaluation approximative →</a></nav>
 <footer class="page-footer">

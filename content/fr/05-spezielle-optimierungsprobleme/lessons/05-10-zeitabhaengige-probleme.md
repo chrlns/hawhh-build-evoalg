@@ -16,5 +16,5 @@ Comment l’optimum peut-il évoluer ?
 
 - **Variation de la qualité** : la plage de valeurs de la fonction de fitness change.
 - **Mémorisation implicite** : concept de diploïdie (jeu de chromosomes double) — un caractère est présent dans le génotype, mais ne s’exprime pas dans le phénotype (récessif).
-- **Accouplement restreint** : les enfants doivent rester davantage dans la région de leurs parents, afin d’éviter la convergence.
+- **Accouplement restreint** : les enfants doivent par exemple rester davantage dans la région de leurs parents, afin de favoriser une certaine convergence.
 - **Variation locale** : la mutation produit de préférence des changements locaux.

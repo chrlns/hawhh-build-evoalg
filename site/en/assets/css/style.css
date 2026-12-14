@@ -291,4 +291,10 @@ button:hover { background: var(--accent-dark); }
   .sidebar.open { display: block; }
   .content { padding: 3rem 1rem 2rem; }
   .lang-switch { margin-bottom: 1rem; }
+  /* Mobile: Theme-Auswahl fest oben rechts (Sidebar ist hier ein Drawer),
+     die Sidebar-Kopie bleibt verborgen, damit nicht zwei Schalter sichtbar sind */
+  .js .theme-switch-mobile {
+    display: flex; position: fixed; top: .5rem; right: .5rem; z-index: 51; margin: 0;
+  }
+  .js .sidebar [data-theme-switch] { display: none; }
 }

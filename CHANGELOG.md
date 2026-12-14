@@ -3,6 +3,13 @@
 Agent-geführtes Änderungsprotokoll der Lernplattform. Alle Einträge sind mit
 `added`, `generated`, `changed`, `translated`, `fixed` oder `orphaned-source` getaggt.
 
+## 2026-12-13 — Korrektur 05-10 (Material-Update) + Theme-Auswahl mobil erreichbar
+
+- **changed**: Lektion 05-10 (Onlinemonitoring), Punkt „Beschränkte Paarung": Text aus aktualisiertem Material übernommen (`materials/01_Vorlesung/LaTeX/EvoAlg_5_SpezielleOptimierungsprobleme.tex`, Commit „Fehler in EvoAlg_5 in einer Notiz behoben") — heißt jetzt „Kinder sollen bspw. stärker in der Gegend ihrer Eltern bleiben, um bestimmte Konvergenz zu fördern" (zuvor: „…um Konvergenz zu vermeiden"). In allen drei Sprachversionen aktualisiert (de an der Quelle; en/fr entsprechend angepasst). Die offene Frage aus dem Vortag ist damit erledigt.
+- **changed**: `content/.source-manifest.json` — Hash und Verbrauchsdatum der geänderten tex-Datei aktualisiert.
+- **fixed**: Theme-Auswahl (Auto/Dunkel/Hell) ist jetzt auch auf Mobilgeräten auf jeder Seite direkt erreichbar: Auf Lektions-/Kursseiten erscheint sie fix oben rechts, weil die Sidebar dort ein Drawer ist; die Kopie in der Sidebar wird mobil verborgen, damit nie zwei Schalter sichtbar sind. Desktop: weiterhin Sidebar; Präambel: weiterhin fix oben rechts. `initTheme` steuert alle Instanzen.
+- **orphaned-source**: keine.
+
 ## 2026-12-13 — Feedback-Runde 3: Semester-Schreibweise, Footer, lokalisierte MT-Hinweise, Dark Mode, Französisch
 
 Umsetzung der Feedback-Punkte aus AGENTS.md §13 (Runde 3) sowie die französische Sprachversion.

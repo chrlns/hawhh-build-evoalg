@@ -14,6 +14,11 @@
 <body>
 <a class="skip-link" href="#inhalt">Skip to content</a>
 <button type="button" class="nav-toggle" aria-label="Toggle navigation">☰</button>
+<div class="theme-switch theme-switch-mobile" data-theme-switch role="group" aria-label="Appearance">
+<button type="button" data-theme-set="auto" aria-pressed="true">Auto</button>
+<button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+<button type="button" data-theme-set="light" aria-pressed="false">Light</button>
+</div>
 <div class="layout">
 <nav class="sidebar" aria-label="Chapter navigation">
 <p class="sidebar-module"><a href="../index.html">Evolutionary Algorithms</a><br><span class="sidebar-semester">Summer Semester 2027</span></p>
@@ -122,7 +127,7 @@
 <p>How can the optimum change?</p>
 <ul><li><strong>No change</strong> → static as before.</li><li><strong>Slowly drifting movement</strong> → the optimum shifts linearly by a small difference per time unit.</li><li><strong>Rotating movement</strong> → the optimum rotates around a certain point.</li><li><strong>Fast movements</strong>.</li><li><strong>Abrupt, large changes</strong> → the optimum jumps around in the search space.</li></ul>
 <h2>Adaptation Options</h2>
-<ul><li><strong>Changing value range</strong>: the value range of the fitness function changes.</li><li><strong>Implicit memory</strong>: concept of diploidy (double set of chromosomes) — a trait is present in the genotype but is not expressed in the phenotype (recessive).</li><li><strong>Restricted mating</strong>: children should stay closer to the region of their parents in order to avoid convergence.</li><li><strong>Local variation</strong>: mutation preferentially produces local changes.</li></ul>
+<ul><li><strong>Changing value range</strong>: the value range of the fitness function changes.</li><li><strong>Implicit memory</strong>: concept of diploidy (double set of chromosomes) — a trait is present in the genotype but is not expressed in the phenotype (recessive).</li><li><strong>Restricted mating</strong>: children should, for example, stay closer to the region of their parents in order to promote a certain convergence.</li><li><strong>Local variation</strong>: mutation preferentially produces local changes.</li></ul>
 </article>
 <nav class="pager" aria-label="Previous/next"><a class="pager-prev" href="05-09-hypervolume.html">← 5.9 Hypervolume</a><a class="pager-next" href="05-11-approximative-bewertung.html">5.11 Approximate Evaluation →</a></nav>
 <footer class="page-footer">
