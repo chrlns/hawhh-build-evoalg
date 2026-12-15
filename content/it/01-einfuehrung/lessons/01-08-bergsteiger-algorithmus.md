@@ -1,3 +1,6 @@
+:::figure{src="hillclimbing-lokale-optima.svg" alt="Paesaggio di adeguatezza con diversi ottimi locali e un ottimo globale: la salita a gradino resta bloccata sull'ottimo locale"}
+:::
+
 ```text
 MENTRE cima non raggiunta
     SCEGLI direzione con pendenza più elevata

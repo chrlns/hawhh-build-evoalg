@@ -1,0 +1,45 @@
+<svg viewBox="0 0 820 360" xmlns="http://www.w3.org/2000/svg">
+  <!-- Elitismus: das fitteste Individuum geht unverändert in die nächste Generation über -->
+  <defs>
+    <marker id="el-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--accent)"/>
+    </marker>
+    <marker id="el-arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--muted)"/>
+    </marker>
+  </defs>
+
+  <text x="20" y="96" fill="var(--muted)" font-size="14">Generation t</text>
+  <text x="20" y="266" fill="var(--muted)" font-size="14">Generation t+1</text>
+
+  <!-- Generation t: Individuen (dunkler = höhere Fitness) -->
+  <circle cx="210" cy="90" r="22" fill="var(--accent)" fill-opacity="0.45"/>
+  <circle cx="320" cy="90" r="22" fill="var(--accent)" stroke="var(--accent-dark)" stroke-width="2.5"/>
+  <circle cx="430" cy="90" r="22" fill="var(--accent)" fill-opacity="0.6"/>
+  <circle cx="540" cy="90" r="22" fill="var(--accent)" fill-opacity="0.35"/>
+  <circle cx="650" cy="90" r="22" fill="var(--accent)" fill-opacity="0.5"/>
+
+  <!-- Elite: unverändert übernommen -->
+  <line x1="320" y1="112" x2="320" y2="234" stroke="var(--accent)" stroke-width="2.5" marker-end="url(#el-arrow)"/>
+  <text x="336" y="168" fill="var(--accent-dark)" font-size="13">copied unchanged</text>
+  <text x="336" y="186" fill="var(--accent-dark)" font-size="13">(elite)</text>
+
+  <!-- übrige Individuen: durch Kinder ersetzt -->
+  <line x1="210" y1="112" x2="210" y2="234" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.7" marker-end="url(#el-arrow-muted)"/>
+  <line x1="430" y1="112" x2="430" y2="234" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.7" marker-end="url(#el-arrow-muted)"/>
+  <line x1="540" y1="112" x2="540" y2="234" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.7" marker-end="url(#el-arrow-muted)"/>
+  <line x1="650" y1="112" x2="650" y2="234" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.7" marker-end="url(#el-arrow-muted)"/>
+  <text x="595" y="150" fill="var(--muted)" font-size="13" text-anchor="middle">replaced by children</text>
+
+  <!-- Generation t+1 -->
+  <circle cx="210" cy="260" r="22" fill="var(--accent)" fill-opacity="0.3"/>
+  <circle cx="320" cy="260" r="22" fill="var(--accent)" stroke="var(--accent-dark)" stroke-width="2.5"/>
+  <circle cx="430" cy="260" r="22" fill="var(--accent)" fill-opacity="0.5"/>
+  <circle cx="540" cy="260" r="22" fill="var(--accent)" fill-opacity="0.35"/>
+  <circle cx="650" cy="260" r="22" fill="var(--accent)" fill-opacity="0.45"/>
+
+  <!-- Legende -->
+  <circle cx="30" cy="330" r="8" fill="var(--accent)"/>
+  <circle cx="58" cy="330" r="8" fill="var(--accent)" fill-opacity="0.4"/>
+  <text x="78" y="335" fill="var(--muted)" font-size="12">darker = higher fitness</text>
+</svg>

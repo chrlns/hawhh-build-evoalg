@@ -122,6 +122,57 @@
 <pre><code>z = Σ (i=1..n) w_i · x_i  =  wᵀ · x</code></pre>
 <p>Die Ausgabe <code>h</code> des Perzeptrons ist das Ergebnis der Anwendung der <strong>Aktivierungsfunktion</strong> <code>f</code> auf die gewichtete Summe:</p>
 <pre><code>h = f(z)</code></pre>
+<figure class="gen-figure"><svg role="img" aria-label="Perzeptron: gewichtete Summe der Eingänge, weitergeleitet durch die Aktivierungsfunktion f" viewBox="0 0 780 380" xmlns="http://www.w3.org/2000/svg">
+  
+  <defs>
+    <marker id="pe-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--accent)"/>
+    </marker>
+  </defs>
+
+  <text x="90" y="52" fill="var(--muted)" font-size="13" text-anchor="middle">inputs</text>
+
+  
+  <circle cx="90" cy="100" r="6" fill="var(--text)"/>
+  <circle cx="90" cy="180" r="6" fill="var(--text)"/>
+  <circle cx="90" cy="232" r="2" fill="var(--text)"/>
+  <circle cx="90" cy="242" r="2" fill="var(--text)"/>
+  <circle cx="90" cy="252" r="2" fill="var(--text)"/>
+  <circle cx="90" cy="300" r="6" fill="var(--text)"/>
+  <text x="62" y="105" fill="var(--text)" font-size="15" text-anchor="middle">x&#8321;</text>
+  <text x="62" y="185" fill="var(--text)" font-size="15" text-anchor="middle">x&#8322;</text>
+  <text x="62" y="305" fill="var(--text)" font-size="15" text-anchor="middle">x&#8345;</text>
+
+  
+  <line x1="96" y1="100" x2="368" y2="186" stroke="var(--muted)" stroke-width="1.5"/>
+  <line x1="96" y1="180" x2="364" y2="196" stroke="var(--muted)" stroke-width="1.5"/>
+  <line x1="96" y1="300" x2="368" y2="214" stroke="var(--muted)" stroke-width="1.5"/>
+  <text x="230" y="130" fill="var(--text)" font-size="14">w&#8321;</text>
+  <text x="228" y="184" fill="var(--text)" font-size="14">w&#8322;</text>
+  <text x="230" y="258" fill="var(--text)" font-size="14">w&#8345;</text>
+
+  
+  <line x1="150" y1="350" x2="372" y2="224" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <text x="140" y="368" fill="var(--muted)" font-size="12">b (bias)</text>
+
+  
+  <circle cx="400" cy="200" r="36" fill="var(--bg-soft)" stroke="var(--accent)" stroke-width="2.5"/>
+  <text x="400" y="210" fill="var(--text)" font-size="26" text-anchor="middle">&#931;</text>
+
+  
+  <line x1="436" y1="200" x2="541" y2="200" stroke="var(--accent)" stroke-width="2" marker-end="url(#pe-arrow)"/>
+  <text x="490" y="188" fill="var(--text)" font-size="14" text-anchor="middle">z</text>
+
+  
+  <rect x="545" y="170" width="100" height="60" rx="8" fill="var(--bg-soft)" stroke="var(--accent)" stroke-width="2"/>
+  <text x="595" y="210" fill="var(--text)" font-size="22" text-anchor="middle">f</text>
+  <text x="595" y="256" fill="var(--muted)" font-size="12" text-anchor="middle">activation function</text>
+
+  
+  <line x1="645" y1="200" x2="711" y2="200" stroke="var(--accent)" stroke-width="2" marker-end="url(#pe-arrow)"/>
+  <circle cx="723" cy="200" r="6" fill="var(--text)"/>
+  <text x="680" y="188" fill="var(--text)" font-size="14" text-anchor="middle">h</text>
+</svg><figcaption>Perzeptron: gewichtete Summe der Eingänge, weitergeleitet durch die Aktivierungsfunktion f</figcaption></figure>
 <div class="done-box" data-done-toggle hidden><button type="button" class="done-toggle" data-done aria-pressed="false"><span class="done-check" aria-hidden="true">✓</span><span data-done-label></span></button></div>
 </article>
 <nav class="pager" aria-label="Vor/Zurück"><a class="pager-prev" href="03-05-quiz.html">← 3.5 Quiz: Evolutionäre Programmierung</a><a class="pager-next" href="04-02-aktivierungsfunktionen.html">4.2 Aktivierungsfunktionen →</a></nav>

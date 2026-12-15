@@ -117,6 +117,51 @@
 <article>
 <h1>2.6 Elitismo y codificación</h1>
 <p>En la forma básica del algoritmo, el conjunto de los nuevos hijos pasa a la población de la siguiente generación — de esta forma, ninguna solución de la generación parental "sobrevive". En los AE existe el concepto de <strong>elitismo</strong> (en inglés, <em>elitism</em>): la parte de la generación parental con la mayor aptitud se transfiere a la nueva generación <strong>sin cambios</strong> (correspondientemente, se generan menos hijos). Con ello se asegura que soluciones ya muy buenas no se pierdan.</p>
+<figure class="gen-figure"><svg role="img" aria-label="Elitismo: el individuo más apto de la generación parental pasa a la siguiente generación sin cambios" viewBox="0 0 820 360" xmlns="http://www.w3.org/2000/svg">
+  
+  <defs>
+    <marker id="el-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--accent)"/>
+    </marker>
+    <marker id="el-arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--muted)"/>
+    </marker>
+  </defs>
+
+  <text x="20" y="96" fill="var(--muted)" font-size="14">Generation t</text>
+  <text x="20" y="266" fill="var(--muted)" font-size="14">Generation t+1</text>
+
+  
+  <circle cx="210" cy="90" r="22" fill="var(--accent)" fill-opacity="0.45"/>
+  <circle cx="320" cy="90" r="22" fill="var(--accent)" stroke="var(--accent-dark)" stroke-width="2.5"/>
+  <circle cx="430" cy="90" r="22" fill="var(--accent)" fill-opacity="0.6"/>
+  <circle cx="540" cy="90" r="22" fill="var(--accent)" fill-opacity="0.35"/>
+  <circle cx="650" cy="90" r="22" fill="var(--accent)" fill-opacity="0.5"/>
+
+  
+  <line x1="320" y1="112" x2="320" y2="234" stroke="var(--accent)" stroke-width="2.5" marker-end="url(#el-arrow)"/>
+  <text x="336" y="168" fill="var(--accent-dark)" font-size="13">copied unchanged</text>
+  <text x="336" y="186" fill="var(--accent-dark)" font-size="13">(elite)</text>
+
+  
+  <line x1="210" y1="112" x2="210" y2="234" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.7" marker-end="url(#el-arrow-muted)"/>
+  <line x1="430" y1="112" x2="430" y2="234" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.7" marker-end="url(#el-arrow-muted)"/>
+  <line x1="540" y1="112" x2="540" y2="234" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.7" marker-end="url(#el-arrow-muted)"/>
+  <line x1="650" y1="112" x2="650" y2="234" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.7" marker-end="url(#el-arrow-muted)"/>
+  <text x="595" y="150" fill="var(--muted)" font-size="13" text-anchor="middle">replaced by children</text>
+
+  
+  <circle cx="210" cy="260" r="22" fill="var(--accent)" fill-opacity="0.3"/>
+  <circle cx="320" cy="260" r="22" fill="var(--accent)" stroke="var(--accent-dark)" stroke-width="2.5"/>
+  <circle cx="430" cy="260" r="22" fill="var(--accent)" fill-opacity="0.5"/>
+  <circle cx="540" cy="260" r="22" fill="var(--accent)" fill-opacity="0.35"/>
+  <circle cx="650" cy="260" r="22" fill="var(--accent)" fill-opacity="0.45"/>
+
+  
+  <circle cx="30" cy="330" r="8" fill="var(--accent)"/>
+  <circle cx="58" cy="330" r="8" fill="var(--accent)" fill-opacity="0.4"/>
+  <text x="78" y="335" fill="var(--muted)" font-size="12">darker = higher fitness</text>
+</svg><figcaption>Elitismo: el individuo más apto de la generación parental pasa a la siguiente generación sin cambios</figcaption></figure>
 <aside class="note"><p class="note-title">Por qué es necesario el elitismo</p><p>El elitismo es absolutamente necesario para que el AG converja con seguridad a una solución — de lo contrario, se comporta más como un "Random Walk".</p></aside>
 <p>Los AG descritos aquí utilizan una <strong>codificación directa</strong>: el "genoma" codificado es también la solución en sí. En la naturaleza, los genes (genotipo) se transforman desde el ARN (ácido ribonucleico) en proteínas (fenotipo). Este principio también es conocido en los AG — p. ej. en la evolución de KNN, como se mostrará más adelante con el ejemplo del <a href="04-05-neat-grundlagen.html">algoritmo NEAT</a>.</p>
 <div class="done-box" data-done-toggle hidden><button type="button" class="done-toggle" data-done aria-pressed="false"><span class="done-check" aria-hidden="true">✓</span><span data-done-label></span></button></div>

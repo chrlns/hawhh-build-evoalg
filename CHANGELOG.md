@@ -3,6 +3,25 @@
 Agent-geführtes Änderungsprotokoll der Lernplattform. Alle Einträge sind mit
 `added`, `generated`, `changed`, `translated`, `fixed` oder `orphaned-source` getaggt.
 
+## 2026-12-15 — Sechs generierte Abbildungen (Inline-SVG) in alle Sprachversionen
+
+Auf Anweisung des Dozenten („wo es sinnvoll ist, kannst du auch Abbildungen generieren und einfügen") wurden sechs konzeptionelle Abbildungen eigenständig erzeugt und in alle 9 Sprachversionen eingesetzt.
+
+- **generated**: sechs SVG-Abbildungen in `figures/` (vom Projekt selbst erzeugt, **Review empfohlen** — handcodierte Koordinaten, in dieser Umgebung nicht im Browser gerendert):
+  - `hillclimbing-lokale-optima.svg` → Lektion 01-08 (Fitnesstlandschaft: Hill Climbing bleibt im lokalen Optimum stecken)
+  - `ga-ablauf.svg` → Lektion 02-02 (Flussdiagramm des GA: Initialisierung → Fitness → Selektion → Rekombination → Mutation → Abbruchkriterium)
+  - `elitismus.svg` → Lektion 02-06 (Elitenindividuum geht unverändert in die nächste Generation über)
+  - `perzeptron.svg` → Lektion 04-01 (Eingänge, Gewichte, Bias, Σ, Aktivierungsfunktion f)
+  - `aktivierungsfunktionen.svg` → Lektion 04-02 (Sigmoid, tanh, ReLU im Vergleich)
+  - `pareto-front.svg` → Lektion 05-07 (nicht dominierte vs. dominierte Lösungen; folgt der Konvention der Lektion: höhere Fitness = besser, ≥ dominiert)
+- **added**: neue Markdown-Komponente `:::figure{src="..." alt="..."}:::` in `scripts/build.py` — bettet die SVG-Dateien aus `figures/` **inline** ein (keine Mediendatei, keine externen Abhängigkeiten); die Grafiken färben sich via CSS-Variablen (`--accent`, `--text`, `--muted`, …) automatisch an Hell/Dunkel an. Jeder Einbindung `role="img"` + `aria-label` (aus `alt`) plus sichtbares `<figcaption>` (lokalisierter Bildtext). Build bricht bei fehlender SVG-Datei ab.
+- **changed**: Bildunterschriften und `aria-label` sind pro Sprache übersetzt (9 × 6); Beschriftungen **innerhalb** der Grafiken sind englisch (fachliche Termini, konsistent zur Konvention englischer Code-Bezeichner).
+- **changed**: CSS-Klasse `.gen-figure` (Zentrierung, responsive Skalierung, gedeckte Bildunterschrift); Verifikationsskript ignoriert jetzt HTML-Kommentare (für Studierende unsichtbar).
+- **orphaned-source**: keine.
+- **open questions**:
+  - Visuelle Prüfung der sechs Abbildungen empfohlen (Layout, Farbwirkung im Dark Mode, RTL-Darstellung der arabischen Fassung).
+  - Weitere Abbildungen sind vorbereitet anschließbar: neue SVG nach `figures/` legen, `:::figure{…}:::` in die Lektionsseiten der Sprachbäume einfügen.
+
 ## 2026-12-15 — Material-Regression aufgehellt: 05-10-Korrektur per Fast-forward nachgezogen
 
 Anfrage des Dozenten: Die 05-10-Korrektur sei im Material behoben. Richtiggestellt — sie war nie verloren.

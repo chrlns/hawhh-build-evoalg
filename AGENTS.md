@@ -168,6 +168,11 @@ Every item must be tagged `added`, `generated`, `changed`, `translated`, `fixed`
 
 Feedback der Dozentin/des Dozenten aus Review-Runden. Diese Punkte sind verbindlich für alle weiteren Läufe und haben Vorrang vor übersehbaren Default-Interpretationen. Neuste Einträge oben.
 
+### 2026-12-15 (Runde 4c — Abbildungen generieren)
+
+- **Abbildungen gerne generieren**: Wo es inhaltlich sinnvoll ist, darf der Agent Abbildungen selbst erstellen und in die Lektionen einfügen (Quellort: `figures/`, eingebettet über die `:::figure{src="..." alt="..."}:::`-Komponente; Inline-SVG, damit Hell/Dunkel via CSS-Variablen greift). **Jede generierte Abbildung muss im CHANGELOG.md als `generated` dokumentiert werden.**
+- **Status (dieser Lauf)**: sechs Abbildungen umgesetzt (01-08 Hill-Climing-Landschaft, 02-02 GA-Ablauf, 02-06 Elitismus, 04-01 Perzeptron, 04-02 Aktivierungsfunktionen, 05-07 Pareto-Front) — jeweils in allen 9 Sprachversionen mit lokalisiertem Bildtext; visuelle Prüfung ausstehend.
+
 ### 2026-12-14 (Runde 4b — weitere Sprachvarianten)
 
 - **Relevante Sprachen für Studierende**: Russisch, Arabisch, Ukrainisch, Portugiesisch, Spanisch, Italienisch (zusätzlich zu de/en/fr). Umsetzung per Subagenten erlaubt; bei Sprachunsicherheit kann der Dozent weitere Agenten mit anderen Modellen starten, die Sprachvarianten übernehmen oder prüfen.

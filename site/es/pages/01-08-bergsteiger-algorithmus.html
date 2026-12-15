@@ -116,6 +116,43 @@
 <nav class="lang-switch" aria-label="Idioma"><span class="lang-switch-label">Idioma</span> <a href="../../de/pages/01-08-bergsteiger-algorithmus.html" hreflang="de" title="Deutsch">DE</a> <a href="../../en/pages/01-08-bergsteiger-algorithmus.html" hreflang="en" title="English">EN</a> <a href="../../fr/pages/01-08-bergsteiger-algorithmus.html" hreflang="fr" title="Français">FR</a> <span class="lang-current" aria-current="page">ES</span> <a href="../../it/pages/01-08-bergsteiger-algorithmus.html" hreflang="it" title="Italiano">IT</a> <a href="../../pt/pages/01-08-bergsteiger-algorithmus.html" hreflang="pt" title="Português">PT</a> <a href="../../ru/pages/01-08-bergsteiger-algorithmus.html" hreflang="ru" title="Русский">RU</a> <a href="../../uk/pages/01-08-bergsteiger-algorithmus.html" hreflang="uk" title="Українська">UK</a> <a href="../../ar/pages/01-08-bergsteiger-algorithmus.html" hreflang="ar" title="العربية">AR</a> <a class="lang-all" href="../../index.html">Todos los idiomas</a></nav>
 <article>
 <h1>1.8 El algoritmo del montañista</h1>
+<figure class="gen-figure"><svg role="img" aria-label="Paisaje de aptitud con varios óptimos locales y uno global: el ascenso por la pendiente queda atrapado en el óptimo local" viewBox="0 0 800 380" xmlns="http://www.w3.org/2000/svg">
+  
+  <defs>
+    <marker id="hc-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--muted)"/>
+    </marker>
+  </defs>
+
+  
+  <line x1="30" y1="330" x2="780" y2="330" stroke="var(--border)" stroke-width="1.5"/>
+  <line x1="30" y1="330" x2="30" y2="55" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#hc-arrow)"/>
+  <text x="18" y="200" fill="var(--muted)" font-size="13" text-anchor="middle" transform="rotate(-90 18 200)">fitness</text>
+  <text x="405" y="362" fill="var(--muted)" font-size="13" text-anchor="middle">search space</text>
+
+  
+  <path d="M 30 330 C 90 330 110 240 165 232 C 215 225 235 278 285 281 C 335 284 355 197 405 190 C 455 183 475 252 525 256 C 590 261 610 97 668 90 C 715 84 745 210 775 330 L 775 330 L 30 330 Z"
+        fill="var(--accent)" fill-opacity="0.08" stroke="none"/>
+  <path d="M 30 330 C 90 330 110 240 165 232 C 215 225 235 278 285 281 C 335 284 355 197 405 190 C 455 183 475 252 525 256 C 590 261 610 97 668 90 C 715 84 745 210 775 330"
+        fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/>
+
+  
+  <circle cx="60" cy="326" r="6" fill="var(--text)"/>
+  <text x="60" y="352" fill="var(--muted)" font-size="12" text-anchor="middle">start</text>
+  <path d="M 66 320 C 120 300 150 260 168 238 C 210 240 240 282 288 278 C 330 274 360 210 400 196"
+        fill="none" stroke="var(--accent-dark)" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#hc-arrow)"/>
+  <text x="180" y="310" fill="var(--muted)" font-size="12">only uphill steps</text>
+
+  
+  <circle cx="405" cy="190" r="8" fill="var(--accent)"/>
+  <text x="405" y="160" fill="var(--text)" font-size="14" text-anchor="middle" font-weight="bold">local optimum</text>
+  <text x="405" y="178" fill="var(--muted)" font-size="12" text-anchor="middle">hill climbing stops here</text>
+
+  
+  <circle cx="668" cy="90" r="8" fill="var(--accent)"/>
+  <text x="668" y="52" fill="var(--text)" font-size="14" text-anchor="middle" font-weight="bold">global optimum</text>
+  <text x="668" y="70" fill="var(--muted)" font-size="12" text-anchor="middle">never reached</text>
+</svg><figcaption>Paisaje de aptitud con varios óptimos locales y uno global: el ascenso por la pendiente queda atrapado en el óptimo local</figcaption></figure>
 <pre><code>MIENTRAS no se alcanza la cumbre
     ELIGE dirección con mayor pendiente
     ANDA un paso en la dirección elegida

@@ -13,3 +13,6 @@ Die Ausgabe `h` des Perzeptrons ist das Ergebnis der Anwendung der **Aktivierung
 ```text
 h = f(z)
 ```
+
+:::figure{src="perzeptron.svg" alt="Perzeptron: gewichtete Summe der Eingänge, weitergeleitet durch die Aktivierungsfunktion f"}
+:::

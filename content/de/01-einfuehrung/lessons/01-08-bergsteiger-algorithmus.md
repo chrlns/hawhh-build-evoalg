@@ -1,3 +1,6 @@
+:::figure{src="hillclimbing-lokale-optima.svg" alt="Fitnesstlandschaft mit mehreren lokalen und einem globalen Optimum: Hill Climbing bleibt im lokalen Optimum stecken"}
+:::
+
 ```text
 SOLANGE Gipfel nicht erreicht
     WÄHLE Richtung mit höchster Steigung

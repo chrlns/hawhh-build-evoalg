@@ -13,3 +13,6 @@ L'uscita `h` del perceptrone è il risultato dell'applicazione della **funzione 
 ```text
 h = f(z)
 ```
+
+:::figure{src="perzeptron.svg" alt="Perceptron: somma ponderata degli ingressi, inviata tramite la funzione di attivazione f"}
+:::

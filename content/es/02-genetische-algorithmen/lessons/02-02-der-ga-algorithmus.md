@@ -16,4 +16,7 @@ MIENTRAS no se cumpla el criterio de parada
 FIN MIENTRAS
 ```
 
+:::figure{src="ga-ablauf.svg" alt="Funcionamiento del algoritmo genético: inicializar la población, evaluar la aptitud, seleccionar, recombinar, mutar — hasta que se cumpla el criterio de parada"}
+:::
+
 El algoritmo mostrado es inespecífico respecto a muchas de las operaciones utilizadas — a continuación entraremos en detalle en las decisiones individuales.

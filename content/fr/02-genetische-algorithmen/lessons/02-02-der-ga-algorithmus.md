@@ -16,4 +16,7 @@ TANT QUE critère d’arrêt non satisfait
 FIN TANT QUE
 ```
 
+:::figure{src="ga-ablauf.svg" alt="Déroulement de l'algorithme génétique : initialiser la population, évaluer l'aptitude, sélectionner, recombiner, muter — jusqu'au critère d'arrêt"}
+:::
+
 L’algorithme présenté laisse indéterminées de nombreuses opérations utilisées — dans la suite, nous détaillerons chacune de ces décisions.

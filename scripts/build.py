@@ -27,6 +27,10 @@ MEDIA_MAP = {
     "fletcher_powell.png": "materials/06_Plots/fletcher_powell.png",
 }
 
+# Vom Projekt selbst erzeugte Abbildungen (werden per :::figure-Komponente inline eingebettet,
+# damit sie sich an Hell/Dunkel via CSS-Variablen anpassen)
+FIGURES_DIR = os.path.join(ROOT, "figures")
+
 # Anzeigename + ISO-Code für alle im Projekt geplanten Sprachen
 LANG_NAMES = {
     "de": "Deutsch",
@@ -642,6 +646,24 @@ def component(name, attrs, body):
         )
     if name == "quiz":
         return f'<!--QUIZ:{html.escape(attrs.get("src", ""), quote=True)}-->'
+    if name == "figure":
+        src = attrs.get("src", "")
+        if not src or os.path.basename(src) != src:
+            raise ValueError(f"Ungültiger figure-Quellpfad: {src!r}")
+        path = os.path.join(FIGURES_DIR, src)
+        if not os.path.exists(path):
+            raise ValueError(f"Abbildung fehlt: {path}")
+        alt = attrs.get("alt", "")
+        svg = read(path)
+        # Build-Kommentare aus der SVG-Quelle entfernen (unsichtbar, hält die Seite klein)
+        svg = re.sub(r"<!--.*?-->", "", svg, flags=re.S)
+        svg = svg.replace(
+            "<svg ",
+            '<svg role="img" aria-label="%s" ' % html.escape(alt, quote=True),
+            1,
+        )
+        caption = f"<figcaption>{html.escape(alt, quote=False)}</figcaption>" if alt else ""
+        return f'<figure class="gen-figure">{svg}{caption}</figure>'
     raise ValueError(f"Unbekannte Komponente: {name}")
 
 

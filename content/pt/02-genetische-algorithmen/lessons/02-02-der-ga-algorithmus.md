@@ -16,4 +16,7 @@ ENQUANTO critério de parada não atendido
 FIM ENQUANTO
 ```
 
+:::figure{src="ga-ablauf.svg" alt="Funcionamento do algoritmo genético: inicializar a população, avaliar a aptidão, selecionar, recombinar, mutar — até o critério de parada ser atingido"}
+:::
+
 O algoritmo apresentado é genérico em relação às muitas operações utilizadas — a seguir, tratamos das decisões individuais.

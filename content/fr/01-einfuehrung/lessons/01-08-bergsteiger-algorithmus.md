@@ -1,3 +1,6 @@
+:::figure{src="hillclimbing-lokale-optima.svg" alt="Paysage d'adaptation avec plusieurs optima locaux et un optimum global : la montée locale reste bloquée sur l'optimum local"}
+:::
+
 ```text
 TANT QUE sommet pas atteint
     CHOISIS direction avec la pente la plus forte

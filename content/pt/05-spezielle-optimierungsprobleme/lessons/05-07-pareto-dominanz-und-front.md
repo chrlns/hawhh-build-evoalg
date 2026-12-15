@@ -17,5 +17,8 @@ Inversamente, formulamos o conjunto dos **candidatos a solução não dominados*
 nichtdom(P) := { A ∈ P | para todo B ∈ P vale: não (B >dom A) }
 ```
 
+:::figure{src="pareto-front.svg" alt="Fronteira de Pareto: soluções não dominadas no espaço de dois objetivos; as soluções dominadas ficam na região dominada"}
+:::
+
 - *nichtdom(Ω)* chamamos de **fronteira de Pareto**.
 - Otimização multiobjetivo significa: encontrar um candidato a solução "razoável" **na fronteira de Pareto**.

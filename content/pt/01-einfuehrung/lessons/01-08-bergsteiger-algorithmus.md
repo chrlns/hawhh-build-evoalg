@@ -1,3 +1,6 @@
+:::figure{src="hillclimbing-lokale-optima.svg" alt="Paisagem de aptidão com vários ótimos locais e um ótimo global: a subida da encosta fica presa no ótimo local"}
+:::
+
 ```text
 ENQUANTO o pico não for atingido
     ESCOLHA a direção com maior declive

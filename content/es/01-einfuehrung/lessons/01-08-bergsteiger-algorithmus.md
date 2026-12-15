@@ -1,3 +1,6 @@
+:::figure{src="hillclimbing-lokale-optima.svg" alt="Paisaje de aptitud con varios óptimos locales y uno global: el ascenso por la pendiente queda atrapado en el óptimo local"}
+:::
+
 ```text
 MIENTRAS no se alcanza la cumbre
     ELIGE dirección con mayor pendiente

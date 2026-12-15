@@ -117,6 +117,51 @@
 <article>
 <h1>2.6 Elitismo e codificação</h1>
 <p>Na forma básica do algoritmo, o conjunto dos novos filhos passa a população da próxima geração — nesta forma, nenhuma solução da geração dos pais "sobrevive". Nos EA existe o conceito de <strong>elitismo</strong> (em inglês, <em>elitism</em>): a parte da geração dos pais com a fitness mais alta é transferida para a nova geração <strong>sem alteração</strong> (correspondentemente, menos filhos são gerados). Assim, garante-se que soluções já muito boas não se percam.</p>
+<figure class="gen-figure"><svg role="img" aria-label="Elitismo: o indivíduo mais apto da geração parental passa para a próxima geração sem alterações" viewBox="0 0 820 360" xmlns="http://www.w3.org/2000/svg">
+  
+  <defs>
+    <marker id="el-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--accent)"/>
+    </marker>
+    <marker id="el-arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--muted)"/>
+    </marker>
+  </defs>
+
+  <text x="20" y="96" fill="var(--muted)" font-size="14">Generation t</text>
+  <text x="20" y="266" fill="var(--muted)" font-size="14">Generation t+1</text>
+
+  
+  <circle cx="210" cy="90" r="22" fill="var(--accent)" fill-opacity="0.45"/>
+  <circle cx="320" cy="90" r="22" fill="var(--accent)" stroke="var(--accent-dark)" stroke-width="2.5"/>
+  <circle cx="430" cy="90" r="22" fill="var(--accent)" fill-opacity="0.6"/>
+  <circle cx="540" cy="90" r="22" fill="var(--accent)" fill-opacity="0.35"/>
+  <circle cx="650" cy="90" r="22" fill="var(--accent)" fill-opacity="0.5"/>
+
+  
+  <line x1="320" y1="112" x2="320" y2="234" stroke="var(--accent)" stroke-width="2.5" marker-end="url(#el-arrow)"/>
+  <text x="336" y="168" fill="var(--accent-dark)" font-size="13">copied unchanged</text>
+  <text x="336" y="186" fill="var(--accent-dark)" font-size="13">(elite)</text>
+
+  
+  <line x1="210" y1="112" x2="210" y2="234" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.7" marker-end="url(#el-arrow-muted)"/>
+  <line x1="430" y1="112" x2="430" y2="234" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.7" marker-end="url(#el-arrow-muted)"/>
+  <line x1="540" y1="112" x2="540" y2="234" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.7" marker-end="url(#el-arrow-muted)"/>
+  <line x1="650" y1="112" x2="650" y2="234" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.7" marker-end="url(#el-arrow-muted)"/>
+  <text x="595" y="150" fill="var(--muted)" font-size="13" text-anchor="middle">replaced by children</text>
+
+  
+  <circle cx="210" cy="260" r="22" fill="var(--accent)" fill-opacity="0.3"/>
+  <circle cx="320" cy="260" r="22" fill="var(--accent)" stroke="var(--accent-dark)" stroke-width="2.5"/>
+  <circle cx="430" cy="260" r="22" fill="var(--accent)" fill-opacity="0.5"/>
+  <circle cx="540" cy="260" r="22" fill="var(--accent)" fill-opacity="0.35"/>
+  <circle cx="650" cy="260" r="22" fill="var(--accent)" fill-opacity="0.45"/>
+
+  
+  <circle cx="30" cy="330" r="8" fill="var(--accent)"/>
+  <circle cx="58" cy="330" r="8" fill="var(--accent)" fill-opacity="0.4"/>
+  <text x="78" y="335" fill="var(--muted)" font-size="12">darker = higher fitness</text>
+</svg><figcaption>Elitismo: o indivíduo mais apto da geração parental passa para a próxima geração sem alterações</figcaption></figure>
 <aside class="note"><p class="note-title">Por que o elitismo é necessário</p><p>O elitismo é estritamente necessário para que o GA convirja com segurança para uma solução — caso contrário, ele se comporta mais como um "Random Walk".</p></aside>
 <p>Os GAs aqui descritos usam uma <strong>codificação direta</strong>: o "genoma" codificado é também a solução em si. Na natureza, genes (genótipo) são convertidos de RNA em proteínas (fenótipo). Esse princípio também é conhecido nos GAs — por exemplo, na evolução de KNN, como será mostrado mais adiante no exemplo do <a href="04-05-neat-grundlagen.html">algoritmo NEAT</a>.</p>
 <div class="done-box" data-done-toggle hidden><button type="button" class="done-toggle" data-done aria-pressed="false"><span class="done-check" aria-hidden="true">✓</span><span data-done-label></span></button></div>

@@ -16,4 +16,7 @@ MENTRE criterio di arresto non soddisfatto
 FINE MENTRE
 ```
 
+:::figure{src="ga-ablauf.svg" alt="Svolgimento dell'algoritmo genetico: inizializzare la popolazione, valutare l'adeguatezza, selezionare, ricombinare, mutare — fino al criterio di arresto"}
+:::
+
 L'algoritmo mostrato è non specifico per molte delle operazioni utilizzate — di seguito esaminiamo le singole decisioni.

@@ -16,4 +16,7 @@ SOLANGE Abbruchkriterium nicht erfüllt
 ENDE SOLANGE
 ```
 
+:::figure{src="ga-ablauf.svg" alt="Ablauf des genetischen Algorithmus: Population initialisieren, Fitness bestimmen, Selektion, Rekombination, Mutation — bis das Abbruchkriterium erfüllt ist"}
+:::
+
 Der gezeigte Algorithmus ist unspezifisch für viele verwendete Operationen — im Folgenden gehen wir auf die einzelnen Entscheidungen ein.

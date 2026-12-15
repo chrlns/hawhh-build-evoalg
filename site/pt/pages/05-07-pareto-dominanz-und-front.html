@@ -124,6 +124,51 @@
 <h2>Fronteira de Pareto</h2>
 <p>Inversamente, formulamos o conjunto dos <strong>candidatos a solução não dominados</strong>:</p>
 <pre><code>nichtdom(P) := { A ∈ P | para todo B ∈ P vale: não (B &gt;dom A) }</code></pre>
+<figure class="gen-figure"><svg role="img" aria-label="Fronteira de Pareto: soluções não dominadas no espaço de dois objetivos; as soluções dominadas ficam na região dominada" viewBox="0 0 680 520" xmlns="http://www.w3.org/2000/svg">
+  
+  <defs>
+    <marker id="pa-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--accent)"/>
+    </marker>
+    <marker id="pa-arrow-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--muted)"/>
+    </marker>
+  </defs>
+
+  
+  <polygon points="80,440 200,340 280,260 370,200 460,160 540,110 540,440" fill="var(--muted)" fill-opacity="0.08" stroke="none"/>
+  <text x="330" y="415" fill="var(--muted)" font-size="13">dominated region</text>
+
+  
+  <line x1="80" y1="440" x2="625" y2="440" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#pa-arrow-axis)"/>
+  <line x1="80" y1="440" x2="80" y2="55" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#pa-arrow-axis)"/>
+  <text x="352" y="478" fill="var(--muted)" font-size="13" text-anchor="middle">objective 1 (maximize)</text>
+  <text x="40" y="247" fill="var(--muted)" font-size="13" text-anchor="middle" transform="rotate(-90 40 247)">objective 2 (maximize)</text>
+
+  
+  <polyline points="200,340 280,260 370,200 460,160 540,110" fill="none" stroke="var(--accent-dark)" stroke-width="2.5"/>
+  <circle cx="200" cy="340" r="7" fill="var(--accent)"/>
+  <circle cx="280" cy="260" r="7" fill="var(--accent)"/>
+  <circle cx="370" cy="200" r="7" fill="var(--accent)"/>
+  <circle cx="460" cy="160" r="7" fill="var(--accent)"/>
+  <circle cx="540" cy="110" r="7" fill="var(--accent)"/>
+  <text x="430" y="72" fill="var(--text)" font-size="13" text-anchor="middle" font-weight="bold">Pareto front (non-dominated)</text>
+  <line x1="430" y1="82" x2="461" y2="151" stroke="var(--muted)" stroke-width="1"/>
+
+  
+  <circle cx="150" cy="400" r="6" fill="var(--muted)" fill-opacity="0.75"/>
+  <circle cx="220" cy="380" r="6" fill="var(--muted)" fill-opacity="0.75"/>
+  <circle cx="300" cy="330" r="6" fill="var(--muted)" fill-opacity="0.75"/>
+  <circle cx="250" cy="300" r="6" fill="var(--muted)" fill-opacity="0.75"/>
+  <circle cx="350" cy="290" r="6" fill="var(--muted)" fill-opacity="0.75"/>
+  <circle cx="180" cy="300" r="6" fill="var(--muted)" fill-opacity="0.75"/>
+
+  
+  <line x1="364" y1="209" x2="307" y2="321" stroke="var(--accent)" stroke-width="2" marker-end="url(#pa-arrow)"/>
+  <text x="385" y="196" fill="var(--text)" font-size="13">B</text>
+  <text x="283" y="349" fill="var(--text)" font-size="13">A</text>
+  <text x="398" y="272" fill="var(--accent-dark)" font-size="13">B dominates A</text>
+</svg><figcaption>Fronteira de Pareto: soluções não dominadas no espaço de dois objetivos; as soluções dominadas ficam na região dominada</figcaption></figure>
 <ul><li><em>nichtdom(Ω)</em> chamamos de <strong>fronteira de Pareto</strong>.</li><li>Otimização multiobjetivo significa: encontrar um candidato a solução "razoável" <strong>na fronteira de Pareto</strong>.</li></ul>
 <div class="done-box" data-done-toggle hidden><button type="button" class="done-toggle" data-done aria-pressed="false"><span class="done-check" aria-hidden="true">✓</span><span data-done-label></span></button></div>
 </article>
