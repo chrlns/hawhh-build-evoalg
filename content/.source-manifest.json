@@ -1,6 +1,6 @@
 {
   "generated": "2026-12-12",
-  "notes": "Layout von materials/ bei diesem Lauf entdeckt; interne Struktur ist nicht fix und wird bei jedem Lauf neu ermittelt. 2026-12-14: Der Dozent hat materials neu importiert (Commit 5945dd0 „Initial import“, Historie neu angelegt). Dabei ist die 05-10-Korrektur aus d4802e2 („…um bestimmte Konvergenz zu fördern“) verloren gegangen — die tex-Datei enthält wieder den alten Text („…um Konvergenz zu vermeiden“). Die Site behält die korrigierte Fassung bei (vom Dozenten so diktiert); der Manifest-Hash für EvoAlg_5 verweist weiterhin auf die korrigierte Version, bis das Material nachgezogen wird.",
+  "notes": "Layout von materials/ bei diesem Lauf entdeckt; interne Struktur ist nicht fix und wird bei jedem Lauf neu ermittelt. 2026-12-14/15: Der Dozent hat materials neu importiert (Commit 5945dd0 „Initial import“, Historie neu angelegt). Die 05-10-Korrektur (d4802e2 „Fehler in EvoAlg_5 in einer Notiz behoben“) war im neuen Remote-Verlauf enthalten; der lokale Submodul-Checkout stand allerdings noch auf 5945dd0. Am 2026-12-15 per Fast-forward auf origin/main (d4802e2) nachgezogen — Materialstand und Site-Inhalt sind deckungsgleich („…um bestimmte Konvergenz zu fördern“).",
   "discovered_layout": [
     "00_Literatur/09-3-2.pdf",
     "00_Literatur/2015_Book_EvolutionäreAlgorithmen.pdf",
@@ -158,7 +158,8 @@
     },
     "materials/01_Vorlesung/LaTeX/EvoAlg_5_SpezielleOptimierungsprobleme.tex": {
       "sha256": "49983d1816e862a8ce244319a742a6244a7bce645aaef7ec3293adfcf71c16a9",
-      "consumed": "2026-12-13"
+      "consumed": "2026-12-15",
+      "note": "05-10-Korrektur enthält Stand d4802e2 (…um bestimmte Konvergenz zu fördern); Submodul-Checkout am 2026-12-15 per Fast-forward auf origin/main (d4802e2) nachgezogen."
     },
     "materials/01_Vorlesung/VL_EvoAlg_6_Anwendung.pptx": {
       "sha256": "1c00a8afbd34b96c42cf407c7c913d34901510ac0dbc17026704d47f5b76dc66",

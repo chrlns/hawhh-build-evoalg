@@ -3,6 +3,15 @@
 Agent-geführtes Änderungsprotokoll der Lernplattform. Alle Einträge sind mit
 `added`, `generated`, `changed`, `translated`, `fixed` oder `orphaned-source` getaggt.
 
+## 2026-12-15 — Material-Regression aufgehellt: 05-10-Korrektur per Fast-forward nachgezogen
+
+Anfrage des Dozenten: Die 05-10-Korrektur sei im Material behoben. Richtiggestellt — sie war nie verloren.
+
+- **fixed**: Der lokale `materials/`-Submodul-Checkout stand auf dem alten Commit `5945dd0` („Initial import"); der Fix `d4802e2` („Fehler in EvoAlg_5 in einer Notiz behoben") war im Remote-Verlauf vorhanden, wurde aber nicht nachgezogen. Per Fast-forward auf `origin/main` (`d4802e2`) aktualisiert (einziger erlaubter Submodul-Vorgang: `git pull`). Die tex-Datei enthält jetzt „…um bestimmte Konvergenz zu fördern" (Zeile 722).
+- **changed**: `content/.source-manifest.json` — `consumed`-Datum und Notiz des EvoAlg_5-Eintrags aktualisiert; `notes`-Feld korrigiert (kein Datenverlust, nur veralteter Checkout). Der Manifest-Hash passte bereits (er verweist auf die korrigierte Fassung).
+- **changed**: Verifikation: Alle 9 Sprachfassungen von Lektion 05-10 enthalten die korrigierte Passage („fördern" / „promote" / „favoriser" / „fomentar" / „promuovere" / „promover" / „способствовать" (ru) / „сприяти" (uk) / „تعزيز") — keine Site-Änderungen nötig.
+- **orphaned-source**: keine.
+
 ## 2026-12-14 — Sechs neue Sprachvarianten: Russisch, Ukrainisch, Spanisch, Italienisch, Portugiesisch, Arabisch
 
 Umsetzung des Feedbacks aus AGENTS.md §13 (weitere Sprachvarianten). Die Plattform hat jetzt
@@ -17,7 +26,7 @@ neben de/en/fr zusätzlich **ru, uk, es, it, pt, ar** — insgesamt 9 Sprachen �
 - **changed**: Verifikationsskript sprachbewusst erweitert (Schriftsysteme, uk/ru-Trennung, RTL, Theme-Schalter, Quiz-Schema) — aktueller Stand: **0 Fehler** über alle 9 Sprachen.
 - **orphaned-source**: keine.
 - **open questions**:
-  - **Material-Regression**: Durch den erneuten Import der `materials/`-Submodules (History neu erzeugt, Stand „Initial import") ist die 05-10-Korrektur aus dem Material **verloren** (die tex-Datei sagt wieder „…um Konvergenz zu vermeiden"). Die Seite behält die korrekturbedürftige Fassung „…um bestimmte Konvergenz zu fördern" (dozentiert). Bitte das Material-Remote korrigieren.
+  - ~~Material-Regression~~ **aufgeklärt (2026-12-15)**: Die 05-10-Korrektur war im Material-Remote nie verloren — der lokale Submodul-Checkout stand nur noch auf dem alten Commit. Siehe Eintrag vom 2026-12-15.
   - Akronym-Lokalisierung uneinheitlich: pt/it KNN→RNA, es KNN→ARN; uk KNN→ШНМ; DEA/NEA→AFD/AFN (es), ДСА/НДСА (uk); GA→AG (es), EA→AE (es). Review gewünscht.
   - „Krippentod"-Wortlaut variiert je Sprache (pt „Morte da ninhada", it „Morte alla nascita", es „Muerte en la cuna", uk „Смертність немовлят", ru „Смерть в колыбели", ar „موت المهد") — Fachbegriff-Konsistenz prüfen.
   - NFL-Zitat (Kapitel 1): ru/uk übersetzt, es/pt/ar englisch belassen — uneinheitlich.
