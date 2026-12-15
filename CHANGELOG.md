@@ -3,6 +3,28 @@
 Agent-geführtes Änderungsprotokoll der Lernplattform. Alle Einträge sind mit
 `added`, `generated`, `changed`, `translated`, `fixed` oder `orphaned-source` getaggt.
 
+## 2026-12-14 — Sechs neue Sprachvarianten: Russisch, Ukrainisch, Spanisch, Italienisch, Portugiesisch, Arabisch
+
+Umsetzung des Feedbacks aus AGENTS.md §13 (weitere Sprachvarianten). Die Plattform hat jetzt
+neben de/en/fr zusätzlich **ru, uk, es, it, pt, ar** — insgesamt 9 Sprachen × 63 Lektionen.
+
+- **translated**: **Sechs vollständige Sprachversionen** (`content/ru/`, `content/uk/`, `content/es/`, `content/it/`, `content/pt/`, `content/ar/`) — je 6 Kapitel, 63 Lektionen, 6 Kapitel-Quizze. Erzeugt von Sprach-Subagenten, **maschinenübersetzt** (`machine_translated: true` throughout) — **Review dringend empfohlen**; der Dozent kann dafür weitere Agenten mit anderen Modellen starten. Ukrainisch und Russisch wurden als strikt getrennte Versionen erzeugt (Indikatorbuchstaben і ї є ґ vs. ё ы ъ э werden maschinell gegengeprüft).
+- **added**: **RTL-Unterstützung für Arabisch**: `dir="rtl"` auf allen ar-Seiten, gespiegeltes Layout (Sidebar-Rand, Navigations-/Theme-Schalter-Ecken, Notiz-Rahmen, Pager, Sprach-„Alle“-Link, Skip-Link); Code-Blöcke (`pre`, `.runnable-input`) bleiben bewusst LTR. **Visuelle Prüfung der arabischen Fassung empfohlen.**
+- **added**: UI-Texte (UI_STRINGS) für alle sechs Sprachen lokalisiert; Sprachumschalter und Präambel-Sprachkarten listen jetzt 9 Sprachen; `site-config.json` um die sechs Sprachen erweitert (Titel + Semester pro Sprache).
+- **fixed**: Startseite (Intro-Absatz) der sechs neuen Sprachen war deutsch — jetzt jeweils lokalisiert (`INTROS` in `scripts/build.py`).
+- **fixed**: Lektion 01-10 (deutsch): „Hieran können Sie ihn direkt im Browser aus" → „Hier können Sie ihn direkt im Browser ausprobieren:" (en/fr waren bereits korrekt).
+- **generated**: `answer_pattern` für Text-Eingabe-Fragen erweitert, damit muttersprachliche Antworten akzeptiert werden (z. B. „популяция", „población", „popolazione", „المجتمع"; Elitismus-Fragen akzeptieren jetzt auch die Landessprache). Review der Regex-Muster empfohlen.
+- **changed**: Verifikationsskript sprachbewusst erweitert (Schriftsysteme, uk/ru-Trennung, RTL, Theme-Schalter, Quiz-Schema) — aktueller Stand: **0 Fehler** über alle 9 Sprachen.
+- **orphaned-source**: keine.
+- **open questions**:
+  - **Material-Regression**: Durch den erneuten Import der `materials/`-Submodules (History neu erzeugt, Stand „Initial import") ist die 05-10-Korrektur aus dem Material **verloren** (die tex-Datei sagt wieder „…um Konvergenz zu vermeiden"). Die Seite behält die korrekturbedürftige Fassung „…um bestimmte Konvergenz zu fördern" (dozentiert). Bitte das Material-Remote korrigieren.
+  - Akronym-Lokalisierung uneinheitlich: pt/it KNN→RNA, es KNN→ARN; uk KNN→ШНМ; DEA/NEA→AFD/AFN (es), ДСА/НДСА (uk); GA→AG (es), EA→AE (es). Review gewünscht.
+  - „Krippentod"-Wortlaut variiert je Sprache (pt „Morte da ninhada", it „Morte alla nascita", es „Muerte en la cuna", uk „Смертність немовлят", ru „Смерть в колыбели", ar „موت المهد") — Fachbegriff-Konsistenz prüfen.
+  - NFL-Zitat (Kapitel 1): ru/uk übersetzt, es/pt/ar englisch belassen — uneinheitlich.
+  - uk hat Pseudocode-Funktionsnamen übersetzt (Steigung→Підйом u. a.), ru teils belassen — Konsistenz prüfen.
+  - Platzhalter-Lektionen („Arbeitsstand des Skripts"): 03-03, 04-03, 04-04, 04-07; 04-04/04-05 sind nahezu Duplikate; 06-12 ist dünn (nur Bildfolien); 01-06 enthält „(folgt)"-Zeilen in der Tabelle; `chapter.json` von Kapitel 04 verweist auf `06_neuro.tex`.
+  - Personennamen in ru/uk wurden transliteriert — Schreibung prüfen.
+
 ## 2026-12-14 — Design-Feinschliff: Erledigt-Button rechtsbündig, Theme-Umschalter kompakt
 
 - **changed**: Der Umschalter „Als erledigt markieren" steht jetzt rechtsbündig unterhalb des Lektionsinhalts — näher am Pager-Link zur nächsten Seite.

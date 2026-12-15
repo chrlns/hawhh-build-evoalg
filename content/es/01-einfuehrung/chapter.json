@@ -1,0 +1,65 @@
+{
+  "id": "01-einfuehrung",
+  "title": "Introducción a los algoritmos evolutivos",
+  "description": "Fundamentos biológicos de la evolución, principios básicos de los algoritmos evolutivos y del algoritmo del montañista.",
+  "source": "materials/04_Skript/EvolAlgo/01_einfuehrung.tex",
+  "machine_translated": true,
+  "lessons": [
+    {
+      "slug": "01-01-anpassung-durch-mutation-und-selektion",
+      "title": "Adaptación mediante mutación y selección"
+    },
+    {
+      "slug": "01-02-darwin-wallace-und-mendel",
+      "title": "Darwin, Wallace y Mendel"
+    },
+    {
+      "slug": "01-03-was-ist-ein-algorithmus",
+      "title": "¿Qué es un algoritmo?"
+    },
+    {
+      "slug": "01-04-ea-als-heuristiken",
+      "title": "Los algoritmos evolutivos como heurísticas"
+    },
+    {
+      "slug": "01-05-vier-grundeigenschaften",
+      "title": "Cuatro características comunes"
+    },
+    {
+      "slug": "01-06-klassische-varianten",
+      "title": "Las variantes clásicas"
+    },
+    {
+      "slug": "01-07-bergsteiger-metapher",
+      "title": "Escalar la montaña entre la niebla"
+    },
+    {
+      "slug": "01-08-bergsteiger-algorithmus",
+      "title": "El algoritmo del montañista"
+    },
+    {
+      "slug": "01-09-steepest-descent",
+      "title": "Steepest Descent Hill Climbing"
+    },
+    {
+      "slug": "01-10-anwendung-hill-climbing",
+      "title": "Aplicación: Hill Climbing interactivo"
+    },
+    {
+      "slug": "01-11-multimodalitaet-und-population",
+      "title": "Multimodalidad y población"
+    },
+    {
+      "slug": "01-12-iterative-anpassung-und-population",
+      "title": "Adaptación iterativa y población"
+    },
+    {
+      "slug": "01-13-variation-und-rekombination",
+      "title": "Variación, selección y recombinación"
+    },
+    {
+      "slug": "01-14-quiz",
+      "title": "Cuestionario: Introducción"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "lesson": "03-05-quiz",
+  "machine_translated": true,
+  "items": [
+    {
+      "type": "multiple-choice",
+      "question": "Da cosa consta la definizione formale di un automa finito M = (Q, Σ, δ, q₀, F)?",
+      "options": [
+        "Un insieme finito di stati Q",
+        "Un alfabeto di ingresso Σ",
+        "Una funzione di transizione δ",
+        "Un insieme infinito di stati"
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Q, Σ e δ appartengono alla definizione, insieme allo stato iniziale q₀ e all'insieme degli stati finali F. L'insieme degli stati è sempre finito.",
+      "source": "materials/04_Skript/EvolAlgo/03_evolutionaereProgrammierung.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "Quando un automa finito accetta una sequenza in ingresso?",
+      "options": [
+        "Sempre",
+        "Quando, dopo l'elaborazione, termina in uno stato finale (F)",
+        "Solo con simboli corretti",
+        "Quando attraversa lo stato iniziale"
+      ],
+      "correct": 1,
+      "explanation": "L'FSM accetta un ingresso solo se termina in uno stato finale.",
+      "source": "materials/04_Skript/EvolAlgo/03_evolutionaereProgrammierung.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "Che cosa distingue un AFD da un AFN?",
+      "options": [
+        "Gli AFD hanno stati finali, gli AFN no",
+        "Per un AFD esiste, per stato e simbolo, esattamente uno stato successivo; gli AFN possono averne più uno",
+        "Gli AFN sono sempre più veloci",
+        "Gli AFD non elaborano simboli"
+      ],
+      "correct": 1,
+      "explanation": "Gli AFD elaborano in modo univoco (uno stato successivo per coppia); gli AFN consentono più transizioni per lo stesso simbolo.",
+      "source": "materials/04_Skript/EvolAlgo/03_evolutionaereProgrammierung.tex"
+    }
+  ]
+}

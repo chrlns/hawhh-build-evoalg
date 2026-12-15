@@ -1,0 +1,5 @@
+Come primo approccio agli algoritmi evolutivi serve spesso l'**algoritmo dell'alpinista** (*hill climbing algorithm*). Hill Climbing è una famiglia di algoritmi di ottimizzazione semplici eppure spesso efficaci.
+
+Supponiamo di voler raggiungere il punto più elevato di un paesaggio, per esempio una catena montuosa, che a causa della nebbia non possiamo vedere tutto. Una prima strategia: fare un passo nella direzione con la pendenza più elevata. Dopo il (o i) passi verifichiamo se stiamo ancora procedendo nella direzione con la pendenza più alta. Consideriamo solo ciò che si trova direttamente sotto i nostri piedi — seguiamo una **strategia di ricerca locale**.
+
+Se non ci fosse nebbia, sarebbe probabilmente più saggio guardarsi intorno a fondo e proseguire il nostro percorso nella direzione dell'inalzazione presumibilmente più alta. Una tale **strategia di ricerca globale** spesso non è praticamente realizzabile — nel nostro esempio camminiamo nella nebbia e non abbiamo vista sulle cime.

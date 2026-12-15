@@ -1,0 +1,61 @@
+{
+  "id": "05-spezielle-optimierungsprobleme",
+  "title": "Спеціальні задачі оптимізації",
+  "description": "Граничні умови, багатокритеріальна оптимізація, часозалежні задачі та наближене оцінювання — і те, як під них адаптуються стандартні алгоритми.",
+  "source": "materials/01_Vorlesung/LaTeX/EvoAlg_5_SpezielleOptimierungsprobleme.tex",
+  "machine_translated": true,
+  "lessons": [
+    {
+      "slug": "05-01-randbedingungen",
+      "title": "Граничні умови"
+    },
+    {
+      "slug": "05-02-eigenschaften-von-randbedingungen",
+      "title": "Властивості граничних умов"
+    },
+    {
+      "slug": "05-03-restriktive-methoden",
+      "title": "Рестриктивні методи"
+    },
+    {
+      "slug": "05-04-tolerante-methoden",
+      "title": "Толерантні методи"
+    },
+    {
+      "slug": "05-05-dekoder-und-straf",
+      "title": "Підхід декодера та штрафні функції"
+    },
+    {
+      "slug": "05-06-mehrzieloptimierung",
+      "title": "Багатокритеріальна оптимізація"
+    },
+    {
+      "slug": "05-07-pareto-dominanz-und-front",
+      "title": "Домінування Парето та фронт Парето"
+    },
+    {
+      "slug": "05-08-techniken-zur-mehrzieloptimierung",
+      "title": "Техніки багатокритеріальної оптимізації"
+    },
+    {
+      "slug": "05-09-hypervolume",
+      "title": "Hypervolume"
+    },
+    {
+      "slug": "05-10-zeitabhaengige-probleme",
+      "title": "Часозалежні задачі оптимізації"
+    },
+    {
+      "slug": "05-11-approximative-bewertung",
+      "title": "Наближене оцінювання"
+    },
+    {
+      "slug": "05-12-koevolution",
+      "title": "Коеволюція та тестові випадки"
+    },
+    {
+      "slug": "05-13-quiz",
+      "title": "Квіз: Спеціальні задачі оптимізації"
+    }
+  ]
+}

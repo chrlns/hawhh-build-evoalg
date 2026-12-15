@@ -1,0 +1,69 @@
+{
+  "lesson": "04-08-quiz",
+  "machine_translated": true,
+  "items": [
+    {
+      "type": "single-choice",
+      "question": "ماذا يحسب البيسبترون قبل دالة التنشيط؟",
+      "options": [
+        "المجموع المثقل z = wᵀ · x",
+        "متوسط المدخلات",
+        "أكبر إدخال",
+        "عدد الاتصالات"
+      ],
+      "correct": 0,
+      "explanation": "z = Σ w_i · x_i = wᵀ · x؛ وبعد ذلك يُحسب h = f(z).",
+      "source": "materials/04_Skript/EvolAlgo/06_neuro.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "أي دالة تنشيط أنسب للشبكات العصبية العميقة؟",
+      "options": [
+        "Sigmoid",
+        "الظل الزائدي (Tangens Hyperbolicus)",
+        "ReLU",
+        "دالة القفز"
+      ],
+      "correct": 2,
+      "explanation": "تُعد ReLU منذ Glorot وآخرون (2011) أنسب للشبكات العصبية العميقة.",
+      "source": "materials/04_Skript/EvolAlgo/06_neuro.tex"
+    },
+    {
+      "type": "multiple-choice",
+      "question": "أي الخصائص التالية تنتمي إلى NEAT؟",
+      "options": [
+        "طوبولوجيا بداية دنيا مع تعقيد تدريجي",
+        "أرقام ابتكار عالمية",
+        "أنواع مع انتقاء داخلي",
+        "طوبولوجيا ثابتة مسبقًا لا تطفر أبدًا"
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "NEAT يطوّر الطوبولوجيا بالضبط؛ والشبكات المحددة سلفًا ثابتة هي العكس.",
+      "source": "materials/04_Skript/EvolAlgo/06_neuro.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "لماذا يمكن للياقة الفرد في NEAT أن تنخفض في البداية بسبب الطفرة؟",
+      "options": [
+        "الطفرة تضرر الأوزان دائمًا",
+        "الطوبولوجيا الجديدة لم تُدرَّب عليها الأوزان بعد",
+        "الأنواع تعاقب الطفرات",
+        "أرقام الابتكار تحدد اللياقة"
+      ],
+      "correct": 1,
+      "explanation": "بعد العصبونات/الاتصالات الجديدة يجب مواءمة الأوزان من جديد؛ ويحمي مفهوم الأنواع الأفراد المطافرين مؤقتًا.",
+      "source": "materials/04_Skript/EvolAlgo/06_neuro.tex"
+    },
+    {
+      "type": "text",
+      "question": "ماذا تسمى الشبكات/الخوارزميات التي يتم تطوير طوبولوجيتها وأوزانها معًا تطوريًا؟ (اختصار)",
+      "answer_pattern": "^TWEANNs?$",
+      "explanation": "TWEANN = Topology and Weight Evolving Artificial Neural Networks.",
+      "source": "materials/04_Skript/EvolAlgo/06_neuro.tex"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "lesson": "05-13-quiz",
+  "machine_translated": true,
+  "items": [
+    {
+      "type": "single-choice",
+      "question": "فيما يختلف الشرط الحدّي الصارم عن المرن؟",
+      "options": [
+        "الصارمة يجب تحقيقها حتمًا (وإلا فالفردي غير صالح)؛ والمرنة يُستحسن تحقيقها، لكن الأفراد المخالفين يظلون صالحين",
+        "الصارمة رياضية، والمرنة عددية",
+        "المرنة دائمًا أهم من الصارمة",
+        "لا يوجد فرق"
+      ],
+      "correct": 0,
+      "explanation": "الشرط الحدّي الصارم: غير قابل للتحقيق → الفرد غير صالح. المرن: المخالفة مسموحة لكنها غير مرغوبة.",
+      "source": "materials/01_Vorlesung/LaTeX/EvoAlg_5_SpezielleOptimierungsprobleme.tex"
+    },
+    {
+      "type": "multiple-choice",
+      "question": "أي خصائص الشروط الحدّية يتم التمييز بينها؟",
+      "options": [
+        "القابلية للتدرّج",
+        "قابلية الإصلاح",
+        "المعرفة المسبقة",
+        "اللون"
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "القابلية للتدرّج، وقابلية التقييم، والجهد/الصعوبة، وقابلية الإصلاح، والمعرفة المسبقة — وليس اللون.",
+      "source": "materials/01_Vorlesung/LaTeX/EvoAlg_5_SpezielleOptimierungsprobleme.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "متى يفرض الفرد B على الفرد A (هيمنة باريتو)؟",
+      "options": [
+        "إذا كان B أفضل في كل تقييم",
+        "إذا كان B أفضل في تقييم واحد على الأقل وليس أسوأ في الباقي",
+        "إذا كان B أصغر سنًا من A",
+        "إذا كان B أقرب إلى الأمثل"
+      ],
+      "correct": 1,
+      "explanation": "يفرض B على A إذا كان B أفضل بالنسبة لوظيفة واحدة على الأقل وليس أسوأ في أيٍّ منها.",
+      "source": "materials/01_Vorlesung/LaTeX/EvoAlg_5_SpezielleOptimierungsprobleme.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "ماذا ينص معيار الحجم الفائق (Hypervolume) في مشاكل التصغير؟",
+      "options": [
+        "كلما كان الحجم الفائق أصغر كان التقارب من جبهة باريتو أفضل",
+        "كلما كان أكبر كان أفضل",
+        "غير ذو صلة بالتقييم",
+        "يعتمد فقط على عدد النقاط"
+      ],
+      "correct": 0,
+      "explanation": "في التصغير: حجم فائق أصغر = تقارب أفضل (مع التحسينات: التطبيع ونقطة مرجعية r).",
+      "source": "materials/01_Vorlesung/LaTeX/EvoAlg_5_SpezielleOptimierungsprobleme.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "كيف تتعامل خوارزمية تطورية مع دالة لياقة ضوضائية بأفضل شكل؟",
+      "options": [
+        "تقييم مرة واحدة واشتقاق الانتقاء منها",
+        "تقييم الفرد عدة مرات في أوقات مختلفة وأخذ المتوسط",
+        "تجاهل بيانات المستشعرات",
+        "تصغير المجتمع السكاني"
+      ],
+      "correct": 1,
+      "explanation": "التقييم المتعدد والتسوية يمنعانه الضوضاء العشوائية من الهيمنة على الانتقاء.",
+      "source": "materials/01_Vorlesung/LaTeX/EvoAlg_5_SpezielleOptimierungsprobleme.tex"
+    }
+  ]
+}

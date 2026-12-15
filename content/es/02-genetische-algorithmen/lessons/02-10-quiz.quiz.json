@@ -1,0 +1,78 @@
+{
+  "lesson": "02-10-quiz",
+  "machine_translated": true,
+  "items": [
+    {
+      "type": "single-choice",
+      "question": "¿Para qué se concibieron originalmente los algoritmos genéticos?",
+      "options": [
+        "Para resolver problemas de optimización",
+        "Como instrumento para el estudio de sistemas adaptativos o la simulación",
+        "Para ordenar grandes cantidades de datos",
+        "Para la compresión de datos"
+      ],
+      "correct": 1,
+      "explanation": "Los AG fueron los primeros AE y se desarrollaron originalmente no para la optimización, sino para el estudio de sistemas adaptativos.",
+      "source": "materials/04_Skript/EvolAlgo/02_genetischeAlgorithmen.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "¿Cómo se llama la función objetivo en un problema de minimización?",
+      "options": [
+        "Función de aptitud",
+        "Función de coste",
+        "Función de duración",
+        "Función de utilidad"
+      ],
+      "correct": 1,
+      "explanation": "La función de aptitud y la función de coste son funciones objetivo; en la minimización se dice función de coste, en la maximización función de aptitud.",
+      "source": "materials/04_Skript/EvolAlgo/02_genetischeAlgorithmen.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "¿Por qué es importante el elitismo en los algoritmos genéticos?",
+      "options": [
+        "Porque acelera la recombinación",
+        "Porque de lo contrario ninguna solución alcanza la siguiente generación y el AG no converge con seguridad",
+        "Porque reduce la tasa de mutación",
+        "Porque reduce la población"
+      ],
+      "correct": 1,
+      "explanation": "Sin elitismo, en la forma básica no sobrevive ninguna solución de la generación parental; el AG se comportaría como un Random Walk.",
+      "source": "materials/04_Skript/EvolAlgo/02_genetischeAlgorithmen.tex"
+    },
+    {
+      "type": "text",
+      "question": "¿Cómo se llama el concepto por el que los mejores individuos se transfieren sin cambios a la siguiente generación? (palabra en inglés)",
+      "answer_pattern": "^elit(?:ism[mo]?|ismus|ist)$",
+      "explanation": "Elitismo (elitism).",
+      "source": "materials/04_Skript/EvolAlgo/02_genetischeAlgorithmen.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "¿Con qué funciones de coste trabaja especialmente bien Differential Evolution?",
+      "options": [
+        "Solo lineales y diferenciables",
+        "No lineales y no diferenciables",
+        "Solo unidimensionales",
+        "Exclusivamente combinativas"
+      ],
+      "correct": 1,
+      "explanation": "DE sabe manejar especialmente bien las funciones de coste no lineales y no diferenciables.",
+      "source": "materials/04_Skript/EvolAlgo/02_genetischeAlgorithmen.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "¿Cómo decide DE si un individuo alcanza la siguiente generación?",
+      "options": [
+        "Al azar",
+        "Greedy: el vector de prueba u sustituye a x solo si f(u) < f(x)",
+        "Según la tasa de cruce CR",
+        "Siempre el individuo más reciente"
+      ],
+      "correct": 1,
+      "explanation": "DE compara los costes del individuo actual y del vector de prueba; solo un u mejor sustituye a x — por eso DE converge con seguridad.",
+      "source": "materials/04_Skript/EvolAlgo/02_genetischeAlgorithmen.tex"
+    }
+  ]
+}

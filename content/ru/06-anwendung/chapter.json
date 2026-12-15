@@ -1,0 +1,61 @@
+{
+  "id": "06-anwendung",
+  "title": "Применение",
+  "description": "Практические указания для экспериментов с ЭА, теорема No-Free-Lunch, симуляция Монте-Карло и два исследовательских примера (кейса).",
+  "source": "materials/01_Vorlesung/VL_EvoAlg_6_Anwendung.pptx",
+  "machine_translated": true,
+  "lessons": [
+    {
+      "slug": "06-01-check-for-bugs",
+      "title": "Проверьте на ошибки!"
+    },
+    {
+      "slug": "06-02-umgang-mit-zufall",
+      "title": "Работа со случайностью"
+    },
+    {
+      "slug": "06-03-parameter-und-aenderungen",
+      "title": "Параметры и изменения"
+    },
+    {
+      "slug": "06-04-population-und-diversitaet",
+      "title": "Популяция и разнообразие"
+    },
+    {
+      "slug": "06-05-problem-spezifisches-wissen",
+      "title": "Использование знаний, специфичных для задачи"
+    },
+    {
+      "slug": "06-06-ergebnisse-sichern",
+      "title": "Надёжное сохранение результатов"
+    },
+    {
+      "slug": "06-07-statistik-und-dokumentation",
+      "title": "Статистика и документация"
+    },
+    {
+      "slug": "06-08-theorie-und-praxis",
+      "title": "Теория и практика в исследовании ЭА"
+    },
+    {
+      "slug": "06-09-no-free-lunch",
+      "title": "Теорема No-Free-Lunch"
+    },
+    {
+      "slug": "06-10-monte-carlo-simulation",
+      "title": "Симуляция Монте-Карло"
+    },
+    {
+      "slug": "06-11-fallstudie-owas",
+      "title": "Кейс: классификация поз OWAS"
+    },
+    {
+      "slug": "06-12-fallstudie-pid-regler",
+      "title": "Кейс: онлайн-оптимизация ПИД-регулятора"
+    },
+    {
+      "slug": "06-13-quiz",
+      "title": "Тест: применение"
+    }
+  ]
+}

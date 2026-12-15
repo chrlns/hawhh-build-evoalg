@@ -1,0 +1,29 @@
+{
+  "id": "03-evolutionaere-programmierung",
+  "title": "Эволюционное программирование",
+  "description": "Основы конечных автоматов как модель кодирования в эволюционном программировании.",
+  "source": "materials/04_Skript/EvolAlgo/03_evolutionaereProgrammierung.tex",
+  "machine_translated": true,
+  "lessons": [
+    {
+      "slug": "03-01-definition-eines-endlichen-automaten",
+      "title": "Определение конечного автомата"
+    },
+    {
+      "slug": "03-02-zustandsdiagramm",
+      "title": "Диаграмма состояний"
+    },
+    {
+      "slug": "03-03-arten-und-anwendung",
+      "title": "Виды конечных автоматов"
+    },
+    {
+      "slug": "03-04-anwendung-fsm",
+      "title": "Применение: конечный автомат интерактивно"
+    },
+    {
+      "slug": "03-05-quiz",
+      "title": "Тест: эволюционное программирование"
+    }
+  ]
+}

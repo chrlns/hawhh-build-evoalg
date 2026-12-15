@@ -1,0 +1,615 @@
+{
+  "module": {
+    "id": "evo-algorithms",
+    "title": "Эволюционные алгоритмы",
+    "semester": "Летний семестр 2027"
+  },
+  "language": "ru",
+  "chapters": [
+    {
+      "id": "01-einfuehrung",
+      "title": "Введение в эволюционные алгоритмы",
+      "lessons": [
+        "01-01-anpassung-durch-mutation-und-selektion",
+        "01-02-darwin-wallace-und-mendel",
+        "01-03-was-ist-ein-algorithmus",
+        "01-04-ea-als-heuristiken",
+        "01-05-vier-grundeigenschaften",
+        "01-06-klassische-varianten",
+        "01-07-bergsteiger-metapher",
+        "01-08-bergsteiger-algorithmus",
+        "01-09-steepest-descent",
+        "01-10-anwendung-hill-climbing",
+        "01-11-multimodalitaet-und-population",
+        "01-12-iterative-anpassung-und-population",
+        "01-13-variation-und-rekombination",
+        "01-14-quiz"
+      ]
+    },
+    {
+      "id": "02-genetische-algorithmen",
+      "title": "Генетические алгоритмы",
+      "lessons": [
+        "02-01-geschichte-der-genetischen-algorithmen",
+        "02-02-der-ga-algorithmus",
+        "02-03-initialisierung-und-abbruch",
+        "02-04-fitness-und-kostenfunktion",
+        "02-05-selektion-rekombination-mutation",
+        "02-06-elitismus-und-kodierung",
+        "02-07-anwendung-ga",
+        "02-08-differential-evolution",
+        "02-09-de-mutation-vererbung-selektion",
+        "02-10-quiz"
+      ]
+    },
+    {
+      "id": "03-evolutionaere-programmierung",
+      "title": "Эволюционное программирование",
+      "lessons": [
+        "03-01-definition-eines-endlichen-automaten",
+        "03-02-zustandsdiagramm",
+        "03-03-arten-und-anwendung",
+        "03-04-anwendung-fsm",
+        "03-05-quiz"
+      ]
+    },
+    {
+      "id": "04-neuroevolution",
+      "title": "Нейроэволюционные алгоритмы",
+      "lessons": [
+        "04-01-perzeptron",
+        "04-02-aktivierungsfunktionen",
+        "04-03-multilayer-perceptrons",
+        "04-04-training-von-knn",
+        "04-05-neat-grundlagen",
+        "04-06-neat-drei-eigenheiten",
+        "04-07-neat-algorithmus",
+        "04-08-quiz"
+      ]
+    },
+    {
+      "id": "05-spezielle-optimierungsprobleme",
+      "title": "Специальные задачи оптимизации",
+      "lessons": [
+        "05-01-randbedingungen",
+        "05-02-eigenschaften-von-randbedingungen",
+        "05-03-restriktive-methoden",
+        "05-04-tolerante-methoden",
+        "05-05-dekoder-und-straf",
+        "05-06-mehrzieloptimierung",
+        "05-07-pareto-dominanz-und-front",
+        "05-08-techniken-zur-mehrzieloptimierung",
+        "05-09-hypervolume",
+        "05-10-zeitabhaengige-probleme",
+        "05-11-approximative-bewertung",
+        "05-12-koevolution",
+        "05-13-quiz"
+      ]
+    },
+    {
+      "id": "06-anwendung",
+      "title": "Применение",
+      "lessons": [
+        "06-01-check-for-bugs",
+        "06-02-umgang-mit-zufall",
+        "06-03-parameter-und-aenderungen",
+        "06-04-population-und-diversitaet",
+        "06-05-problem-spezifisches-wissen",
+        "06-06-ergebnisse-sichern",
+        "06-07-statistik-und-dokumentation",
+        "06-08-theorie-und-praxis",
+        "06-09-no-free-lunch",
+        "06-10-monte-carlo-simulation",
+        "06-11-fallstudie-owas",
+        "06-12-fallstudie-pid-regler",
+        "06-13-quiz"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "chapter": 1,
+      "chapter_id": "01-einfuehrung",
+      "chapter_title": "Введение в эволюционные алгоритмы",
+      "number": "1.1",
+      "slug": "01-01-anpassung-durch-mutation-und-selektion",
+      "title": "Приспосабливание через мутацию и отбор"
+    },
+    {
+      "chapter": 1,
+      "chapter_id": "01-einfuehrung",
+      "chapter_title": "Введение в эволюционные алгоритмы",
+      "number": "1.2",
+      "slug": "01-02-darwin-wallace-und-mendel",
+      "title": "Дарвин, Уоллес и Мендель"
+    },
+    {
+      "chapter": 1,
+      "chapter_id": "01-einfuehrung",
+      "chapter_title": "Введение в эволюционные алгоритмы",
+      "number": "1.3",
+      "slug": "01-03-was-ist-ein-algorithmus",
+      "title": "Что такое алгоритм?"
+    },
+    {
+      "chapter": 1,
+      "chapter_id": "01-einfuehrung",
+      "chapter_title": "Введение в эволюционные алгоритмы",
+      "number": "1.4",
+      "slug": "01-04-ea-als-heuristiken",
+      "title": "Эволюционные алгоритмы как эвристики"
+    },
+    {
+      "chapter": 1,
+      "chapter_id": "01-einfuehrung",
+      "chapter_title": "Введение в эволюционные алгоритмы",
+      "number": "1.5",
+      "slug": "01-05-vier-grundeigenschaften",
+      "title": "Четыре общих свойства"
+    },
+    {
+      "chapter": 1,
+      "chapter_id": "01-einfuehrung",
+      "chapter_title": "Введение в эволюционные алгоритмы",
+      "number": "1.6",
+      "slug": "01-06-klassische-varianten",
+      "title": "Классические варианты"
+    },
+    {
+      "chapter": 1,
+      "chapter_id": "01-einfuehrung",
+      "chapter_title": "Введение в эволюционные алгоритмы",
+      "number": "1.7",
+      "slug": "01-07-bergsteiger-metapher",
+      "title": "Восхождение в тумане"
+    },
+    {
+      "chapter": 1,
+      "chapter_id": "01-einfuehrung",
+      "chapter_title": "Введение в эволюционные алгоритмы",
+      "number": "1.8",
+      "slug": "01-08-bergsteiger-algorithmus",
+      "title": "Алгоритм восхождения к вершине"
+    },
+    {
+      "chapter": 1,
+      "chapter_id": "01-einfuehrung",
+      "chapter_title": "Введение в эволюционные алгоритмы",
+      "number": "1.9",
+      "slug": "01-09-steepest-descent",
+      "title": "Steepest Descent Hill Climbing"
+    },
+    {
+      "chapter": 1,
+      "chapter_id": "01-einfuehrung",
+      "chapter_title": "Введение в эволюционные алгоритмы",
+      "number": "1.10",
+      "slug": "01-10-anwendung-hill-climbing",
+      "title": "Применение: Hill Climbing интерактивно"
+    },
+    {
+      "chapter": 1,
+      "chapter_id": "01-einfuehrung",
+      "chapter_title": "Введение в эволюционные алгоритмы",
+      "number": "1.11",
+      "slug": "01-11-multimodalitaet-und-population",
+      "title": "Много модальность и популяция"
+    },
+    {
+      "chapter": 1,
+      "chapter_id": "01-einfuehrung",
+      "chapter_title": "Введение в эволюционные алгоритмы",
+      "number": "1.12",
+      "slug": "01-12-iterative-anpassung-und-population",
+      "title": "Итеративное приспосабливание и популяция"
+    },
+    {
+      "chapter": 1,
+      "chapter_id": "01-einfuehrung",
+      "chapter_title": "Введение в эволюционные алгоритмы",
+      "number": "1.13",
+      "slug": "01-13-variation-und-rekombination",
+      "title": "Вариация, отбор и скрещивание"
+    },
+    {
+      "chapter": 1,
+      "chapter_id": "01-einfuehrung",
+      "chapter_title": "Введение в эволюционные алгоритмы",
+      "number": "1.14",
+      "slug": "01-14-quiz",
+      "title": "Тест: введение"
+    },
+    {
+      "chapter": 2,
+      "chapter_id": "02-genetische-algorithmen",
+      "chapter_title": "Генетические алгоритмы",
+      "number": "2.1",
+      "slug": "02-01-geschichte-der-genetischen-algorithmen",
+      "title": "История генетических алгоритмов"
+    },
+    {
+      "chapter": 2,
+      "chapter_id": "02-genetische-algorithmen",
+      "chapter_title": "Генетические алгоритмы",
+      "number": "2.2",
+      "slug": "02-02-der-ga-algorithmus",
+      "title": "Алгоритм GA"
+    },
+    {
+      "chapter": 2,
+      "chapter_id": "02-genetische-algorithmen",
+      "chapter_title": "Генетические алгоритмы",
+      "number": "2.3",
+      "slug": "02-03-initialisierung-und-abbruch",
+      "title": "Инициализация и условие остановки"
+    },
+    {
+      "chapter": 2,
+      "chapter_id": "02-genetische-algorithmen",
+      "chapter_title": "Генетические алгоритмы",
+      "number": "2.4",
+      "slug": "02-04-fitness-und-kostenfunktion",
+      "title": "Приспособленность (fitness) и функция стоимости"
+    },
+    {
+      "chapter": 2,
+      "chapter_id": "02-genetische-algorithmen",
+      "chapter_title": "Генетические алгоритмы",
+      "number": "2.5",
+      "slug": "02-05-selektion-rekombination-mutation",
+      "title": "Отбор, скрещивание, мутация"
+    },
+    {
+      "chapter": 2,
+      "chapter_id": "02-genetische-algorithmen",
+      "chapter_title": "Генетические алгоритмы",
+      "number": "2.6",
+      "slug": "02-06-elitismus-und-kodierung",
+      "title": "Элитизм и кодирование"
+    },
+    {
+      "chapter": 2,
+      "chapter_id": "02-genetische-algorithmen",
+      "chapter_title": "Генетические алгоритмы",
+      "number": "2.7",
+      "slug": "02-07-anwendung-ga",
+      "title": "Применение: мини-GA интерактивно"
+    },
+    {
+      "chapter": 2,
+      "chapter_id": "02-genetische-algorithmen",
+      "chapter_title": "Генетические алгоритмы",
+      "number": "2.8",
+      "slug": "02-08-differential-evolution",
+      "title": "Differential Evolution"
+    },
+    {
+      "chapter": 2,
+      "chapter_id": "02-genetische-algorithmen",
+      "chapter_title": "Генетические алгоритмы",
+      "number": "2.9",
+      "slug": "02-09-de-mutation-vererbung-selektion",
+      "title": "DE: мутация, наследование, отбор"
+    },
+    {
+      "chapter": 2,
+      "chapter_id": "02-genetische-algorithmen",
+      "chapter_title": "Генетические алгоритмы",
+      "number": "2.10",
+      "slug": "02-10-quiz",
+      "title": "Тест: генетические алгоритмы"
+    },
+    {
+      "chapter": 3,
+      "chapter_id": "03-evolutionaere-programmierung",
+      "chapter_title": "Эволюционное программирование",
+      "number": "3.1",
+      "slug": "03-01-definition-eines-endlichen-automaten",
+      "title": "Определение конечного автомата"
+    },
+    {
+      "chapter": 3,
+      "chapter_id": "03-evolutionaere-programmierung",
+      "chapter_title": "Эволюционное программирование",
+      "number": "3.2",
+      "slug": "03-02-zustandsdiagramm",
+      "title": "Диаграмма состояний"
+    },
+    {
+      "chapter": 3,
+      "chapter_id": "03-evolutionaere-programmierung",
+      "chapter_title": "Эволюционное программирование",
+      "number": "3.3",
+      "slug": "03-03-arten-und-anwendung",
+      "title": "Виды конечных автоматов"
+    },
+    {
+      "chapter": 3,
+      "chapter_id": "03-evolutionaere-programmierung",
+      "chapter_title": "Эволюционное программирование",
+      "number": "3.4",
+      "slug": "03-04-anwendung-fsm",
+      "title": "Применение: конечный автомат интерактивно"
+    },
+    {
+      "chapter": 3,
+      "chapter_id": "03-evolutionaere-programmierung",
+      "chapter_title": "Эволюционное программирование",
+      "number": "3.5",
+      "slug": "03-05-quiz",
+      "title": "Тест: эволюционное программирование"
+    },
+    {
+      "chapter": 4,
+      "chapter_id": "04-neuroevolution",
+      "chapter_title": "Нейроэволюционные алгоритмы",
+      "number": "4.1",
+      "slug": "04-01-perzeptron",
+      "title": "Перцептрон"
+    },
+    {
+      "chapter": 4,
+      "chapter_id": "04-neuroevolution",
+      "chapter_title": "Нейроэволюционные алгоритмы",
+      "number": "4.2",
+      "slug": "04-02-aktivierungsfunktionen",
+      "title": "Функции активации"
+    },
+    {
+      "chapter": 4,
+      "chapter_id": "04-neuroevolution",
+      "chapter_title": "Нейроэволюционные алгоритмы",
+      "number": "4.3",
+      "slug": "04-03-multilayer-perceptrons",
+      "title": "Multilayer Perceptrons"
+    },
+    {
+      "chapter": 4,
+      "chapter_id": "04-neuroevolution",
+      "chapter_title": "Нейроэволюционные алгоритмы",
+      "number": "4.4",
+      "slug": "04-04-training-von-knn",
+      "title": "Обучение КНС"
+    },
+    {
+      "chapter": 4,
+      "chapter_id": "04-neuroevolution",
+      "chapter_title": "Нейроэволюционные алгоритмы",
+      "number": "4.5",
+      "slug": "04-05-neat-grundlagen",
+      "title": "NEAT: основы"
+    },
+    {
+      "chapter": 4,
+      "chapter_id": "04-neuroevolution",
+      "chapter_title": "Нейроэволюционные алгоритмы",
+      "number": "4.6",
+      "slug": "04-06-neat-drei-eigenheiten",
+      "title": "NEAT: три особенности"
+    },
+    {
+      "chapter": 4,
+      "chapter_id": "04-neuroevolution",
+      "chapter_title": "Нейроэволюционные алгоритмы",
+      "number": "4.7",
+      "slug": "04-07-neat-algorithmus",
+      "title": "NEAT: алгоритм"
+    },
+    {
+      "chapter": 4,
+      "chapter_id": "04-neuroevolution",
+      "chapter_title": "Нейроэволюционные алгоритмы",
+      "number": "4.8",
+      "slug": "04-08-quiz",
+      "title": "Тест: нейроэволюция"
+    },
+    {
+      "chapter": 5,
+      "chapter_id": "05-spezielle-optimierungsprobleme",
+      "chapter_title": "Специальные задачи оптимизации",
+      "number": "5.1",
+      "slug": "05-01-randbedingungen",
+      "title": "Граничные условия"
+    },
+    {
+      "chapter": 5,
+      "chapter_id": "05-spezielle-optimierungsprobleme",
+      "chapter_title": "Специальные задачи оптимизации",
+      "number": "5.2",
+      "slug": "05-02-eigenschaften-von-randbedingungen",
+      "title": "Свойства граничных условий"
+    },
+    {
+      "chapter": 5,
+      "chapter_id": "05-spezielle-optimierungsprobleme",
+      "chapter_title": "Специальные задачи оптимизации",
+      "number": "5.3",
+      "slug": "05-03-restriktive-methoden",
+      "title": "Ограничительные методы"
+    },
+    {
+      "chapter": 5,
+      "chapter_id": "05-spezielle-optimierungsprobleme",
+      "chapter_title": "Специальные задачи оптимизации",
+      "number": "5.4",
+      "slug": "05-04-tolerante-methoden",
+      "title": "Терпимые методы"
+    },
+    {
+      "chapter": 5,
+      "chapter_id": "05-spezielle-optimierungsprobleme",
+      "chapter_title": "Специальные задачи оптимизации",
+      "number": "5.5",
+      "slug": "05-05-dekoder-und-straf",
+      "title": "Подход декодера и штрафные функции"
+    },
+    {
+      "chapter": 5,
+      "chapter_id": "05-spezielle-optimierungsprobleme",
+      "chapter_title": "Специальные задачи оптимизации",
+      "number": "5.6",
+      "slug": "05-06-mehrzieloptimierung",
+      "title": "Многокритериальная оптимизация"
+    },
+    {
+      "chapter": 5,
+      "chapter_id": "05-spezielle-optimierungsprobleme",
+      "chapter_title": "Специальные задачи оптимизации",
+      "number": "5.7",
+      "slug": "05-07-pareto-dominanz-und-front",
+      "title": "Доминирование Парето и фронт Парето"
+    },
+    {
+      "chapter": 5,
+      "chapter_id": "05-spezielle-optimierungsprobleme",
+      "chapter_title": "Специальные задачи оптимизации",
+      "number": "5.8",
+      "slug": "05-08-techniken-zur-mehrzieloptimierung",
+      "title": "Техники многокритериальной оптимизации"
+    },
+    {
+      "chapter": 5,
+      "chapter_id": "05-spezielle-optimierungsprobleme",
+      "chapter_title": "Специальные задачи оптимизации",
+      "number": "5.9",
+      "slug": "05-09-hypervolume",
+      "title": "Гиперобъём"
+    },
+    {
+      "chapter": 5,
+      "chapter_id": "05-spezielle-optimierungsprobleme",
+      "chapter_title": "Специальные задачи оптимизации",
+      "number": "5.10",
+      "slug": "05-10-zeitabhaengige-probleme",
+      "title": "Задачи оптимизации с зависимостью от времени"
+    },
+    {
+      "chapter": 5,
+      "chapter_id": "05-spezielle-optimierungsprobleme",
+      "chapter_title": "Специальные задачи оптимизации",
+      "number": "5.11",
+      "slug": "05-11-approximative-bewertung",
+      "title": "Приближённая оценка"
+    },
+    {
+      "chapter": 5,
+      "chapter_id": "05-spezielle-optimierungsprobleme",
+      "chapter_title": "Специальные задачи оптимизации",
+      "number": "5.12",
+      "slug": "05-12-koevolution",
+      "title": "Коэволюция и тестовые случаи"
+    },
+    {
+      "chapter": 5,
+      "chapter_id": "05-spezielle-optimierungsprobleme",
+      "chapter_title": "Специальные задачи оптимизации",
+      "number": "5.13",
+      "slug": "05-13-quiz",
+      "title": "Тест: специальные задачи оптимизации"
+    },
+    {
+      "chapter": 6,
+      "chapter_id": "06-anwendung",
+      "chapter_title": "Применение",
+      "number": "6.1",
+      "slug": "06-01-check-for-bugs",
+      "title": "Проверьте на ошибки!"
+    },
+    {
+      "chapter": 6,
+      "chapter_id": "06-anwendung",
+      "chapter_title": "Применение",
+      "number": "6.2",
+      "slug": "06-02-umgang-mit-zufall",
+      "title": "Работа со случайностью"
+    },
+    {
+      "chapter": 6,
+      "chapter_id": "06-anwendung",
+      "chapter_title": "Применение",
+      "number": "6.3",
+      "slug": "06-03-parameter-und-aenderungen",
+      "title": "Параметры и изменения"
+    },
+    {
+      "chapter": 6,
+      "chapter_id": "06-anwendung",
+      "chapter_title": "Применение",
+      "number": "6.4",
+      "slug": "06-04-population-und-diversitaet",
+      "title": "Популяция и разнообразие"
+    },
+    {
+      "chapter": 6,
+      "chapter_id": "06-anwendung",
+      "chapter_title": "Применение",
+      "number": "6.5",
+      "slug": "06-05-problem-spezifisches-wissen",
+      "title": "Использование знаний, специфичных для задачи"
+    },
+    {
+      "chapter": 6,
+      "chapter_id": "06-anwendung",
+      "chapter_title": "Применение",
+      "number": "6.6",
+      "slug": "06-06-ergebnisse-sichern",
+      "title": "Надёжное сохранение результатов"
+    },
+    {
+      "chapter": 6,
+      "chapter_id": "06-anwendung",
+      "chapter_title": "Применение",
+      "number": "6.7",
+      "slug": "06-07-statistik-und-dokumentation",
+      "title": "Статистика и документация"
+    },
+    {
+      "chapter": 6,
+      "chapter_id": "06-anwendung",
+      "chapter_title": "Применение",
+      "number": "6.8",
+      "slug": "06-08-theorie-und-praxis",
+      "title": "Теория и практика в исследовании ЭА"
+    },
+    {
+      "chapter": 6,
+      "chapter_id": "06-anwendung",
+      "chapter_title": "Применение",
+      "number": "6.9",
+      "slug": "06-09-no-free-lunch",
+      "title": "Теорема No-Free-Lunch"
+    },
+    {
+      "chapter": 6,
+      "chapter_id": "06-anwendung",
+      "chapter_title": "Применение",
+      "number": "6.10",
+      "slug": "06-10-monte-carlo-simulation",
+      "title": "Симуляция Монте-Карло"
+    },
+    {
+      "chapter": 6,
+      "chapter_id": "06-anwendung",
+      "chapter_title": "Применение",
+      "number": "6.11",
+      "slug": "06-11-fallstudie-owas",
+      "title": "Кейс: классификация поз OWAS"
+    },
+    {
+      "chapter": 6,
+      "chapter_id": "06-anwendung",
+      "chapter_title": "Применение",
+      "number": "6.12",
+      "slug": "06-12-fallstudie-pid-regler",
+      "title": "Кейс: онлайн-оптимизация ПИД-регулятора"
+    },
+    {
+      "chapter": 6,
+      "chapter_id": "06-anwendung",
+      "chapter_title": "Применение",
+      "number": "6.13",
+      "slug": "06-13-quiz",
+      "title": "Тест: применение"
+    }
+  ]
+}

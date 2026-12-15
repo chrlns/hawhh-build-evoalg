@@ -1,0 +1,3 @@
+Los algoritmos genéticos (AG) fueron los **primeros AE** y originalmente se concibieron no para la optimización, sino como instrumento para el estudio de sistemas adaptativos.
+
+Varias personas participaron en la historia del origen de los AG: **Nils Barricelli**, un matemático ítalo-noruego, no se interesaba por la biología ni por la optimización, sino que quería crear vida artificial en el ordenador con ayuda de procesos que encontró en la naturaleza (p. ej. la mutación o la reproducción). **Alexander Fraser** y **James Barker**, en cambio, como biólogos se interesaban por la evolución biológica, que no podían observar directamente y por eso querían simular con el ordenador.

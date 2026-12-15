@@ -1,0 +1,75 @@
+{
+  "lesson": "06-13-quiz",
+  "machine_translated": true,
+  "items": [
+    {
+      "type": "single-choice",
+      "question": "¿Cuál es el orden correcto si un AE se comporta de forma extraña?",
+      "options": [
+        "Primero ajustar los parámetros, después revisar el código",
+        "Primero buscar errores de programación (depurador, logging), después ajustar los parámetros",
+        "Cambiar inmediatamente el algoritmo",
+        "Ignorar los resultados si solo rara vez son malos"
+      ],
+      "correct": 1,
+      "explanation": "Todo software contiene errores: ante un comportamiento extraño, primero revisar el código con depurador y logging, después ajustar los parámetros.",
+      "source": "materials/01_Vorlesung/VL_EvoAlg_6_Anwendung.pptx"
+    },
+    {
+      "type": "single-choice",
+      "question": "¿Por qué debería fijarse una semilla fija durante la depuración de un AE?",
+      "options": [
+        "Para que los resultados sean reproducibles y las influencias del azar se mantengan controladas",
+        "Para que el algoritmo se ejecute más rápido",
+        "Para que se generen más números aleatorios",
+        "Porque los AE sin semilla no arrancan"
+      ],
+      "correct": 0,
+      "explanation": "Los AE son estocásticos: con semilla fija cada ejecución repite el mismo desarrollo, y se pueden encontrar errores de programación de forma sistemática.",
+      "source": "materials/01_Vorlesung/VL_EvoAlg_6_Anwendung.pptx"
+    },
+    {
+      "type": "single-choice",
+      "question": "¿Qué dice el teorema de no free lunch (Wolpert y Macready, 1997)?",
+      "options": [
+        "Cada algoritmo de optimización es igual de bueno para cada problema",
+        "La búsqueda aleatoria siempre es superior a los algoritmos evolutivos",
+        "Todos los algoritmos de optimización son, en promedio, igual de buenos para todos los problemas posibles",
+        "Existe un algoritmo evolutivo universalmente mejor"
+      ],
+      "correct": 2,
+      "explanation": "En promedio sobre todos los problemas posibles, todos los algoritmos de optimización son igual de buenos. Para subconjuntos específicos de problemas, uno puede ser mejor — las afirmaciones generales son imposibles.",
+      "source": "materials/01_Vorlesung/VL_EvoAlg_6_Anwendung.pptx"
+    },
+    {
+      "type": "multiple-choice",
+      "question": "¿Qué métricas de comparación se mencionan para ejecuciones repetidas (simulación Monte Carlo)?",
+      "options": [
+        "Media aritmética",
+        "Varianza",
+        "Best Case y Worst Case",
+        "Número de líneas de código"
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "De las ejecuciones repetidas se pueden determinar la media, la varianza y Best Case y Worst Case — una única ejecución no basta.",
+      "source": "materials/01_Vorlesung/VL_EvoAlg_6_Anwendung.pptx"
+    },
+    {
+      "type": "single-choice",
+      "question": "¿Por qué la tasa de éxito (Success Rate) por sí sola no basta?",
+      "options": [
+        "Porque solo vale para problemas lineales",
+        "Porque siempre es exactamente el 100 %",
+        "Porque no desempeña ningún papel en la teoría de la evolución",
+        "Porque el valor umbral y el número de ejecuciones se eligen arbitrariamente e influyen en el resultado"
+      ],
+      "correct": 3,
+      "explanation": "La tasa de éxito depende de la elección (arbitraria) del valor umbral y del número de ejecuciones, y por sí sola no es suficientemente concluyente — debería complementarse con otras métricas.",
+      "source": "materials/01_Vorlesung/VL_EvoAlg_6_Anwendung.pptx"
+    }
+  ]
+}

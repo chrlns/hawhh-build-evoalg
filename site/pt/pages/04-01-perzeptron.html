@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){var d=document.documentElement;d.className+=" js";try{var t=localStorage.getItem("evo-alg.theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t);}catch(e){}})();</script>
+<title>4.1 O perceptron — Algoritmos evolutivos</title>
+<meta name="description" content="Redes neurais artificiais em evolução: fundamentos das RNA e o algoritmo NEAT para topologia e pesos.">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script id="manifest-data" type="application/json">{"language": "pt", "lessons": [{"slug": "01-01-anpassung-durch-mutation-und-selektion"}, {"slug": "01-02-darwin-wallace-und-mendel"}, {"slug": "01-03-was-ist-ein-algorithmus"}, {"slug": "01-04-ea-als-heuristiken"}, {"slug": "01-05-vier-grundeigenschaften"}, {"slug": "01-06-klassische-varianten"}, {"slug": "01-07-bergsteiger-metapher"}, {"slug": "01-08-bergsteiger-algorithmus"}, {"slug": "01-09-steepest-descent"}, {"slug": "01-10-anwendung-hill-climbing"}, {"slug": "01-11-multimodalitaet-und-population"}, {"slug": "01-12-iterative-anpassung-und-population"}, {"slug": "01-13-variation-und-rekombination"}, {"slug": "01-14-quiz"}, {"slug": "02-01-geschichte-der-genetischen-algorithmen"}, {"slug": "02-02-der-ga-algorithmus"}, {"slug": "02-03-initialisierung-und-abbruch"}, {"slug": "02-04-fitness-und-kostenfunktion"}, {"slug": "02-05-selektion-rekombination-mutation"}, {"slug": "02-06-elitismus-und-kodierung"}, {"slug": "02-07-anwendung-ga"}, {"slug": "02-08-differential-evolution"}, {"slug": "02-09-de-mutation-vererbung-selektion"}, {"slug": "02-10-quiz"}, {"slug": "03-01-definition-eines-endlichen-automaten"}, {"slug": "03-02-zustandsdiagramm"}, {"slug": "03-03-arten-und-anwendung"}, {"slug": "03-04-anwendung-fsm"}, {"slug": "03-05-quiz"}, {"slug": "04-01-perzeptron"}, {"slug": "04-02-aktivierungsfunktionen"}, {"slug": "04-03-multilayer-perceptrons"}, {"slug": "04-04-training-von-knn"}, {"slug": "04-05-neat-grundlagen"}, {"slug": "04-06-neat-drei-eigenheiten"}, {"slug": "04-07-neat-algorithmus"}, {"slug": "04-08-quiz"}, {"slug": "05-01-randbedingungen"}, {"slug": "05-02-eigenschaften-von-randbedingungen"}, {"slug": "05-03-restriktive-methoden"}, {"slug": "05-04-tolerante-methoden"}, {"slug": "05-05-dekoder-und-straf"}, {"slug": "05-06-mehrzieloptimierung"}, {"slug": "05-07-pareto-dominanz-und-front"}, {"slug": "05-08-techniken-zur-mehrzieloptimierung"}, {"slug": "05-09-hypervolume"}, {"slug": "05-10-zeitabhaengige-probleme"}, {"slug": "05-11-approximative-bewertung"}, {"slug": "05-12-koevolution"}, {"slug": "05-13-quiz"}, {"slug": "06-01-check-for-bugs"}, {"slug": "06-02-umgang-mit-zufall"}, {"slug": "06-03-parameter-und-aenderungen"}, {"slug": "06-04-population-und-diversitaet"}, {"slug": "06-05-problem-spezifisches-wissen"}, {"slug": "06-06-ergebnisse-sichern"}, {"slug": "06-07-statistik-und-dokumentation"}, {"slug": "06-08-theorie-und-praxis"}, {"slug": "06-09-no-free-lunch"}, {"slug": "06-10-monte-carlo-simulation"}, {"slug": "06-11-fallstudie-owas"}, {"slug": "06-12-fallstudie-pid-regler"}, {"slug": "06-13-quiz"}]}</script>
+<script id="ui-strings" type="application/json">{"progress_done": "{visited} de {total} lições concluídas", "done_mark": "Marcar como concluída", "done_unmark": "Concluída — clique para redefinir", "quiz_score": "Parcial: {correct} de {total} perguntas respondidas corretamente.", "runnable_error": "Erro: ", "runnable_no_output": "(sem saída)", "theme_label": "Aparência", "theme_auto": "Auto", "theme_dark": "Escuro", "theme_light": "Claro"}</script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#inhalt">Ir para o conteúdo</a>
+<button type="button" class="nav-toggle" aria-label="Mostrar/ocultar navegação">☰</button>
+<div class="theme-switch theme-switch-corner" data-theme-switch role="group" aria-label="Aparência">
+<button type="button" data-theme-set="auto" aria-pressed="true">Auto</button>
+<button type="button" data-theme-set="dark" aria-pressed="false">Escuro</button>
+<button type="button" data-theme-set="light" aria-pressed="false">Claro</button>
+</div>
+<div class="layout">
+<nav class="sidebar" aria-label="Navegação por capítulos">
+<p class="sidebar-module"><a href="../index.html">Algoritmos evolutivos</a><br><span class="sidebar-semester">Semestre de verão 2027</span></p>
+<p class="progress-indicator" data-progress>– de – lições concluídas</p>
+<details class="sidebar-group"><summary class="sidebar-chapter"><span class="sidebar-chapter-num">1.</span> Introdução aos algoritmos evolutivos</summary>
+<ul class="sidebar-lessons">
+<li><a href="../pages/01-01-anpassung-durch-mutation-und-selektion.html">1.1 Adaptação por mutação e seleção</a></li>
+<li><a href="../pages/01-02-darwin-wallace-und-mendel.html">1.2 Darwin, Wallace e Mendel</a></li>
+<li><a href="../pages/01-03-was-ist-ein-algorithmus.html">1.3 O que é um algoritmo?</a></li>
+<li><a href="../pages/01-04-ea-als-heuristiken.html">1.4 Algoritmos evolutivos como heurísticas</a></li>
+<li><a href="../pages/01-05-vier-grundeigenschaften.html">1.5 Quatro características comuns</a></li>
+<li><a href="../pages/01-06-klassische-varianten.html">1.6 As variantes clássicas</a></li>
+<li><a href="../pages/01-07-bergsteiger-metapher.html">1.7 Escalando a montanha na neblina</a></li>
+<li><a href="../pages/01-08-bergsteiger-algorithmus.html">1.8 O algoritmo do alpinista</a></li>
+<li><a href="../pages/01-09-steepest-descent.html">1.9 Steepest Descent Hill Climbing</a></li>
+<li><a href="../pages/01-10-anwendung-hill-climbing.html">1.10 Aplicação: Hill Climbing interativo</a></li>
+<li><a href="../pages/01-11-multimodalitaet-und-population.html">1.11 Multimodalidade e população</a></li>
+<li><a href="../pages/01-12-iterative-anpassung-und-population.html">1.12 Adaptação iterativa e população</a></li>
+<li><a href="../pages/01-13-variation-und-rekombination.html">1.13 Variação, seleção e crossover</a></li>
+<li><a href="../pages/01-14-quiz.html">1.14 Quiz: Introdução</a></li>
+</ul>
+</details>
+<details class="sidebar-group"><summary class="sidebar-chapter"><span class="sidebar-chapter-num">2.</span> Algoritmos genéticos</summary>
+<ul class="sidebar-lessons">
+<li><a href="../pages/02-01-geschichte-der-genetischen-algorithmen.html">2.1 História dos algoritmos genéticos</a></li>
+<li><a href="../pages/02-02-der-ga-algorithmus.html">2.2 O algoritmo GA</a></li>
+<li><a href="../pages/02-03-initialisierung-und-abbruch.html">2.3 Inicialização e critério de parada</a></li>
+<li><a href="../pages/02-04-fitness-und-kostenfunktion.html">2.4 Função de fitness e função de custo</a></li>
+<li><a href="../pages/02-05-selektion-rekombination-mutation.html">2.5 Seleção, crossover, mutação</a></li>
+<li><a href="../pages/02-06-elitismus-und-kodierung.html">2.6 Elitismo e codificação</a></li>
+<li><a href="../pages/02-07-anwendung-ga.html">2.7 Aplicação: um mini-GA interativo</a></li>
+<li><a href="../pages/02-08-differential-evolution.html">2.8 Differential Evolution</a></li>
+<li><a href="../pages/02-09-de-mutation-vererbung-selektion.html">2.9 DE: mutação, herança, seleção</a></li>
+<li><a href="../pages/02-10-quiz.html">2.10 Quiz: Algoritmos genéticos</a></li>
+</ul>
+</details>
+<details class="sidebar-group"><summary class="sidebar-chapter"><span class="sidebar-chapter-num">3.</span> Programação evolutiva</summary>
+<ul class="sidebar-lessons">
+<li><a href="../pages/03-01-definition-eines-endlichen-automaten.html">3.1 Definição de um autômato finito</a></li>
+<li><a href="../pages/03-02-zustandsdiagramm.html">3.2 Diagrama de estados</a></li>
+<li><a href="../pages/03-03-arten-und-anwendung.html">3.3 Tipos de autômatos finitos</a></li>
+<li><a href="../pages/03-04-anwendung-fsm.html">3.4 Aplicação: FSM interativo</a></li>
+<li><a href="../pages/03-05-quiz.html">3.5 Quiz: Programação evolutiva</a></li>
+</ul>
+</details>
+<details class="sidebar-group" open><summary class="sidebar-chapter"><span class="sidebar-chapter-num">4.</span> Algoritmos neuroevolutivos</summary>
+<ul class="sidebar-lessons">
+<li class="active"><a href="../pages/04-01-perzeptron.html">4.1 O perceptron</a></li>
+<li><a href="../pages/04-02-aktivierungsfunktionen.html">4.2 Funções de ativação</a></li>
+<li><a href="../pages/04-03-multilayer-perceptrons.html">4.3 Multilayer Perceptrons</a></li>
+<li><a href="../pages/04-04-training-von-knn.html">4.4 Treinamento de RNA</a></li>
+<li><a href="../pages/04-05-neat-grundlagen.html">4.5 NEAT: fundamentos</a></li>
+<li><a href="../pages/04-06-neat-drei-eigenheiten.html">4.6 NEAT: três particularidades</a></li>
+<li><a href="../pages/04-07-neat-algorithmus.html">4.7 NEAT: o algoritmo</a></li>
+<li><a href="../pages/04-08-quiz.html">4.8 Quiz: Neuroevolution</a></li>
+</ul>
+</details>
+<details class="sidebar-group"><summary class="sidebar-chapter"><span class="sidebar-chapter-num">5.</span> Problemas de otimização especiais</summary>
+<ul class="sidebar-lessons">
+<li><a href="../pages/05-01-randbedingungen.html">5.1 Restrições</a></li>
+<li><a href="../pages/05-02-eigenschaften-von-randbedingungen.html">5.2 Propriedades das restrições</a></li>
+<li><a href="../pages/05-03-restriktive-methoden.html">5.3 Métodos restritivos</a></li>
+<li><a href="../pages/05-04-tolerante-methoden.html">5.4 Métodos tolerantes</a></li>
+<li><a href="../pages/05-05-dekoder-und-straf.html">5.5 Abordagem de decodificador e funções de penalidade</a></li>
+<li><a href="../pages/05-06-mehrzieloptimierung.html">5.6 Otimização multiobjetivo</a></li>
+<li><a href="../pages/05-07-pareto-dominanz-und-front.html">5.7 Dominação de Pareto e fronteira de Pareto</a></li>
+<li><a href="../pages/05-08-techniken-zur-mehrzieloptimierung.html">5.8 Técnicas de otimização multiobjetivo</a></li>
+<li><a href="../pages/05-09-hypervolume.html">5.9 Hypervolume</a></li>
+<li><a href="../pages/05-10-zeitabhaengige-probleme.html">5.10 Problemas de otimização dependentes do tempo</a></li>
+<li><a href="../pages/05-11-approximative-bewertung.html">5.11 Avaliação aproximada</a></li>
+<li><a href="../pages/05-12-koevolution.html">5.12 Coco-evolução e casos de teste</a></li>
+<li><a href="../pages/05-13-quiz.html">5.13 Quiz: Problemas de otimização especiais</a></li>
+</ul>
+</details>
+<details class="sidebar-group"><summary class="sidebar-chapter"><span class="sidebar-chapter-num">6.</span> Aplicação</summary>
+<ul class="sidebar-lessons">
+<li><a href="../pages/06-01-check-for-bugs.html">6.1 Check for Bugs!</a></li>
+<li><a href="../pages/06-02-umgang-mit-zufall.html">6.2 Lidando com o acaso</a></li>
+<li><a href="../pages/06-03-parameter-und-aenderungen.html">6.3 Parâmetros e mudanças</a></li>
+<li><a href="../pages/06-04-population-und-diversitaet.html">6.4 População e diversidade</a></li>
+<li><a href="../pages/06-05-problem-spezifisches-wissen.html">6.5 Usar conhecimento específico do problema</a></li>
+<li><a href="../pages/06-06-ergebnisse-sichern.html">6.6 Assegurar os resultados</a></li>
+<li><a href="../pages/06-07-statistik-und-dokumentation.html">6.7 Estatística e documentação</a></li>
+<li><a href="../pages/06-08-theorie-und-praxis.html">6.8 Teoria e prática na pesquisa de EA</a></li>
+<li><a href="../pages/06-09-no-free-lunch.html">6.9 Teorema No-Free-Lunch</a></li>
+<li><a href="../pages/06-10-monte-carlo-simulation.html">6.10 Simulação Monte Carlo</a></li>
+<li><a href="../pages/06-11-fallstudie-owas.html">6.11 Estudo de caso: classificação de postura OWAS</a></li>
+<li><a href="../pages/06-12-fallstudie-pid-regler.html">6.12 Estudo de caso: otimização online de um controlador PID</a></li>
+<li><a href="../pages/06-13-quiz.html">6.13 Quiz: Aplicação</a></li>
+</ul>
+</details>
+</nav>
+<main class="content" id="inhalt">
+<nav class="breadcrumb" aria-label="Trilha de navegação"><a href="../index.html">Algoritmos evolutivos</a> <span aria-hidden="true">›</span> Algoritmos neuroevolutivos <span aria-hidden="true">›</span> <span aria-current="page">4.1 O perceptron</span></nav>
+<nav class="lang-switch" aria-label="Idioma"><span class="lang-switch-label">Idioma</span> <a href="../../de/pages/04-01-perzeptron.html" hreflang="de" title="Deutsch">DE</a> <a href="../../en/pages/04-01-perzeptron.html" hreflang="en" title="English">EN</a> <a href="../../fr/pages/04-01-perzeptron.html" hreflang="fr" title="Français">FR</a> <a href="../../es/pages/04-01-perzeptron.html" hreflang="es" title="Español">ES</a> <a href="../../it/pages/04-01-perzeptron.html" hreflang="it" title="Italiano">IT</a> <span class="lang-current" aria-current="page">PT</span> <a href="../../ru/pages/04-01-perzeptron.html" hreflang="ru" title="Русский">RU</a> <a href="../../uk/pages/04-01-perzeptron.html" hreflang="uk" title="Українська">UK</a> <a href="../../ar/pages/04-01-perzeptron.html" hreflang="ar" title="العربية">AR</a> <a class="lang-all" href="../../index.html">Todos os idiomas</a></nav>
+<article>
+<h1>4.1 O perceptron</h1>
+<p>As redes neurais artificiais (RNA) são inspiradas nas redes neurais biológicas, como as encontradas no cérebro dos vertebrados. As RNA — assim como seus modelos biológicos — consistem em <strong>neurônios</strong>, que estão conectados entre si por <strong>sinapses</strong>.</p>
+<p>Para uma primeira modelagem simples de um neurônio, pertence ao final da década de 1950 o <strong>perceptron</strong>, apresentado por Frank Rosenblatt. O perceptron possui <em>n</em> entradas; cada conexão de entrada é ponderada por um peso real <code>w_i</code>.</p>
+<p>Um perceptron calcula a soma ponderada por <code>w</code> de suas <em>n</em> entradas <code>x</code>:</p>
+<pre><code>z = Σ (i=1..n) w_i · x_i  =  wᵀ · x</code></pre>
+<p>A saída <code>h</code> do perceptron é o resultado da aplicação da <strong>função de ativação</strong> <code>f</code> sobre a soma ponderada:</p>
+<pre><code>h = f(z)</code></pre>
+<div class="done-box" data-done-toggle hidden><button type="button" class="done-toggle" data-done aria-pressed="false"><span class="done-check" aria-hidden="true">✓</span><span data-done-label></span></button></div>
+</article>
+<nav class="pager" aria-label="Anterior/próximo"><a class="pager-prev" href="03-05-quiz.html">← 3.5 Quiz: Programação evolutiva</a><a class="pager-next" href="04-02-aktivierungsfunktionen.html">4.2 Funções de ativação →</a></nav>
+<footer class="page-footer">
+<p>Algoritmos evolutivos · Semestre de verão 2027 · Prof. Dr.-Ing. Christian Lins</p>
+</footer>
+</main>
+<aside class="progress-rail" aria-label="Progresso de aprendizado">
+<div class="progress-rail-inner">
+<p class="progress-rail-title">Progresso de aprendizado</p>
+<div class="progress-bar" role="img" aria-label="Progresso de aprendizado"><span class="progress-bar-fill" data-progress-bar></span></div>
+<p class="progress-rail-count" data-progress>– de – lições concluídas</p>
+</div>
+</aside>
+</div>
+</body>
+</html>

@@ -1,0 +1,49 @@
+{
+  "lesson": "03-05-quiz",
+  "machine_translated": true,
+  "items": [
+    {
+      "type": "multiple-choice",
+      "question": "De que consiste a definição formal de um autômato finito M = (Q, Σ, δ, q₀, F)?",
+      "options": [
+        "Um conjunto finito de estados Q",
+        "Um alfabeto de entrada Σ",
+        "Uma função de transição δ",
+        "Um conjunto infinito de estados"
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Q, Σ e δ fazem parte da definição, juntamente com o estado inicial q₀ e o conjunto de estados finais F. O conjunto de estados é sempre finito.",
+      "source": "materials/04_Skript/EvolAlgo/03_evolutionaereProgrammierung.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "Quando um autômato finito aceita uma sequência de entrada?",
+      "options": [
+        "Sempre",
+        "Quando, após o processamento, ele termina em um estado final (F)",
+        "Apenas com símbolos corretos",
+        "Quando ele percorre o estado inicial"
+      ],
+      "correct": 1,
+      "explanation": "O FSM aceita uma entrada apenas se terminar em um estado final.",
+      "source": "materials/04_Skript/EvolAlgo/03_evolutionaereProgrammierung.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "O que diferencia AFD de AFN?",
+      "options": [
+        "AFD têm estados finais, AFN não",
+        "Nos AFD, há exatamente um estado seguinte para estado e símbolo; os AFN podem ter vários",
+        "Os AFN são sempre mais rápidos",
+        "Os AFD não processam símbolos"
+      ],
+      "correct": 1,
+      "explanation": "Os AFD processam de forma inequívoca (um estado seguinte por par); os AFN permitem várias transições para o mesmo símbolo.",
+      "source": "materials/04_Skript/EvolAlgo/03_evolutionaereProgrammierung.tex"
+    }
+  ]
+}

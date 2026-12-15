@@ -1,0 +1,615 @@
+{
+  "module": {
+    "id": "evo-algorithms",
+    "title": "الخوارزميات التطورية",
+    "semester": "فصل الصيف 2027"
+  },
+  "language": "ar",
+  "chapters": [
+    {
+      "id": "01-einfuehrung",
+      "title": "مقدمة في الخوارزميات التطورية",
+      "lessons": [
+        "01-01-anpassung-durch-mutation-und-selektion",
+        "01-02-darwin-wallace-und-mendel",
+        "01-03-was-ist-ein-algorithmus",
+        "01-04-ea-als-heuristiken",
+        "01-05-vier-grundeigenschaften",
+        "01-06-klassische-varianten",
+        "01-07-bergsteiger-metapher",
+        "01-08-bergsteiger-algorithmus",
+        "01-09-steepest-descent",
+        "01-10-anwendung-hill-climbing",
+        "01-11-multimodalitaet-und-population",
+        "01-12-iterative-anpassung-und-population",
+        "01-13-variation-und-rekombination",
+        "01-14-quiz"
+      ]
+    },
+    {
+      "id": "02-genetische-algorithmen",
+      "title": "الخوارزميات الجينية",
+      "lessons": [
+        "02-01-geschichte-der-genetischen-algorithmen",
+        "02-02-der-ga-algorithmus",
+        "02-03-initialisierung-und-abbruch",
+        "02-04-fitness-und-kostenfunktion",
+        "02-05-selektion-rekombination-mutation",
+        "02-06-elitismus-und-kodierung",
+        "02-07-anwendung-ga",
+        "02-08-differential-evolution",
+        "02-09-de-mutation-vererbung-selektion",
+        "02-10-quiz"
+      ]
+    },
+    {
+      "id": "03-evolutionaere-programmierung",
+      "title": "البرمجة التطورية",
+      "lessons": [
+        "03-01-definition-eines-endlichen-automaten",
+        "03-02-zustandsdiagramm",
+        "03-03-arten-und-anwendung",
+        "03-04-anwendung-fsm",
+        "03-05-quiz"
+      ]
+    },
+    {
+      "id": "04-neuroevolution",
+      "title": "الخوارزميات العصبية التطورية",
+      "lessons": [
+        "04-01-perzeptron",
+        "04-02-aktivierungsfunktionen",
+        "04-03-multilayer-perceptrons",
+        "04-04-training-von-knn",
+        "04-05-neat-grundlagen",
+        "04-06-neat-drei-eigenheiten",
+        "04-07-neat-algorithmus",
+        "04-08-quiz"
+      ]
+    },
+    {
+      "id": "05-spezielle-optimierungsprobleme",
+      "title": "مشاكل التحسين الخاصة",
+      "lessons": [
+        "05-01-randbedingungen",
+        "05-02-eigenschaften-von-randbedingungen",
+        "05-03-restriktive-methoden",
+        "05-04-tolerante-methoden",
+        "05-05-dekoder-und-straf",
+        "05-06-mehrzieloptimierung",
+        "05-07-pareto-dominanz-und-front",
+        "05-08-techniken-zur-mehrzieloptimierung",
+        "05-09-hypervolume",
+        "05-10-zeitabhaengige-probleme",
+        "05-11-approximative-bewertung",
+        "05-12-koevolution",
+        "05-13-quiz"
+      ]
+    },
+    {
+      "id": "06-anwendung",
+      "title": "التطبيق",
+      "lessons": [
+        "06-01-check-for-bugs",
+        "06-02-umgang-mit-zufall",
+        "06-03-parameter-und-aenderungen",
+        "06-04-population-und-diversitaet",
+        "06-05-problem-spezifisches-wissen",
+        "06-06-ergebnisse-sichern",
+        "06-07-statistik-und-dokumentation",
+        "06-08-theorie-und-praxis",
+        "06-09-no-free-lunch",
+        "06-10-monte-carlo-simulation",
+        "06-11-fallstudie-owas",
+        "06-12-fallstudie-pid-regler",
+        "06-13-quiz"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "chapter": 1,
+      "chapter_id": "01-einfuehrung",
+      "chapter_title": "مقدمة في الخوارزميات التطورية",
+      "number": "1.1",
+      "slug": "01-01-anpassung-durch-mutation-und-selektion",
+      "title": "التكيف عبر الطفرة والانتقاء"
+    },
+    {
+      "chapter": 1,
+      "chapter_id": "01-einfuehrung",
+      "chapter_title": "مقدمة في الخوارزميات التطورية",
+      "number": "1.2",
+      "slug": "01-02-darwin-wallace-und-mendel",
+      "title": "داروين ووالاس ومندل"
+    },
+    {
+      "chapter": 1,
+      "chapter_id": "01-einfuehrung",
+      "chapter_title": "مقدمة في الخوارزميات التطورية",
+      "number": "1.3",
+      "slug": "01-03-was-ist-ein-algorithmus",
+      "title": "ما هي الخوارزمية؟"
+    },
+    {
+      "chapter": 1,
+      "chapter_id": "01-einfuehrung",
+      "chapter_title": "مقدمة في الخوارزميات التطورية",
+      "number": "1.4",
+      "slug": "01-04-ea-als-heuristiken",
+      "title": "الخوارزميات التطورية كخوارزميات استدلالية"
+    },
+    {
+      "chapter": 1,
+      "chapter_id": "01-einfuehrung",
+      "chapter_title": "مقدمة في الخوارزميات التطورية",
+      "number": "1.5",
+      "slug": "01-05-vier-grundeigenschaften",
+      "title": "أربع خصائص مشتركة"
+    },
+    {
+      "chapter": 1,
+      "chapter_id": "01-einfuehrung",
+      "chapter_title": "مقدمة في الخوارزميات التطورية",
+      "number": "1.6",
+      "slug": "01-06-klassische-varianten",
+      "title": "الأنماط الكلاسيكية"
+    },
+    {
+      "chapter": 1,
+      "chapter_id": "01-einfuehrung",
+      "chapter_title": "مقدمة في الخوارزميات التطورية",
+      "number": "1.7",
+      "slug": "01-07-bergsteiger-metapher",
+      "title": "تسلق الجبال في الضباب"
+    },
+    {
+      "chapter": 1,
+      "chapter_id": "01-einfuehrung",
+      "chapter_title": "مقدمة في الخوارزميات التطورية",
+      "number": "1.8",
+      "slug": "01-08-bergsteiger-algorithmus",
+      "title": "خوارزمية متسلق الجبال"
+    },
+    {
+      "chapter": 1,
+      "chapter_id": "01-einfuehrung",
+      "chapter_title": "مقدمة في الخوارزميات التطورية",
+      "number": "1.9",
+      "slug": "01-09-steepest-descent",
+      "title": "تسلق التل بالانحدار الأشد (Steepest Descent Hill Climbing)"
+    },
+    {
+      "chapter": 1,
+      "chapter_id": "01-einfuehrung",
+      "chapter_title": "مقدمة في الخوارزميات التطورية",
+      "number": "1.10",
+      "slug": "01-10-anwendung-hill-climbing",
+      "title": "تطبيق: تسلق التل (Hill Climbing) بشكل تفاعلي"
+    },
+    {
+      "chapter": 1,
+      "chapter_id": "01-einfuehrung",
+      "chapter_title": "مقدمة في الخوارزميات التطورية",
+      "number": "1.11",
+      "slug": "01-11-multimodalitaet-und-population",
+      "title": "تعدد النماذج والمجتمع السكاني"
+    },
+    {
+      "chapter": 1,
+      "chapter_id": "01-einfuehrung",
+      "chapter_title": "مقدمة في الخوارزميات التطورية",
+      "number": "1.12",
+      "slug": "01-12-iterative-anpassung-und-population",
+      "title": "التكيف التكراري والمجتمع السكاني"
+    },
+    {
+      "chapter": 1,
+      "chapter_id": "01-einfuehrung",
+      "chapter_title": "مقدمة في الخوارزميات التطورية",
+      "number": "1.13",
+      "slug": "01-13-variation-und-rekombination",
+      "title": "التنوع والانتقاء وإعادة التركيب"
+    },
+    {
+      "chapter": 1,
+      "chapter_id": "01-einfuehrung",
+      "chapter_title": "مقدمة في الخوارزميات التطورية",
+      "number": "1.14",
+      "slug": "01-14-quiz",
+      "title": "اختبار: المقدمة"
+    },
+    {
+      "chapter": 2,
+      "chapter_id": "02-genetische-algorithmen",
+      "chapter_title": "الخوارزميات الجينية",
+      "number": "2.1",
+      "slug": "02-01-geschichte-der-genetischen-algorithmen",
+      "title": "تاريخ الخوارزميات الجينية"
+    },
+    {
+      "chapter": 2,
+      "chapter_id": "02-genetische-algorithmen",
+      "chapter_title": "الخوارزميات الجينية",
+      "number": "2.2",
+      "slug": "02-02-der-ga-algorithmus",
+      "title": "خوارزمية GA"
+    },
+    {
+      "chapter": 2,
+      "chapter_id": "02-genetische-algorithmen",
+      "chapter_title": "الخوارزميات الجينية",
+      "number": "2.3",
+      "slug": "02-03-initialisierung-und-abbruch",
+      "title": "التهيئة والإيقاف"
+    },
+    {
+      "chapter": 2,
+      "chapter_id": "02-genetische-algorithmen",
+      "chapter_title": "الخوارزميات الجينية",
+      "number": "2.4",
+      "slug": "02-04-fitness-und-kostenfunktion",
+      "title": "دالة اللياقة ودالة التكلفة"
+    },
+    {
+      "chapter": 2,
+      "chapter_id": "02-genetische-algorithmen",
+      "chapter_title": "الخوارزميات الجينية",
+      "number": "2.5",
+      "slug": "02-05-selektion-rekombination-mutation",
+      "title": "الانتقاء وإعادة التركيب والطفرة"
+    },
+    {
+      "chapter": 2,
+      "chapter_id": "02-genetische-algorithmen",
+      "chapter_title": "الخوارزميات الجينية",
+      "number": "2.6",
+      "slug": "02-06-elitismus-und-kodierung",
+      "title": "النخبة (Elitismus) والترميز"
+    },
+    {
+      "chapter": 2,
+      "chapter_id": "02-genetische-algorithmen",
+      "chapter_title": "الخوارزميات الجينية",
+      "number": "2.7",
+      "slug": "02-07-anwendung-ga",
+      "title": "تطبيق: خوارزمية جينية مصغرة بشكل تفاعلي"
+    },
+    {
+      "chapter": 2,
+      "chapter_id": "02-genetische-algorithmen",
+      "chapter_title": "الخوارزميات الجينية",
+      "number": "2.8",
+      "slug": "02-08-differential-evolution",
+      "title": "التطور التفاضلي (Differential Evolution)"
+    },
+    {
+      "chapter": 2,
+      "chapter_id": "02-genetische-algorithmen",
+      "chapter_title": "الخوارزميات الجينية",
+      "number": "2.9",
+      "slug": "02-09-de-mutation-vererbung-selektion",
+      "title": "التطور التفاضلي: الطفرة والوراثة والانتقاء"
+    },
+    {
+      "chapter": 2,
+      "chapter_id": "02-genetische-algorithmen",
+      "chapter_title": "الخوارزميات الجينية",
+      "number": "2.10",
+      "slug": "02-10-quiz",
+      "title": "اختبار: الخوارزميات الجينية"
+    },
+    {
+      "chapter": 3,
+      "chapter_id": "03-evolutionaere-programmierung",
+      "chapter_title": "البرمجة التطورية",
+      "number": "3.1",
+      "slug": "03-01-definition-eines-endlichen-automaten",
+      "title": "تعريف الأوتومات المنتهية"
+    },
+    {
+      "chapter": 3,
+      "chapter_id": "03-evolutionaere-programmierung",
+      "chapter_title": "البرمجة التطورية",
+      "number": "3.2",
+      "slug": "03-02-zustandsdiagramm",
+      "title": "مخطط الحالات"
+    },
+    {
+      "chapter": 3,
+      "chapter_id": "03-evolutionaere-programmierung",
+      "chapter_title": "البرمجة التطورية",
+      "number": "3.3",
+      "slug": "03-03-arten-und-anwendung",
+      "title": "أنواع الأوتومات المنتهية"
+    },
+    {
+      "chapter": 3,
+      "chapter_id": "03-evolutionaere-programmierung",
+      "chapter_title": "البرمجة التطورية",
+      "number": "3.4",
+      "slug": "03-04-anwendung-fsm",
+      "title": "تطبيق: الأوتومات المنتهية بشكل تفاعلي"
+    },
+    {
+      "chapter": 3,
+      "chapter_id": "03-evolutionaere-programmierung",
+      "chapter_title": "البرمجة التطورية",
+      "number": "3.5",
+      "slug": "03-05-quiz",
+      "title": "اختبار: البرمجة التطورية"
+    },
+    {
+      "chapter": 4,
+      "chapter_id": "04-neuroevolution",
+      "chapter_title": "الخوارزميات العصبية التطورية",
+      "number": "4.1",
+      "slug": "04-01-perzeptron",
+      "title": "البيسبترون (Perzeptron)"
+    },
+    {
+      "chapter": 4,
+      "chapter_id": "04-neuroevolution",
+      "chapter_title": "الخوارزميات العصبية التطورية",
+      "number": "4.2",
+      "slug": "04-02-aktivierungsfunktionen",
+      "title": "دوال التنشيط"
+    },
+    {
+      "chapter": 4,
+      "chapter_id": "04-neuroevolution",
+      "chapter_title": "الخوارزميات العصبية التطورية",
+      "number": "4.3",
+      "slug": "04-03-multilayer-perceptrons",
+      "title": "الشبكات متعددة الطبقات (Multilayer Perceptrons)"
+    },
+    {
+      "chapter": 4,
+      "chapter_id": "04-neuroevolution",
+      "chapter_title": "الخوارزميات العصبية التطورية",
+      "number": "4.4",
+      "slug": "04-04-training-von-knn",
+      "title": "تدريب KNN"
+    },
+    {
+      "chapter": 4,
+      "chapter_id": "04-neuroevolution",
+      "chapter_title": "الخوارزميات العصبية التطورية",
+      "number": "4.5",
+      "slug": "04-05-neat-grundlagen",
+      "title": "NEAT: الأساسيات"
+    },
+    {
+      "chapter": 4,
+      "chapter_id": "04-neuroevolution",
+      "chapter_title": "الخوارزميات العصبية التطورية",
+      "number": "4.6",
+      "slug": "04-06-neat-drei-eigenheiten",
+      "title": "NEAT: ثلاث خصوصيات"
+    },
+    {
+      "chapter": 4,
+      "chapter_id": "04-neuroevolution",
+      "chapter_title": "الخوارزميات العصبية التطورية",
+      "number": "4.7",
+      "slug": "04-07-neat-algorithmus",
+      "title": "NEAT: الخوارزمية"
+    },
+    {
+      "chapter": 4,
+      "chapter_id": "04-neuroevolution",
+      "chapter_title": "الخوارزميات العصبية التطورية",
+      "number": "4.8",
+      "slug": "04-08-quiz",
+      "title": "اختبار: التطور العصبي"
+    },
+    {
+      "chapter": 5,
+      "chapter_id": "05-spezielle-optimierungsprobleme",
+      "chapter_title": "مشاكل التحسين الخاصة",
+      "number": "5.1",
+      "slug": "05-01-randbedingungen",
+      "title": "الشروط الحدّية"
+    },
+    {
+      "chapter": 5,
+      "chapter_id": "05-spezielle-optimierungsprobleme",
+      "chapter_title": "مشاكل التحسين الخاصة",
+      "number": "5.2",
+      "slug": "05-02-eigenschaften-von-randbedingungen",
+      "title": "خصائص الشروط الحدّية"
+    },
+    {
+      "chapter": 5,
+      "chapter_id": "05-spezielle-optimierungsprobleme",
+      "chapter_title": "مشاكل التحسين الخاصة",
+      "number": "5.3",
+      "slug": "05-03-restriktive-methoden",
+      "title": "الأساليب المقيِّدة"
+    },
+    {
+      "chapter": 5,
+      "chapter_id": "05-spezielle-optimierungsprobleme",
+      "chapter_title": "مشاكل التحسين الخاصة",
+      "number": "5.4",
+      "slug": "05-04-tolerante-methoden",
+      "title": "الأساليب المتساهلة"
+    },
+    {
+      "chapter": 5,
+      "chapter_id": "05-spezielle-optimierungsprobleme",
+      "chapter_title": "مشاكل التحسين الخاصة",
+      "number": "5.5",
+      "slug": "05-05-dekoder-und-straf",
+      "title": "نهج المفكِّك ودوال العقوبة"
+    },
+    {
+      "chapter": 5,
+      "chapter_id": "05-spezielle-optimierungsprobleme",
+      "chapter_title": "مشاكل التحسين الخاصة",
+      "number": "5.6",
+      "slug": "05-06-mehrzieloptimierung",
+      "title": "تحسين الأهداف المتعددة"
+    },
+    {
+      "chapter": 5,
+      "chapter_id": "05-spezielle-optimierungsprobleme",
+      "chapter_title": "مشاكل التحسين الخاصة",
+      "number": "5.7",
+      "slug": "05-07-pareto-dominanz-und-front",
+      "title": "هيمنة باريتو وجبهة باريتو"
+    },
+    {
+      "chapter": 5,
+      "chapter_id": "05-spezielle-optimierungsprobleme",
+      "chapter_title": "مشاكل التحسين الخاصة",
+      "number": "5.8",
+      "slug": "05-08-techniken-zur-mehrzieloptimierung",
+      "title": "تقنيات تحسين الأهداف المتعددة"
+    },
+    {
+      "chapter": 5,
+      "chapter_id": "05-spezielle-optimierungsprobleme",
+      "chapter_title": "مشاكل التحسين الخاصة",
+      "number": "5.9",
+      "slug": "05-09-hypervolume",
+      "title": "الحجم الفائق (Hypervolume)"
+    },
+    {
+      "chapter": 5,
+      "chapter_id": "05-spezielle-optimierungsprobleme",
+      "chapter_title": "مشاكل التحسين الخاصة",
+      "number": "5.10",
+      "slug": "05-10-zeitabhaengige-probleme",
+      "title": "مشاكل التحسين المعتمدة على الزمن"
+    },
+    {
+      "chapter": 5,
+      "chapter_id": "05-spezielle-optimierungsprobleme",
+      "chapter_title": "مشاكل التحسين الخاصة",
+      "number": "5.11",
+      "slug": "05-11-approximative-bewertung",
+      "title": "التقييم التقريبي"
+    },
+    {
+      "chapter": 5,
+      "chapter_id": "05-spezielle-optimierungsprobleme",
+      "chapter_title": "مشاكل التحسين الخاصة",
+      "number": "5.12",
+      "slug": "05-12-koevolution",
+      "title": "التطور المشترك وحالات الاختبار"
+    },
+    {
+      "chapter": 5,
+      "chapter_id": "05-spezielle-optimierungsprobleme",
+      "chapter_title": "مشاكل التحسين الخاصة",
+      "number": "5.13",
+      "slug": "05-13-quiz",
+      "title": "اختبار: مشاكل التحسين الخاصة"
+    },
+    {
+      "chapter": 6,
+      "chapter_id": "06-anwendung",
+      "chapter_title": "التطبيق",
+      "number": "6.1",
+      "slug": "06-01-check-for-bugs",
+      "title": "افحص الأخطاء! (Check for Bugs!)"
+    },
+    {
+      "chapter": 6,
+      "chapter_id": "06-anwendung",
+      "chapter_title": "التطبيق",
+      "number": "6.2",
+      "slug": "06-02-umgang-mit-zufall",
+      "title": "التعامل مع العشوائية"
+    },
+    {
+      "chapter": 6,
+      "chapter_id": "06-anwendung",
+      "chapter_title": "التطبيق",
+      "number": "6.3",
+      "slug": "06-03-parameter-und-aenderungen",
+      "title": "المعاملات والتغييرات"
+    },
+    {
+      "chapter": 6,
+      "chapter_id": "06-anwendung",
+      "chapter_title": "التطبيق",
+      "number": "6.4",
+      "slug": "06-04-population-und-diversitaet",
+      "title": "المجتمع السكاني والتنوع"
+    },
+    {
+      "chapter": 6,
+      "chapter_id": "06-anwendung",
+      "chapter_title": "التطبيق",
+      "number": "6.5",
+      "slug": "06-05-problem-spezifisches-wissen",
+      "title": "استغلال المعرفة الخاصة بالمشكلة"
+    },
+    {
+      "chapter": 6,
+      "chapter_id": "06-anwendung",
+      "chapter_title": "التطبيق",
+      "number": "6.6",
+      "slug": "06-06-ergebnisse-sichern",
+      "title": "تأمين النتائج"
+    },
+    {
+      "chapter": 6,
+      "chapter_id": "06-anwendung",
+      "chapter_title": "التطبيق",
+      "number": "6.7",
+      "slug": "06-07-statistik-und-dokumentation",
+      "title": "الإحصاء والتوثيق"
+    },
+    {
+      "chapter": 6,
+      "chapter_id": "06-anwendung",
+      "chapter_title": "التطبيق",
+      "number": "6.8",
+      "slug": "06-08-theorie-und-praxis",
+      "title": "النظرية والممارسة في بحث الخوارزميات التطورية"
+    },
+    {
+      "chapter": 6,
+      "chapter_id": "06-anwendung",
+      "chapter_title": "التطبيق",
+      "number": "6.9",
+      "slug": "06-09-no-free-lunch",
+      "title": "نظرية لا غداء مجاني (No-Free-Lunch)"
+    },
+    {
+      "chapter": 6,
+      "chapter_id": "06-anwendung",
+      "chapter_title": "التطبيق",
+      "number": "6.10",
+      "slug": "06-10-monte-carlo-simulation",
+      "title": "محاكاة مونت كارلو"
+    },
+    {
+      "chapter": 6,
+      "chapter_id": "06-anwendung",
+      "chapter_title": "التطبيق",
+      "number": "6.11",
+      "slug": "06-11-fallstudie-owas",
+      "title": "دراسة حالة: تصنيف الوضعية OWAS"
+    },
+    {
+      "chapter": 6,
+      "chapter_id": "06-anwendung",
+      "chapter_title": "التطبيق",
+      "number": "6.12",
+      "slug": "06-12-fallstudie-pid-regler",
+      "title": "دراسة حالة: التحسين عبر الإنترنت لمنظم PID"
+    },
+    {
+      "chapter": 6,
+      "chapter_id": "06-anwendung",
+      "chapter_title": "التطبيق",
+      "number": "6.13",
+      "slug": "06-13-quiz",
+      "title": "اختبار: التطبيق"
+    }
+  ]
+}

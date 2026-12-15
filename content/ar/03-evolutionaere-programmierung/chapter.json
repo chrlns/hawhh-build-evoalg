@@ -1,0 +1,29 @@
+{
+  "id": "03-evolutionaere-programmierung",
+  "title": "البرمجة التطورية",
+  "description": "أساسات الأوتومات المنتهية كنموذج للترميز في البرمجة التطورية.",
+  "source": "materials/04_Skript/EvolAlgo/03_evolutionaereProgrammierung.tex",
+  "machine_translated": true,
+  "lessons": [
+    {
+      "slug": "03-01-definition-eines-endlichen-automaten",
+      "title": "تعريف الأوتومات المنتهية"
+    },
+    {
+      "slug": "03-02-zustandsdiagramm",
+      "title": "مخطط الحالات"
+    },
+    {
+      "slug": "03-03-arten-und-anwendung",
+      "title": "أنواع الأوتومات المنتهية"
+    },
+    {
+      "slug": "03-04-anwendung-fsm",
+      "title": "تطبيق: الأوتومات المنتهية بشكل تفاعلي"
+    },
+    {
+      "slug": "03-05-quiz",
+      "title": "اختبار: البرمجة التطورية"
+    }
+  ]
+}

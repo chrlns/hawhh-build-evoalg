@@ -1,0 +1,78 @@
+{
+  "lesson": "02-10-quiz",
+  "machine_translated": true,
+  "items": [
+    {
+      "type": "single-choice",
+      "question": "ما الغرض الذي قُصدت إليه الخوارزميات الجينية في الأصل؟",
+      "options": [
+        "حل مشاكل التحسين",
+        "أداة لدراسة الأنظمة التكيفية أو المحاكاة",
+        "فرز كميات كبيرة من البيانات",
+        "ضغط البيانات"
+      ],
+      "correct": 1,
+      "explanation": "كانت الخوارزميات الجينية GA أولى الخوارزميات التطورية، ولم تُطور في الأصل للتحسين بل لدراسة الأنظمة التكيفية.",
+      "source": "materials/04_Skript/EvolAlgo/02_genetischeAlgorithmen.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "ماذا تسمى دالة الهدف في مشكلة التصغير؟",
+      "options": [
+        "دالة اللياقة",
+        "دالة التكلفة",
+        "دالة المدة",
+        "دالة المنفعة"
+      ],
+      "correct": 1,
+      "explanation": "دالة اللياقة ودالة التكلفة هما دالتا هدف؛ في التصغير نقول دالة التكلفة، وفي التعظيم نقول دالة اللياقة.",
+      "source": "materials/04_Skript/EvolAlgo/02_genetischeAlgorithmen.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "لماذا تُعد النخبة (Elitismus) مهمة في الخوارزميات الجينية؟",
+      "options": [
+        "لأنها تسرع إعادة التركيب",
+        "لأنه بدونها لن يصل أي حل إلى الجيل التالي ولن تتقارب الخوارزمية الجينية بشكل موثوق",
+        "لأنها تخفض معدل الطفرة",
+        "لأنها تصغر المجتمع السكاني"
+      ],
+      "correct": 1,
+      "explanation": "بدون نخبة لا ينجو أي حل من جيل الآباء في الصورة الأساسية؛ وستتحرك الخوارزمية الجينية مثل المشي العشوائي (Random Walk).",
+      "source": "materials/04_Skript/EvolAlgo/02_genetischeAlgorithmen.tex"
+    },
+    {
+      "type": "text",
+      "question": "ما اسم المبدأ الذي تُنقل بموجبه أفضل الأفراد دون تغيير إلى الجيل التالي؟ (كلمة إنجليزية)",
+      "answer_pattern": "^elit(ism|ismus|ist)$|^elitism$",
+      "explanation": "النخبة (elitism).",
+      "source": "materials/04_Skript/EvolAlgo/02_genetischeAlgorithmen.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "مع أي دوال تكلفة يعمل التطور التفاضلي (DE) بشكل خاص جيد؟",
+      "options": [
+        "الخطية والقابلة للتفاضل فقط",
+        "غير الخطية وغير القابلة للتفاضل",
+        "أحادية البعد فقط",
+        "التوافقية (التوليفية) حصرًا"
+      ],
+      "correct": 1,
+      "explanation": "يستطيع DE التعامل بشكل خاص جيد مع دوال التكلفة غير الخطية وغير القابلة للتفاضل.",
+      "source": "materials/04_Skript/EvolAlgo/02_genetischeAlgorithmen.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "كيف يقرر DE ما إذا كان الفرد سيبلغ الجيل التالي؟",
+      "options": [
+        "بشكل عشوائي",
+        "بأسمية (Greedy): يستبدل متجه الاختبار u الفرد x فقط إذا كان f(u) < f(x)",
+        "حسب معدل التزاوج CR",
+        "دائمًا الفرد الأحدث"
+      ],
+      "correct": 1,
+      "explanation": "يقارن DE تكلفة الفرد الحالي ومتجه الاختبار؛ فقط u الأفضل يستبدل x — ولذلك يتقارب DE بشكل موثوق.",
+      "source": "materials/04_Skript/EvolAlgo/02_genetischeAlgorithmen.tex"
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){var d=document.documentElement;d.className+=" js";try{var t=localStorage.getItem("evo-alg.theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t);}catch(e){}})();</script>
+<title>3.4 Применение: конечный автомат интерактивно — Эволюционные алгоритмы</title>
+<meta name="description" content="Основы конечных автоматов как модель кодирования в эволюционном программировании.">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script id="manifest-data" type="application/json">{"language": "ru", "lessons": [{"slug": "01-01-anpassung-durch-mutation-und-selektion"}, {"slug": "01-02-darwin-wallace-und-mendel"}, {"slug": "01-03-was-ist-ein-algorithmus"}, {"slug": "01-04-ea-als-heuristiken"}, {"slug": "01-05-vier-grundeigenschaften"}, {"slug": "01-06-klassische-varianten"}, {"slug": "01-07-bergsteiger-metapher"}, {"slug": "01-08-bergsteiger-algorithmus"}, {"slug": "01-09-steepest-descent"}, {"slug": "01-10-anwendung-hill-climbing"}, {"slug": "01-11-multimodalitaet-und-population"}, {"slug": "01-12-iterative-anpassung-und-population"}, {"slug": "01-13-variation-und-rekombination"}, {"slug": "01-14-quiz"}, {"slug": "02-01-geschichte-der-genetischen-algorithmen"}, {"slug": "02-02-der-ga-algorithmus"}, {"slug": "02-03-initialisierung-und-abbruch"}, {"slug": "02-04-fitness-und-kostenfunktion"}, {"slug": "02-05-selektion-rekombination-mutation"}, {"slug": "02-06-elitismus-und-kodierung"}, {"slug": "02-07-anwendung-ga"}, {"slug": "02-08-differential-evolution"}, {"slug": "02-09-de-mutation-vererbung-selektion"}, {"slug": "02-10-quiz"}, {"slug": "03-01-definition-eines-endlichen-automaten"}, {"slug": "03-02-zustandsdiagramm"}, {"slug": "03-03-arten-und-anwendung"}, {"slug": "03-04-anwendung-fsm"}, {"slug": "03-05-quiz"}, {"slug": "04-01-perzeptron"}, {"slug": "04-02-aktivierungsfunktionen"}, {"slug": "04-03-multilayer-perceptrons"}, {"slug": "04-04-training-von-knn"}, {"slug": "04-05-neat-grundlagen"}, {"slug": "04-06-neat-drei-eigenheiten"}, {"slug": "04-07-neat-algorithmus"}, {"slug": "04-08-quiz"}, {"slug": "05-01-randbedingungen"}, {"slug": "05-02-eigenschaften-von-randbedingungen"}, {"slug": "05-03-restriktive-methoden"}, {"slug": "05-04-tolerante-methoden"}, {"slug": "05-05-dekoder-und-straf"}, {"slug": "05-06-mehrzieloptimierung"}, {"slug": "05-07-pareto-dominanz-und-front"}, {"slug": "05-08-techniken-zur-mehrzieloptimierung"}, {"slug": "05-09-hypervolume"}, {"slug": "05-10-zeitabhaengige-probleme"}, {"slug": "05-11-approximative-bewertung"}, {"slug": "05-12-koevolution"}, {"slug": "05-13-quiz"}, {"slug": "06-01-check-for-bugs"}, {"slug": "06-02-umgang-mit-zufall"}, {"slug": "06-03-parameter-und-aenderungen"}, {"slug": "06-04-population-und-diversitaet"}, {"slug": "06-05-problem-spezifisches-wissen"}, {"slug": "06-06-ergebnisse-sichern"}, {"slug": "06-07-statistik-und-dokumentation"}, {"slug": "06-08-theorie-und-praxis"}, {"slug": "06-09-no-free-lunch"}, {"slug": "06-10-monte-carlo-simulation"}, {"slug": "06-11-fallstudie-owas"}, {"slug": "06-12-fallstudie-pid-regler"}, {"slug": "06-13-quiz"}]}</script>
+<script id="ui-strings" type="application/json">{"progress_done": "{visited} из {total} тем выполнено", "done_mark": "Отметить как выполненное", "done_unmark": "Выполнено — нажмите, чтобы сбросить", "quiz_score": "Промежуточный результат: {correct} из {total} вопросов отвечено верно.", "runnable_error": "Ошибка: ", "runnable_no_output": "(нет вывода)", "theme_label": "Оформление", "theme_auto": "Авто", "theme_dark": "Тёмная", "theme_light": "Светлая"}</script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#inhalt">Перейти к содержимому</a>
+<button type="button" class="nav-toggle" aria-label="Показать/скрыть навигацию">☰</button>
+<div class="theme-switch theme-switch-corner" data-theme-switch role="group" aria-label="Оформление">
+<button type="button" data-theme-set="auto" aria-pressed="true">Авто</button>
+<button type="button" data-theme-set="dark" aria-pressed="false">Тёмная</button>
+<button type="button" data-theme-set="light" aria-pressed="false">Светлая</button>
+</div>
+<div class="layout">
+<nav class="sidebar" aria-label="Навигация по главам">
+<p class="sidebar-module"><a href="../index.html">Эволюционные алгоритмы</a><br><span class="sidebar-semester">Летний семестр 2027</span></p>
+<p class="progress-indicator" data-progress>– из – выполненных тем</p>
+<details class="sidebar-group"><summary class="sidebar-chapter"><span class="sidebar-chapter-num">1.</span> Введение в эволюционные алгоритмы</summary>
+<ul class="sidebar-lessons">
+<li><a href="../pages/01-01-anpassung-durch-mutation-und-selektion.html">1.1 Приспосабливание через мутацию и отбор</a></li>
+<li><a href="../pages/01-02-darwin-wallace-und-mendel.html">1.2 Дарвин, Уоллес и Мендель</a></li>
+<li><a href="../pages/01-03-was-ist-ein-algorithmus.html">1.3 Что такое алгоритм?</a></li>
+<li><a href="../pages/01-04-ea-als-heuristiken.html">1.4 Эволюционные алгоритмы как эвристики</a></li>
+<li><a href="../pages/01-05-vier-grundeigenschaften.html">1.5 Четыре общих свойства</a></li>
+<li><a href="../pages/01-06-klassische-varianten.html">1.6 Классические варианты</a></li>
+<li><a href="../pages/01-07-bergsteiger-metapher.html">1.7 Восхождение в тумане</a></li>
+<li><a href="../pages/01-08-bergsteiger-algorithmus.html">1.8 Алгоритм восхождения к вершине</a></li>
+<li><a href="../pages/01-09-steepest-descent.html">1.9 Steepest Descent Hill Climbing</a></li>
+<li><a href="../pages/01-10-anwendung-hill-climbing.html">1.10 Применение: Hill Climbing интерактивно</a></li>
+<li><a href="../pages/01-11-multimodalitaet-und-population.html">1.11 Много модальность и популяция</a></li>
+<li><a href="../pages/01-12-iterative-anpassung-und-population.html">1.12 Итеративное приспосабливание и популяция</a></li>
+<li><a href="../pages/01-13-variation-und-rekombination.html">1.13 Вариация, отбор и скрещивание</a></li>
+<li><a href="../pages/01-14-quiz.html">1.14 Тест: введение</a></li>
+</ul>
+</details>
+<details class="sidebar-group"><summary class="sidebar-chapter"><span class="sidebar-chapter-num">2.</span> Генетические алгоритмы</summary>
+<ul class="sidebar-lessons">
+<li><a href="../pages/02-01-geschichte-der-genetischen-algorithmen.html">2.1 История генетических алгоритмов</a></li>
+<li><a href="../pages/02-02-der-ga-algorithmus.html">2.2 Алгоритм GA</a></li>
+<li><a href="../pages/02-03-initialisierung-und-abbruch.html">2.3 Инициализация и условие остановки</a></li>
+<li><a href="../pages/02-04-fitness-und-kostenfunktion.html">2.4 Приспособленность (fitness) и функция стоимости</a></li>
+<li><a href="../pages/02-05-selektion-rekombination-mutation.html">2.5 Отбор, скрещивание, мутация</a></li>
+<li><a href="../pages/02-06-elitismus-und-kodierung.html">2.6 Элитизм и кодирование</a></li>
+<li><a href="../pages/02-07-anwendung-ga.html">2.7 Применение: мини-GA интерактивно</a></li>
+<li><a href="../pages/02-08-differential-evolution.html">2.8 Differential Evolution</a></li>
+<li><a href="../pages/02-09-de-mutation-vererbung-selektion.html">2.9 DE: мутация, наследование, отбор</a></li>
+<li><a href="../pages/02-10-quiz.html">2.10 Тест: генетические алгоритмы</a></li>
+</ul>
+</details>
+<details class="sidebar-group" open><summary class="sidebar-chapter"><span class="sidebar-chapter-num">3.</span> Эволюционное программирование</summary>
+<ul class="sidebar-lessons">
+<li><a href="../pages/03-01-definition-eines-endlichen-automaten.html">3.1 Определение конечного автомата</a></li>
+<li><a href="../pages/03-02-zustandsdiagramm.html">3.2 Диаграмма состояний</a></li>
+<li><a href="../pages/03-03-arten-und-anwendung.html">3.3 Виды конечных автоматов</a></li>
+<li class="active"><a href="../pages/03-04-anwendung-fsm.html">3.4 Применение: конечный автомат интерактивно</a></li>
+<li><a href="../pages/03-05-quiz.html">3.5 Тест: эволюционное программирование</a></li>
+</ul>
+</details>
+<details class="sidebar-group"><summary class="sidebar-chapter"><span class="sidebar-chapter-num">4.</span> Нейроэволюционные алгоритмы</summary>
+<ul class="sidebar-lessons">
+<li><a href="../pages/04-01-perzeptron.html">4.1 Перцептрон</a></li>
+<li><a href="../pages/04-02-aktivierungsfunktionen.html">4.2 Функции активации</a></li>
+<li><a href="../pages/04-03-multilayer-perceptrons.html">4.3 Multilayer Perceptrons</a></li>
+<li><a href="../pages/04-04-training-von-knn.html">4.4 Обучение КНС</a></li>
+<li><a href="../pages/04-05-neat-grundlagen.html">4.5 NEAT: основы</a></li>
+<li><a href="../pages/04-06-neat-drei-eigenheiten.html">4.6 NEAT: три особенности</a></li>
+<li><a href="../pages/04-07-neat-algorithmus.html">4.7 NEAT: алгоритм</a></li>
+<li><a href="../pages/04-08-quiz.html">4.8 Тест: нейроэволюция</a></li>
+</ul>
+</details>
+<details class="sidebar-group"><summary class="sidebar-chapter"><span class="sidebar-chapter-num">5.</span> Специальные задачи оптимизации</summary>
+<ul class="sidebar-lessons">
+<li><a href="../pages/05-01-randbedingungen.html">5.1 Граничные условия</a></li>
+<li><a href="../pages/05-02-eigenschaften-von-randbedingungen.html">5.2 Свойства граничных условий</a></li>
+<li><a href="../pages/05-03-restriktive-methoden.html">5.3 Ограничительные методы</a></li>
+<li><a href="../pages/05-04-tolerante-methoden.html">5.4 Терпимые методы</a></li>
+<li><a href="../pages/05-05-dekoder-und-straf.html">5.5 Подход декодера и штрафные функции</a></li>
+<li><a href="../pages/05-06-mehrzieloptimierung.html">5.6 Многокритериальная оптимизация</a></li>
+<li><a href="../pages/05-07-pareto-dominanz-und-front.html">5.7 Доминирование Парето и фронт Парето</a></li>
+<li><a href="../pages/05-08-techniken-zur-mehrzieloptimierung.html">5.8 Техники многокритериальной оптимизации</a></li>
+<li><a href="../pages/05-09-hypervolume.html">5.9 Гиперобъём</a></li>
+<li><a href="../pages/05-10-zeitabhaengige-probleme.html">5.10 Задачи оптимизации с зависимостью от времени</a></li>
+<li><a href="../pages/05-11-approximative-bewertung.html">5.11 Приближённая оценка</a></li>
+<li><a href="../pages/05-12-koevolution.html">5.12 Коэволюция и тестовые случаи</a></li>
+<li><a href="../pages/05-13-quiz.html">5.13 Тест: специальные задачи оптимизации</a></li>
+</ul>
+</details>
+<details class="sidebar-group"><summary class="sidebar-chapter"><span class="sidebar-chapter-num">6.</span> Применение</summary>
+<ul class="sidebar-lessons">
+<li><a href="../pages/06-01-check-for-bugs.html">6.1 Проверьте на ошибки!</a></li>
+<li><a href="../pages/06-02-umgang-mit-zufall.html">6.2 Работа со случайностью</a></li>
+<li><a href="../pages/06-03-parameter-und-aenderungen.html">6.3 Параметры и изменения</a></li>
+<li><a href="../pages/06-04-population-und-diversitaet.html">6.4 Популяция и разнообразие</a></li>
+<li><a href="../pages/06-05-problem-spezifisches-wissen.html">6.5 Использование знаний, специфичных для задачи</a></li>
+<li><a href="../pages/06-06-ergebnisse-sichern.html">6.6 Надёжное сохранение результатов</a></li>
+<li><a href="../pages/06-07-statistik-und-dokumentation.html">6.7 Статистика и документация</a></li>
+<li><a href="../pages/06-08-theorie-und-praxis.html">6.8 Теория и практика в исследовании ЭА</a></li>
+<li><a href="../pages/06-09-no-free-lunch.html">6.9 Теорема No-Free-Lunch</a></li>
+<li><a href="../pages/06-10-monte-carlo-simulation.html">6.10 Симуляция Монте-Карло</a></li>
+<li><a href="../pages/06-11-fallstudie-owas.html">6.11 Кейс: классификация поз OWAS</a></li>
+<li><a href="../pages/06-12-fallstudie-pid-regler.html">6.12 Кейс: онлайн-оптимизация ПИД-регулятора</a></li>
+<li><a href="../pages/06-13-quiz.html">6.13 Тест: применение</a></li>
+</ul>
+</details>
+</nav>
+<main class="content" id="inhalt">
+<nav class="breadcrumb" aria-label="Навигационная цепочка"><a href="../index.html">Эволюционные алгоритмы</a> <span aria-hidden="true">›</span> Эволюционное программирование <span aria-hidden="true">›</span> <span aria-current="page">3.4 Применение: конечный автомат интерактивно</span></nav>
+<nav class="lang-switch" aria-label="Язык"><span class="lang-switch-label">Язык</span> <a href="../../de/pages/03-04-anwendung-fsm.html" hreflang="de" title="Deutsch">DE</a> <a href="../../en/pages/03-04-anwendung-fsm.html" hreflang="en" title="English">EN</a> <a href="../../fr/pages/03-04-anwendung-fsm.html" hreflang="fr" title="Français">FR</a> <a href="../../es/pages/03-04-anwendung-fsm.html" hreflang="es" title="Español">ES</a> <a href="../../it/pages/03-04-anwendung-fsm.html" hreflang="it" title="Italiano">IT</a> <a href="../../pt/pages/03-04-anwendung-fsm.html" hreflang="pt" title="Português">PT</a> <span class="lang-current" aria-current="page">RU</span> <a href="../../uk/pages/03-04-anwendung-fsm.html" hreflang="uk" title="Українська">UK</a> <a href="../../ar/pages/03-04-anwendung-fsm.html" hreflang="ar" title="العربية">AR</a> <a class="lang-all" href="../../index.html">Все языки</a></nav>
+<article>
+<h1>3.4 Применение: конечный автомат интерактивно</h1>
+<p>Проверьте своё понимание: интерактивно выполните конечный автомат, описанный на предыдущей странице. Введите последовательность из <code>0</code> и <code>1</code> и посмотрите, в каком состоянии автомат завершит — и принимается ли ввод.</p>
+<p>Автомат: q₁ (начальное) —<code>1</code>→ q₂ —<code>0</code>→ q₃ (конечное состояние); в q₁ при <code>0</code> петля, в q₂ при <code>1</code> петля, в q₃ при <code>0</code> или <code>1</code> возврат в q₂.</p>
+<div class="runnable" data-lang="js"><p class="runnable-hint">Отредактируйте и запустите код (выполняется локально в браузере; без JavaScript код остаётся видимым как текст):</p><textarea class="runnable-input" spellcheck="false" rows="12">// Конечный автомат: delta[состояние][символ]
+const delta = {
+  q1: { "0": "q1", "1": "q2" },
+  q2: { "0": "q3", "1": "q2" },
+  q3: { "0": "q2", "1": "q2" }
+};
+const endzustaende = ["q3"];
+
+function pruefe(eingabe) {
+  let z = "q1";
+  for (const symbol of eingabe) {
+    if (!delta[z][symbol]) { console.log("Недопустимый символ: " + symbol); return; }
+    z = delta[z][symbol];
+    console.log("  ...после '" + symbol + "' я нахожусь в " + z);
+  }
+  const akzeptiert = endzustaende.includes(z);
+  console.log("Ввод '" + eingabe + "' завершается в " + z + " → " + (akzeptiert ? "ПРИНЯТО" : "отклонено"));
+}
+
+pruefe("10");     // завершается в q3 (конечное состояние)
+pruefe("101");    // завершается в q2
+pruefe("1101");   // собственный тест — что вы наблюдаете?</textarea><p><button type="button" class="runnable-run">Запустить</button></p><pre class="runnable-output" aria-live="polite"></pre></div>
+<aside class="note"><p class="note-title">Связь с эволюционным программированием</p><p>В эволюционном программировании именно такой автомат (ДКА) часто кодируется как <strong>геном</strong>: мутация и скрещивание (рекомбинация) изменяют функции переходов, а приспособленность (fitness) оценивает, принимает ли автомат заданное множество вводов.</p></aside>
+<div class="done-box" data-done-toggle hidden><button type="button" class="done-toggle" data-done aria-pressed="false"><span class="done-check" aria-hidden="true">✓</span><span data-done-label></span></button></div>
+</article>
+<nav class="pager" aria-label="Назад/вперёд"><a class="pager-prev" href="03-03-arten-und-anwendung.html">← 3.3 Виды конечных автоматов</a><a class="pager-next" href="03-05-quiz.html">3.5 Тест: эволюционное программирование →</a></nav>
+<footer class="page-footer">
+<p>Эволюционные алгоритмы · Летний семестр 2027 · Prof. Dr.-Ing. Christian Lins</p>
+</footer>
+</main>
+<aside class="progress-rail" aria-label="Прогресс обучения">
+<div class="progress-rail-inner">
+<p class="progress-rail-title">Прогресс обучения</p>
+<div class="progress-bar" role="img" aria-label="Прогресс обучения"><span class="progress-bar-fill" data-progress-bar></span></div>
+<p class="progress-rail-count" data-progress>– из – выполненных тем</p>
+</div>
+</aside>
+</div>
+</body>
+</html>

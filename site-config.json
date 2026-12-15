@@ -4,12 +4,24 @@
     "title": {
       "de": "Evolutionäre Algorithmen",
       "en": "Evolutionary Algorithms",
-      "fr": "Algorithmes évolutionnaires"
+      "fr": "Algorithmes évolutionnaires",
+      "es": "Algoritmos evolutivos",
+      "it": "Algoritmi evolutivi",
+      "pt": "Algoritmos evolutivos",
+      "ru": "Эволюционные алгоритмы",
+      "uk": "Еволюційні алгоритми",
+      "ar": "الخوارزميات التطورية"
     },
     "semester": {
       "de": "SoSe 2027",
       "en": "Summer Semester 2027",
-      "fr": "Semestre d'été 2027"
+      "fr": "Semestre d'été 2027",
+      "es": "Semestre de verano 2027",
+      "it": "Semestre estivo 2027",
+      "pt": "Semestre de verão 2027",
+      "ru": "Летний семестр 2027",
+      "uk": "Літній семестр 2027",
+      "ar": "فصل الصيف 2027"
     }
   },
   "default_language": "de",
@@ -20,8 +32,10 @@
     "es",
     "it",
     "pt",
-    "nl",
     "ru",
+    "uk",
+    "ar",
+    "nl",
     "zh",
     "ja",
     "ko",

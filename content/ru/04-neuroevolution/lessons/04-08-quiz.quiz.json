@@ -1,0 +1,69 @@
+{
+  "lesson": "04-08-quiz",
+  "machine_translated": true,
+  "items": [
+    {
+      "type": "single-choice",
+      "question": "Что вычисляет перцептрон перед функцией активации?",
+      "options": [
+        "Взвешенную сумму z = wᵀ · x",
+        "Среднее значение входов",
+        "Максимальный вход",
+        "Число связей"
+      ],
+      "correct": 0,
+      "explanation": "z = Σ w_i · x_i = wᵀ · x; затем вычисляется h = f(z).",
+      "source": "materials/04_Skript/EvolAlgo/06_neuro.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "Какая функция активации лучше подходит для глубоких ИСНС?",
+      "options": [
+        "Сигмоида",
+        "Гиперболический тангенс",
+        "ReLU",
+        "Ступенчатая функция"
+      ],
+      "correct": 2,
+      "explanation": "С работ Glorot и др. (2011) ReLU считается более подходящей для глубоких ИСНС.",
+      "source": "materials/04_Skript/EvolAlgo/06_neuro.tex"
+    },
+    {
+      "type": "multiple-choice",
+      "question": "Какие особенности относятся к NEAT?",
+      "options": [
+        "Минимальная стартовая топология с усложнением",
+        "Глобальные Innovation Numbers",
+        "Виды с внутренним отбором",
+        "Фиксированная, никогда не мутирующая топология"
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "NEAT эволюционирует именно топологию; фиксированные сети — это противоположность.",
+      "source": "materials/04_Skript/EvolAlgo/06_neuro.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "Почему приспособленность (fitness) особи NEAT из-за мутации сначала может снижаться?",
+      "options": [
+        "Мутация всегда ухудшает веса",
+        "Новая топология ещё не обучена под веса",
+        "Виды наказывают мутации",
+        "Innovation Numbers ограничивают приспособленность"
+      ],
+      "correct": 1,
+      "explanation": "После новых нейронов/связей веса нужно сначала заново подстроить; концепция видов временно защищает мутировавшие особи.",
+      "source": "materials/04_Skript/EvolAlgo/06_neuro.tex"
+    },
+    {
+      "type": "text",
+      "question": "Как называются сети/алгоритмы, у которых эволюционируют как топология, так и веса? (акроним)",
+      "answer_pattern": "^TWEANNs?$",
+      "explanation": "TWEANN = Topology and Weight Evolving Artificial Neural Networks.",
+      "source": "materials/04_Skript/EvolAlgo/06_neuro.tex"
+    }
+  ]
+}

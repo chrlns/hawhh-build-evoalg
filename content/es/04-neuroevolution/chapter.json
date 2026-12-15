@@ -1,0 +1,41 @@
+{
+  "id": "04-neuroevolution",
+  "title": "Algoritmos neuroevolutivos",
+  "description": "Redes neuronales artificiales que evolucionan: fundamentos de las ARN y el algoritmo NEAT para topología y pesos.",
+  "source": "materials/04_Skript/EvolAlgo/06_neuro.tex",
+  "machine_translated": true,
+  "lessons": [
+    {
+      "slug": "04-01-perzeptron",
+      "title": "El perceptrón"
+    },
+    {
+      "slug": "04-02-aktivierungsfunktionen",
+      "title": "Funciones de activación"
+    },
+    {
+      "slug": "04-03-multilayer-perceptrons",
+      "title": "Multilayer Perceptrons"
+    },
+    {
+      "slug": "04-04-training-von-knn",
+      "title": "Entrenamiento de ARN"
+    },
+    {
+      "slug": "04-05-neat-grundlagen",
+      "title": "NEAT: fundamentos"
+    },
+    {
+      "slug": "04-06-neat-drei-eigenheiten",
+      "title": "NEAT: tres peculiaridades"
+    },
+    {
+      "slug": "04-07-neat-algorithmus",
+      "title": "NEAT: el algoritmo"
+    },
+    {
+      "slug": "04-08-quiz",
+      "title": "Cuestionario: Neuroevolución"
+    }
+  ]
+}

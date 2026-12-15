@@ -1,0 +1,5 @@
+Como primera aproximación a los algoritmos evolutivos a menudo sirve el **algoritmo del montañista** (*hill climbing algorithm*). Hill Climbing es una familia de algoritmos de optimización simples pero a menudo efectivos.
+
+Supongamos que queremos alcanzar el punto más alto de un paisaje, p. ej. de una cordillera, y que por la densa niebla no podemos abarcarlo todo con la vista. Una primera estrategia: dar un paso en la dirección con la mayor pendiente. Después del paso (o de varios pasos) comprobamos si seguimos yendo en la dirección de mayor pendiente. Solo consideramos lo que está justo debajo de nuestros pies — seguimos una **estrategia de búsqueda local**.
+
+Si no hubiera niebla, probablemente sería más sensato mirar alrededor con calma y continuar nuestro camino en dirección a la elevación presumiblemente más alta. Una **estrategia de búsqueda global** así a menudo no es práctica de realizar — en nuestro ejemplo avanzamos entre la niebla y no vemos las cumbres.

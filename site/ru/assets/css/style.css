@@ -1,0 +1,342 @@
+/* Evolutionäre Algorithmen — statische Lernplattform, keine externen Ressourcen */
+
+:root {
+  color-scheme: light;
+  --accent: #2a6e46;
+  --accent-dark: #1e5233;
+  --bg: #ffffff;
+  --bg-soft: #f4f6f5;
+  --text: #222;
+  --muted: #5a6560;
+  --border: #d7ded9;
+  --code-bg: #f0f2f1;
+  --on-accent: #ffffff;
+  --card-bg: #ffffff;
+  --hover-bg: #e8ece9;
+  --hover-soft: #eef5f0;
+  --danger: #b3261e;
+}
+
+/* Dark Mode: explizite Wahl via [data-theme] (Umschalter) oder System-Präferenz.
+   Hinweis: Die beiden Dark-Blöcke müssen identisch bleiben. */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --accent: #4c9a6e;
+  --accent-dark: #8fd0a9;
+  --bg: #151b17;
+  --bg-soft: #1b231e;
+  --text: #e4eae6;
+  --muted: #9db0a5;
+  --border: #324038;
+  --code-bg: #212b25;
+  --on-accent: #0e1a12;
+  --card-bg: #202a24;
+  --hover-bg: #27332c;
+  --hover-soft: #243129;
+  --danger: #ef9a92;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --accent: #4c9a6e;
+    --accent-dark: #8fd0a9;
+    --bg: #151b17;
+    --bg-soft: #1b231e;
+    --text: #e4eae6;
+    --muted: #9db0a5;
+    --border: #324038;
+    --code-bg: #212b25;
+    --on-accent: #0e1a12;
+    --card-bg: #202a24;
+    --hover-bg: #27332c;
+    --hover-soft: #243129;
+    --danger: #ef9a92;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.6;
+}
+
+.skip-link {
+  position: absolute; left: -9999px; top: 0;
+  background: var(--accent); color: var(--on-accent); padding: .5rem 1rem; z-index: 100;
+}
+.skip-link:focus { left: 0; }
+
+.layout { display: flex; align-items: flex-start; min-height: 100vh; }
+
+/* Sidebar */
+.sidebar {
+  width: 18rem; flex-shrink: 0;
+  background: var(--bg-soft);
+  border-right: 1px solid var(--border);
+  padding: 1.25rem 1rem;
+}
+.sidebar-module { font-weight: 700; margin: 0 0 .25rem; }
+.sidebar-module a { color: var(--accent-dark); text-decoration: none; }
+.sidebar-semester { font-weight: 400; color: var(--muted); font-size: .9rem; }
+.progress-indicator {
+  font-size: .85rem; color: var(--muted);
+  background: var(--card-bg); border: 1px solid var(--border); border-radius: .5rem;
+  padding: .4rem .6rem;
+}
+/* Einklappbare Kapitel (<details>) — ohne JS bedienbar */
+.sidebar-group { margin: .35rem 0; }
+.sidebar-chapter {
+  cursor: pointer; font-weight: 700; font-size: .95rem; color: var(--text);
+  padding: .3rem .35rem; border-radius: .35rem;
+}
+.sidebar-chapter:hover { background: var(--hover-bg); }
+.sidebar-chapter-num { color: var(--muted); font-weight: 600; }
+.sidebar-lessons { list-style: none; margin: .15rem 0 .5rem; padding-left: .35rem; }
+.sidebar-lessons li { margin: .15rem 0; }
+.sidebar-lessons a {
+  display: block; padding: .2rem .4rem; border-radius: .35rem;
+  color: var(--muted); text-decoration: none; font-size: .9rem;
+}
+.sidebar-lessons a:hover { background: var(--hover-bg); color: var(--text); }
+.sidebar-lessons .active a { background: var(--accent); color: var(--on-accent); font-weight: 600; }
+
+/* Sprachumschalter */
+.lang-switch {
+  display: flex; align-items: center; gap: .35rem; flex-wrap: wrap;
+  margin: 0 0 1.25rem; font-size: .82rem;
+}
+.lang-switch-label { color: var(--muted); margin-right: .15rem; }
+.lang-switch a, .lang-current {
+  padding: .12rem .5rem; border: 1px solid var(--border); border-radius: .4rem;
+  text-decoration: none; color: var(--accent-dark); background: var(--card-bg); font-weight: 600;
+}
+.lang-switch a:hover { border-color: var(--accent); background: var(--hover-soft); }
+.lang-current { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.lang-all { margin-left: auto; }
+
+/* Theme-Auswahl (Auto/Dunkel/Hell); ohne JS ausgeblendet,
+   dann greift allein die System-Präferenz (prefers-color-scheme). Standard: Auto. */
+[data-theme-switch] { display: none; }
+.js [data-theme-switch] {
+  display: flex; margin: .6rem 0 .25rem;
+  border: 1px solid var(--border); border-radius: .5rem;
+  background: var(--card-bg); overflow: hidden;
+}
+.js [data-theme-switch] button {
+  background: none; border: none; border-radius: 0;
+  color: var(--muted); font-size: .78rem; padding: .28rem .55rem; cursor: pointer;
+}
+.js [data-theme-switch] button:hover { background: var(--hover-soft); color: var(--text); }
+.js [data-theme-switch] button[aria-pressed="true"] {
+  background: var(--accent); color: var(--on-accent); font-weight: 600;
+}
+/* Klein und unauffällig in der Ecke: fixe Position oben rechts, alle Seiten
+   (Lektions-, Kurs- und Präambel-Seiten haben genau eine Instanz) */
+.js .theme-switch-corner {
+  position: fixed; top: .5rem; right: .5rem; z-index: 51; margin: 0;
+}
+
+/* Erledigt-Markierung pro Lektion (expliziter Umschalter am Seitenende;
+   ohne JS ausgeblendet, da die Markierung sonst nicht gespeichert würde) */
+.done-box { margin: 2.25rem 0 0; text-align: end; }
+.done-toggle {
+  display: inline-flex; align-items: center; gap: .55rem;
+  background: var(--card-bg); color: var(--text);
+  border: 1px solid var(--border); border-radius: .5rem;
+  padding: .5rem .9rem; font-size: .92rem; cursor: pointer;
+}
+.done-toggle:hover { background: var(--hover-bg); border-color: var(--accent); }
+.done-check {
+  width: 1.15em; height: 1.15em; flex: 0 0 auto;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 2px solid var(--border); border-radius: .3rem;
+  font-size: .85em; line-height: 1; color: transparent; background: var(--bg);
+}
+.done-toggle[aria-pressed="true"] { border-color: var(--accent); }
+.done-toggle[aria-pressed="true"] .done-check {
+  background: var(--accent); border-color: var(--accent); color: var(--on-accent);
+}
+
+/* Fortschritts-Rail (rechte Whitespace, nur Desktop) */
+.progress-rail { display: none; }
+.progress-bar {
+  height: .55rem; background: var(--border); border-radius: 1rem;
+  overflow: hidden; margin: .5rem 0;
+}
+.progress-bar-fill {
+  display: block; height: 100%; width: 0;
+  background: var(--accent); border-radius: 1rem; transition: width .3s ease;
+}
+.progress-rail-title { font-weight: 700; color: var(--accent-dark); margin: 0; font-size: .9rem; }
+.progress-rail-count { font-size: .82rem; color: var(--muted); margin: 0; }
+
+/* Hauptbereich */
+.content { flex: 1; min-width: 0; padding: 1.5rem 2rem 3rem; max-width: 60rem; }
+
+.breadcrumb { font-size: .85rem; color: var(--muted); margin-bottom: 1rem; }
+.breadcrumb a { color: var(--accent-dark); text-decoration: none; }
+
+h1 { font-size: 1.7rem; line-height: 1.3; margin-top: 0; color: var(--accent-dark); }
+h2 { font-size: 1.25rem; margin-top: 2rem; border-bottom: 2px solid var(--border); padding-bottom: .25rem; }
+h3 { font-size: 1.05rem; margin-top: 1.5rem; }
+
+.lead { font-size: 1.05rem; color: var(--muted); }
+
+a { color: var(--accent-dark); }
+
+pre {
+  background: var(--code-bg); border: 1px solid var(--border); border-radius: .5rem;
+  padding: .75rem 1rem; overflow-x: auto; font-size: .9rem;
+}
+code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; background: var(--code-bg); padding: .1rem .3rem; border-radius: .25rem; }
+pre code { background: none; padding: 0; }
+
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+th, td { border: 1px solid var(--border); padding: .4rem .6rem; text-align: left; }
+th { background: var(--bg-soft); }
+
+img { max-width: 100%; height: auto; border-radius: .5rem; }
+
+.note {
+  background: var(--hover-soft); border-left: 4px solid var(--accent);
+  border-radius: 0 .5rem .5rem 0; padding: .5rem 1rem; margin: 1.25rem 0;
+}
+.note-title { font-weight: 700; margin: .25rem 0; color: var(--accent-dark); }
+
+/* Quiz */
+.quiz { margin-top: 2.5rem; }
+.quiz-list { padding-left: 1.25rem; }
+.quiz-item { margin-bottom: 1.5rem; }
+.quiz-question { font-weight: 600; }
+.quiz-options { list-style: none; padding-left: 0; }
+.quiz-options li { margin: .2rem 0; }
+.quiz-options label { cursor: pointer; }
+.quiz-item.correct .quiz-question::after { content: " ✓"; color: var(--accent); }
+.quiz-item.incorrect .quiz-question::after { content: " ✗"; color: var(--danger); }
+.quiz-correct { color: var(--accent-dark); }
+.quiz-score { font-weight: 700; margin-bottom: 1rem; }
+.quiz-noscript { color: var(--muted); font-size: .9rem; }
+
+/* Code-Runner */
+.runnable { margin: 1.5rem 0; }
+.runnable-hint { font-size: .85rem; color: var(--muted); margin-bottom: .35rem; }
+.runnable-input {
+  width: 100%; font-family: ui-monospace, Consolas, monospace; font-size: .9rem;
+  border: 1px solid var(--border); border-radius: .5rem; padding: .6rem; background: var(--code-bg);
+}
+button {
+  background: var(--accent); color: var(--on-accent); border: none; border-radius: .5rem;
+  padding: .45rem 1rem; font-size: .95rem; cursor: pointer;
+}
+button:hover { background: var(--accent-dark); }
+.runnable-output { min-height: 2rem; }
+
+/* Pager */
+.pager {
+  display: flex; justify-content: space-between; gap: 1rem;
+  margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--border);
+}
+.pager a { text-decoration: none; font-size: .95rem; }
+.pager-next { margin-left: auto; text-align: right; }
+
+.page-footer { margin-top: 2rem; font-size: .8rem; color: var(--muted); }
+
+/* Index */
+.chapter-card {
+  border: 1px solid var(--border); border-radius: .75rem;
+  padding: 1rem 1.25rem; margin: 1rem 0; background: var(--bg-soft);
+}
+.chapter-card h2 { margin-top: 0; border: none; }
+.chapter-card ul { margin: .5rem 0 0; padding-left: 1.25rem; }
+.chapter-card li { margin: .2rem 0; }
+
+/* Präambel-Startseite (neutral, zentriert) */
+.preamble-body { background: var(--bg-soft); }
+.preamble { max-width: 46rem; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+.preamble-kicker {
+  color: var(--muted); text-transform: uppercase; letter-spacing: .06em;
+  font-size: .8rem; margin: 0 0 .25rem;
+}
+.preamble h1 { font-size: 2.1rem; margin: 0 0 1rem; }
+.lang-grid { margin: 2rem 0; }
+.lang-grid-title { font-weight: 700; color: var(--accent-dark); margin: 0 0 .6rem; }
+.lang-grid-list {
+  list-style: none; padding: 0; margin: 0;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: .75rem;
+}
+.lang-card {
+  display: flex; flex-direction: column; gap: .15rem;
+  padding: .75rem 1rem; background: var(--card-bg); border: 1px solid var(--border);
+  border-radius: .6rem; text-decoration: none; color: var(--text);
+}
+.lang-card:hover { border-color: var(--accent); background: var(--hover-soft); }
+.lang-card-name { font-weight: 700; color: var(--accent-dark); }
+.lang-card-code { font-size: .78rem; color: var(--muted); letter-spacing: .05em; }
+.lang-badge {
+  align-self: flex-start; margin-top: .25rem;
+  font-size: .68rem; color: var(--muted); background: var(--bg-soft);
+  border: 1px solid var(--border); border-radius: .3rem; padding: .05rem .4rem;
+}
+.preamble-note { margin-top: 2.25rem; }
+
+/* Desktop: Fortschritts-Rail in der rechten Whitespace */
+@media (min-width: 64rem) {
+  .progress-rail {
+    display: block; flex: 0 0 15rem; margin-left: auto;
+    position: sticky; top: 0; align-self: flex-start;
+    max-height: 100vh; overflow-y: auto; padding: 3rem 1.25rem 1.5rem;
+  }
+  .progress-rail-inner {
+    background: var(--bg-soft); border: 1px solid var(--border);
+    border-radius: .75rem; padding: 1rem;
+  }
+  /* Fortschritt steht dann im Rail — Sidebar-Indikator ausblenden */
+  .sidebar .progress-indicator { display: none; }
+}
+
+/* Mobil */
+.nav-toggle {
+  display: none; position: fixed; top: .5rem; left: .5rem; z-index: 50;
+  padding: .3rem .7rem; font-size: 1.1rem;
+}
+@media (max-width: 55rem) {
+  .nav-toggle { display: block; }
+  .layout { flex-direction: column; }
+  .sidebar {
+    width: 100%; display: none; border-right: none; border-bottom: 1px solid var(--border);
+  }
+  .sidebar.open { display: block; }
+  .content { padding: 3rem 1rem 2rem; }
+  .lang-switch { margin-bottom: 1rem; }
+}
+/* ---------------------------------------------------------------------------
+   RTL (Arabisch): physikalische Eigenschaften spiegeln. Code-, Pseudocode-
+   und Runner-Blöcke bleiben LTR (lateinische Bezeichner). Grundlegende
+   Textausrichtung übernimmt dir="rtl" am <html>-Tag.
+   Hinweis: Das Layout der arabischen Fassung benötigt noch einen visuellen Review.
+--------------------------------------------------------------------------- */
+[dir="rtl"] .skip-link { left: auto; right: -9999px; }
+[dir="rtl"] .skip-link:focus { left: auto; right: 0; }
+[dir="rtl"] .sidebar { border-right: none; border-left: 1px solid var(--border); }
+[dir="rtl"] .sidebar-lessons { padding-left: 0; padding-right: .35rem; }
+[dir="rtl"] .lang-switch-label { margin-right: 0; margin-left: .15rem; }
+[dir="rtl"] .lang-all { margin-left: 0; margin-right: auto; }
+[dir="rtl"] .theme-switch-corner { right: auto; left: .5rem; }
+[dir="rtl"] .nav-toggle { left: auto; right: .5rem; }
+[dir="rtl"] .note {
+  border-left: none; border-right: 4px solid var(--accent);
+  border-radius: .5rem 0 0 .5rem;
+}
+[dir="rtl"] .quiz-list { padding-left: 0; padding-right: 1.25rem; }
+[dir="rtl"] th, [dir="rtl"] td { text-align: right; }
+[dir="rtl"] .pager-next { margin-left: 0; margin-right: auto; text-align: left; }
+[dir="rtl"] .chapter-card ul { padding-left: 0; padding-right: 1.25rem; }
+[dir="rtl"] pre, [dir="rtl"] .runnable-input { direction: ltr; text-align: left; }
+[dir="rtl"] code { direction: ltr; unicode-bidi: embed; }
+[dir="rtl"] .progress-rail { margin-left: 0; margin-right: auto; }

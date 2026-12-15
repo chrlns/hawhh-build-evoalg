@@ -167,6 +167,240 @@ UI_STRINGS = {
         "theme_dark": "Sombre",
         "theme_light": "Clair",
     },
+    "ru": {
+        "note_default_title": "Примечание",
+        "runnable_hint": "Отредактируйте и запустите код (выполняется локально в браузере; без JavaScript код остаётся видимым как текст):",
+        "runnable_run": "Запустить",
+        "quiz_heading": "Проверьте свои знания",
+        "quiz_check": "Проверить",
+        "quiz_solution": "Решение и объяснение",
+        "quiz_correct": "Правильно:",
+        "quiz_your_answer": "Ваш ответ:",
+        "quiz_noscript": "JavaScript отключён: решения доступны ниже. Прогресс и мгновенная обратная связь без JavaScript не сохраняются.",
+        "skip_to_content": "Перейти к содержимому",
+        "nav_toggle": "Показать/скрыть навигацию",
+        "nav_label": "Навигация по главам",
+        "breadcrumb_label": "Навигационная цепочка",
+        "pager_label": "Назад/вперёд",
+        "progress_title": "Прогресс обучения",
+        "progress_label": "Прогресс обучения",
+        "progress_placeholder": "– из – выполненных тем",
+        "progress_done": "{visited} из {total} тем выполнено",
+        "done_mark": "Отметить как выполненное",
+        "done_unmark": "Выполнено — нажмите, чтобы сбросить",
+        "quiz_score": "Промежуточный результат: {correct} из {total} вопросов отвечено верно.",
+        "runnable_error": "Ошибка: ",
+        "runnable_no_output": "(нет вывода)",
+        "footer_text": "{module} · {semester} · {author}",
+        "lang_label": "Язык",
+        "lang_all": "Все языки",
+        "course_home": "Обзор курса",
+        "machine_translated_badge": "машинный перевод",
+        "original_badge": "оригинальная версия",
+        "creation_notice_title": "Примечание о создании",
+        "creation_notice_body": "Эта учебная платформа создана с помощью локально запущенной языковой модели и может содержать ошибки. Пожалуйста, критически относитесь к информации и обсуждайте её с преподавателем.",
+        "mt_notice_title": "Машинный перевод",
+        "mt_notice_body": "Эта языковая версия переведена автоматически и может содержать языковые ошибки. Пожалуйста, критически относитесь к информации и отправляйте замечания преподавателю.",
+        "theme_label": "Оформление",
+        "theme_auto": "Авто",
+        "theme_dark": "Тёмная",
+        "theme_light": "Светлая",
+    },
+    "uk": {
+        "note_default_title": "Примітка",
+        "runnable_hint": "Відредагуйте та запустіть код (виконується локально у браузері; без JavaScript код залишається видимим як текст):",
+        "runnable_run": "Запустити",
+        "quiz_heading": "Перевірте свої знання",
+        "quiz_check": "Перевірити",
+        "quiz_solution": "Розв'язання та пояснення",
+        "quiz_correct": "Правильно:",
+        "quiz_your_answer": "Ваша відповідь:",
+        "quiz_noscript": "JavaScript вимкнено: розв'язання доступні нижче. Прогрес та миттєвий зворотний зв'язок без JavaScript не зберігаються.",
+        "skip_to_content": "Перейти до вмісту",
+        "nav_toggle": "Показати/сховати навігацію",
+        "nav_label": "Навігація розділами",
+        "breadcrumb_label": "Навігаційний ланцюжок",
+        "pager_label": "Назад/далі",
+        "progress_title": "Прогрес навчання",
+        "progress_label": "Прогрес навчання",
+        "progress_placeholder": "– з – виконаних тем",
+        "progress_done": "{visited} з {total} тем виконано",
+        "done_mark": "Позначити як виконане",
+        "done_unmark": "Виконано — натисніть, щоб скинути",
+        "quiz_score": "Проміжний результат: {correct} з {total} питань відповіено правильно.",
+        "runnable_error": "Помилка: ",
+        "runnable_no_output": "(немає виводу)",
+        "footer_text": "{module} · {semester} · {author}",
+        "lang_label": "Мова",
+        "lang_all": "Усі мови",
+        "course_home": "Огляд курсу",
+        "machine_translated_badge": "машинний переклад",
+        "original_badge": "оригінальна версія",
+        "creation_notice_title": "Примітка про створення",
+        "creation_notice_body": "Ця навчальна платформа створена за допомогою локально запущеної мовної моделі та може містити помилки. Будь ласка, критично ставтеся до інформації та обговорюйте її з викладачем.",
+        "mt_notice_title": "Машинний переклад",
+        "mt_notice_body": "Ця мовна версія перекладена автоматично та може містити мовні помилки. Будь ласка, критично ставтеся до інформації та надсилайте зауваження викладачу.",
+        "theme_label": "Оформлення",
+        "theme_auto": "Авто",
+        "theme_dark": "Темна",
+        "theme_light": "Світла",
+    },
+    "es": {
+        "note_default_title": "Nota",
+        "runnable_hint": "Edita y ejecuta el código (se ejecuta localmente en el navegador; sin JavaScript el código permanece visible como texto):",
+        "runnable_run": "Ejecutar",
+        "quiz_heading": "Comprueba lo que has aprendido",
+        "quiz_check": "Comprobar",
+        "quiz_solution": "Solución y explicación",
+        "quiz_correct": "Correcto:",
+        "quiz_your_answer": "Tu respuesta:",
+        "quiz_noscript": "JavaScript está desactivado: las soluciones se muestran abajo. El progreso y la respuesta inmediata no se guardan sin JavaScript.",
+        "skip_to_content": "Ir al contenido",
+        "nav_toggle": "Mostrar/ocultar navegación",
+        "nav_label": "Navegación por capítulos",
+        "breadcrumb_label": "Ruta de navegación",
+        "pager_label": "Anterior/siguiente",
+        "progress_title": "Progreso de aprendizaje",
+        "progress_label": "Progreso de aprendizaje",
+        "progress_placeholder": "– de – lecciones completadas",
+        "progress_done": "{visited} de {total} lecciones completadas",
+        "done_mark": "Marcar como completada",
+        "done_unmark": "Completada — haz clic para reiniciar",
+        "quiz_score": "Parcial: {correct} de {total} preguntas respondidas correctamente.",
+        "runnable_error": "Error: ",
+        "runnable_no_output": "(sin salida)",
+        "footer_text": "{module} · {semester} · {author}",
+        "lang_label": "Idioma",
+        "lang_all": "Todos los idiomas",
+        "course_home": "Visión general del curso",
+        "machine_translated_badge": "traducido automáticamente",
+        "original_badge": "versión original",
+        "creation_notice_title": "Nota sobre la creación",
+        "creation_notice_body": "Esta plataforma de aprendizaje se creó con la ayuda de un modelo de lenguaje que se ejecuta localmente y puede contener errores. Cuestiona la información de forma crítica y consúltala con tu profesor.",
+        "mt_notice_title": "Traducción automática",
+        "mt_notice_body": "Esta versión fue traducida automáticamente y puede contener errores lingüísticos. Cuestiona la información de forma crítica y envía tus observaciones al profesor.",
+        "theme_label": "Apariencia",
+        "theme_auto": "Auto",
+        "theme_dark": "Oscuro",
+        "theme_light": "Claro",
+    },
+    "it": {
+        "note_default_title": "Nota",
+        "runnable_hint": "Modifica ed esegui il codice (viene eseguito localmente nel browser; senza JavaScript il codice resta visibile come testo):",
+        "runnable_run": "Esegui",
+        "quiz_heading": "Verifica le tue conoscenze",
+        "quiz_check": "Verifica",
+        "quiz_solution": "Soluzione e spiegazione",
+        "quiz_correct": "Corretto:",
+        "quiz_your_answer": "La tua risposta:",
+        "quiz_noscript": "JavaScript è disattivato: le soluzioni sono visibili sotto. I progressi e il feedback immediato non vengono salvati senza JavaScript.",
+        "skip_to_content": "Vai al contenuto",
+        "nav_toggle": "Mostra/nascondi navigazione",
+        "nav_label": "Navigazione capitoli",
+        "breadcrumb_label": "Percorso di navigazione",
+        "pager_label": "Indietro/avanti",
+        "progress_title": "Progresso di apprendimento",
+        "progress_label": "Progresso di apprendimento",
+        "progress_placeholder": "– di – lezioni completate",
+        "progress_done": "{visited} di {total} lezioni completate",
+        "done_mark": "Segna come completata",
+        "done_unmark": "Completata — clicca per azzerare",
+        "quiz_score": "Risultato parziale: {correct} di {total} domande risposte correttamente.",
+        "runnable_error": "Errore: ",
+        "runnable_no_output": "(nessun output)",
+        "footer_text": "{module} · {semester} · {author}",
+        "lang_label": "Lingua",
+        "lang_all": "Tutte le lingue",
+        "course_home": "Panoramica del corso",
+        "machine_translated_badge": "tradotto automaticamente",
+        "original_badge": "versione originale",
+        "creation_notice_title": "Nota sulla creazione",
+        "creation_notice_body": "Questa piattaforma didattica è stata creata con l'aiuto di un modello linguistico in esecuzione localmente e può contenere errori. Verifica le informazioni in modo critico e discutile con il docente.",
+        "mt_notice_title": "Traduzione automatica",
+        "mt_notice_body": "Questa versione è stata tradotta automaticamente e può contenere errori linguistici. Verifica le informazioni in modo critico e invia i tuoi suggerimenti al docente.",
+        "theme_label": "Aspetto",
+        "theme_auto": "Auto",
+        "theme_dark": "Scuro",
+        "theme_light": "Chiaro",
+    },
+    "pt": {
+        "note_default_title": "Nota",
+        "runnable_hint": "Edite e execute o código (executa localmente no navegador; sem JavaScript o código permanece visível como texto):",
+        "runnable_run": "Executar",
+        "quiz_heading": "Verifique o que você aprendeu",
+        "quiz_check": "Verificar",
+        "quiz_solution": "Solução e explicação",
+        "quiz_correct": "Correto:",
+        "quiz_your_answer": "Sua resposta:",
+        "quiz_noscript": "O JavaScript está desativado: as soluções estão visíveis abaixo. O progresso e o retorno imediato não são salvos sem JavaScript.",
+        "skip_to_content": "Ir para o conteúdo",
+        "nav_toggle": "Mostrar/ocultar navegação",
+        "nav_label": "Navegação por capítulos",
+        "breadcrumb_label": "Trilha de navegação",
+        "pager_label": "Anterior/próximo",
+        "progress_title": "Progresso de aprendizado",
+        "progress_label": "Progresso de aprendizado",
+        "progress_placeholder": "– de – lições concluídas",
+        "progress_done": "{visited} de {total} lições concluídas",
+        "done_mark": "Marcar como concluída",
+        "done_unmark": "Concluída — clique para redefinir",
+        "quiz_score": "Parcial: {correct} de {total} perguntas respondidas corretamente.",
+        "runnable_error": "Erro: ",
+        "runnable_no_output": "(sem saída)",
+        "footer_text": "{module} · {semester} · {author}",
+        "lang_label": "Idioma",
+        "lang_all": "Todos os idiomas",
+        "course_home": "Visão geral do curso",
+        "machine_translated_badge": "traduzido automaticamente",
+        "original_badge": "versão original",
+        "creation_notice_title": "Nota sobre a criação",
+        "creation_notice_body": "Esta plataforma de aprendizagem foi criada com a ajuda de um modelo de linguagem executado localmente e pode conter erros. Questione as informações criticamente e converse com o professor.",
+        "mt_notice_title": "Tradução automática",
+        "mt_notice_body": "Esta versão foi traduzida automaticamente e pode conter erros linguísticos. Questione as informações criticamente e envie suas sugestões ao professor.",
+        "theme_label": "Aparência",
+        "theme_auto": "Auto",
+        "theme_dark": "Escuro",
+        "theme_light": "Claro",
+    },
+    "ar": {
+        "note_default_title": "ملاحظة",
+        "runnable_hint": "عدّل الكود وشغّله (يعمل محليًا في المتصفح؛ بدون جافاسكربت يبقى الكود مرئيًا كنص):",
+        "runnable_run": "تشغيل",
+        "quiz_heading": "تحقق من فهمك",
+        "quiz_check": "تحقّق",
+        "quiz_solution": "الحل والشرح",
+        "quiz_correct": "صحيح:",
+        "quiz_your_answer": "إجابتك:",
+        "quiz_noscript": "جافاسكربت معطّلة: الحلول معروضة أدناه. لا يُحفظ التقدم والتغذية الراجعة الفورية بدون جافاسكربت.",
+        "skip_to_content": "الانتقال إلى المحتوى",
+        "nav_toggle": "إظهار/إخفاء التنقل",
+        "nav_label": "التنقل بين الفصول",
+        "breadcrumb_label": "مسار التنقل",
+        "pager_label": "السابق/التالي",
+        "progress_title": "تقدم التعلم",
+        "progress_label": "تقدم التعلم",
+        "progress_placeholder": "– من – دروس مكتملة",
+        "progress_done": "{visited} من {total} دروس مكتملة",
+        "done_mark": "وضع علامة كمكتمل",
+        "done_unmark": "مكتمل — انقر للتراجع",
+        "quiz_score": "نتيجة أولية: {correct} من {total} أسئلة أُجيب عنها بشكل صحيح.",
+        "runnable_error": "خطأ: ",
+        "runnable_no_output": "(لا توجد مخرجات)",
+        "footer_text": "{module} · {semester} · {author}",
+        "lang_label": "اللغة",
+        "lang_all": "جميع اللغات",
+        "course_home": "نظرة عامة على المقرر",
+        "machine_translated_badge": "مترجم آليًا",
+        "original_badge": "النسخة الأصلية",
+        "creation_notice_title": "ملاحظة حول الإنشاء",
+        "creation_notice_body": "تم إنشاء منصة التعلم هذه بمساعدة نموذج لغوي يعمل محليًا وقد تحتوي على أخطاء. يرجى التحقق من المعلومات بشكل نقدي ومناقشتها مع أستاذك.",
+        "mt_notice_title": "ترجمة آلية",
+        "mt_notice_body": "تمت ترجمة هذه النسخة آليًا وقد تحتوي على أخطاء لغوية. يرجى التحقق من المعلومات بشكل نقدي وإرسال ملاحظاتك إلى الأستاذ.",
+        "theme_label": "المظهر",
+        "theme_auto": "تلقائي",
+        "theme_dark": "داكن",
+        "theme_light": "فاتح",
+    },
 }
 
 # Aktive Sprachtexte (wird pro Sprache gesetzt); Default = default_language
@@ -217,6 +451,11 @@ def semester_for(config, lang):
         default = config.get("default_language", "de")
         return sem.get(lang) or sem.get(default) or next(iter(sem.values()), "")
     return sem
+
+
+def dir_attr_for(lang):
+    """RTL-Sprachen bekommen dir=\"rtl\" am <html>-Tag."""
+    return ' dir="rtl"' if lang == "ar" else ""
 
 
 # ---------------------------------------------------------------------------
@@ -472,7 +711,7 @@ def render_quiz(quiz, slug):
 # ---------------------------------------------------------------------------
 
 PAGE_TEMPLATE = """<!DOCTYPE html>
-<html lang="{lang}">
+<html lang="{lang}"{dir_attr}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -524,7 +763,7 @@ PAGE_TEMPLATE = """<!DOCTYPE html>
 """
 
 HOME_TEMPLATE = """<!DOCTYPE html>
-<html lang="{lang}">
+<html lang="{lang}"{dir_attr}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -573,7 +812,7 @@ HOME_TEMPLATE = """<!DOCTYPE html>
 """
 
 PREAMBLE_TEMPLATE = """<!DOCTYPE html>
-<html lang="{lang}">
+<html lang="{lang}"{dir_attr}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -800,6 +1039,7 @@ def build_language(lang, config, site_root):
 
         page = PAGE_TEMPLATE.format(
             lang=lang,
+            dir_attr=dir_attr_for(lang),
             title=html.escape(f'{entry["number"]} {entry["title"]}', quote=False),
             module_title=m_title,
             semester=semester,
@@ -871,6 +1111,7 @@ def build_language(lang, config, site_root):
 
     home = HOME_TEMPLATE.format(
         lang=lang,
+        dir_attr=dir_attr_for(lang),
         module_title=m_title,
         semester=semester,
         footer_text=footer_text,
@@ -921,6 +1162,40 @@ INTROS = {
         "Cette plateforme couvre les principes fondamentaux, les variantes classiques, les "
         "problèmes d'optimisation spéciaux et les applications du module."
     ),
+    "es": (
+        "Los algoritmos evolutivos son una clase fascinante de métodos de optimización "
+        "inspirados en la naturaleza, orientados por la evolución biológica. Esta plataforma "
+        "recorre los principios fundamentales, las variantes clásicas, los problemas de "
+        "optimización especiales y las aplicaciones del módulo."
+    ),
+    "it": (
+        "Gli algoritmi evolutivi sono una classe affascinante di metodi di ottimizzazione "
+        "ispirati alla natura, orientati dall'evoluzione biologica. Questa piattaforma "
+        "percorre i principi fondamentali, le varianti classiche, i problemi di ottimizzazione "
+        "speciali e le applicazioni del modulo."
+    ),
+    "pt": (
+        "Os algoritmos evolutivos são uma classe fascinante de métodos de otimização "
+        "inspirados na natureza, orientados pela evolução biológica. Esta plataforma percorre "
+        "os princípios fundamentais, as variantes clássicas, os problemas de otimização "
+        "especiais e as aplicações do módulo."
+    ),
+    "ru": (
+        "Эволюционные алгоритмы — это увлекательный класс методов оптимизации, "
+        "вдохновлённых природой и ориентированных на биологическую эволюцию. Эта платформа "
+        "рассматривает основные принципы, классические варианты, специальные задачи "
+        "оптимизации и применение в рамках модуля."
+    ),
+    "uk": (
+        "Еволюційні алгоритми — це захопливий клас методів оптимізації, натхненних природою "
+        "та орієнтованих на біологічну еволюцію. Ця платформа розглядає основні принципи, "
+        "класичні варіанти, спеціальні задачі оптимізації та застосування в межах модуля."
+    ),
+    "ar": (
+        "الخوارزميات التطورية فئة رائعة من طرائق التحسين المستوحاة من الطبيعة، "
+        "والموجّهة وفق التطور البيولوجي. تغطي هذه المنصة المبادئ الأساسية والصور "
+        "الكلاسيكية ومسائل التحسين الخاصة والتطبيقات المرتبطة بالمقرر الدراسي."
+    ),
 }
 
 # Sprachcodes, die in diesem Build tatsächlich erzeugt wurden (für den Sprachumschalter)
@@ -957,6 +1232,7 @@ def build_preamble(config, site_root, built):
                     os.path.join(site_root, "assets", "js", "site.js"))
     preamble = PREAMBLE_TEMPLATE.format(
         lang=default,
+        dir_attr=dir_attr_for(default),
         module_title=m_title,
         semester=semester,
         author=author,

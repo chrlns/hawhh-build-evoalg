@@ -1,0 +1,69 @@
+{
+  "lesson": "04-08-quiz",
+  "machine_translated": true,
+  "items": [
+    {
+      "type": "single-choice",
+      "question": "Che cosa calcola un perceptrone prima della funzione di attivazione?",
+      "options": [
+        "La somma ponderata z = wᵀ · x",
+        "La media degli ingressi",
+        "L'ingresso massimo",
+        "Il numero di connessioni"
+      ],
+      "correct": 0,
+      "explanation": "z = Σ w_i · x_i = wᵀ · x; dopo viene calcolato h = f(z).",
+      "source": "materials/04_Skript/EvolAlgo/06_neuro.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "Quale funzione di attivazione è più adatta per le RNA profonde?",
+      "options": [
+        "Sigmoid",
+        "Tangente iperbolica",
+        "ReLU",
+        "Funzione a gradino"
+      ],
+      "correct": 2,
+      "explanation": "Da Glorot et al. (2011) in poi, ReLU è considerata più adatta per le RNA profonde.",
+      "source": "materials/04_Skript/EvolAlgo/06_neuro.tex"
+    },
+    {
+      "type": "multiple-choice",
+      "question": "Quali particolarità appartengono a NEAT?",
+      "options": [
+        "Topologia iniziale minima con complessificazione",
+        "Innovation Numbers globali",
+        "Specie con selezione interna",
+        "Topologia fissata in anticipo, che non muta mai"
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "NEAT evolve proprio la topologia; le reti fissate in anticipo sono il contrario.",
+      "source": "materials/04_Skript/EvolAlgo/06_neuro.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "Perché la fitness di un individuo NEAT può dapprima diminuire a causa della mutazione?",
+      "options": [
+        "La mutazione peggiora sempre i pesi",
+        "La nuova topologia non è ancora addestrata sui pesi",
+        "Le specie puniscono le mutazioni",
+        "Le Innovation Numbers limitano la fitness"
+      ],
+      "correct": 1,
+      "explanation": "Dopo nuovi neuroni/connessioni, i pesi devono prima essere riadattati; il concetto di specie protegge temporaneamente gli individui mutati.",
+      "source": "materials/04_Skript/EvolAlgo/06_neuro.tex"
+    },
+    {
+      "type": "text",
+      "question": "Come si chiamano le reti/algoritmi in cui evolvono sia la topologia sia i pesi? (acronimo)",
+      "answer_pattern": "^TWEANNs?$",
+      "explanation": "TWEANN = Topology and Weight Evolving Artificial Neural Networks.",
+      "source": "materials/04_Skript/EvolAlgo/06_neuro.tex"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+Como um casal de pais é escolhido para a reprodução ainda não está especificado no pseudocódigo. Na maioria das variantes, o genitor é escolhido aleatoriamente, sendo a **probabilidade de escolha proporcional à fitness**: quanto mais próximo o indivíduo já estiver de uma possível solução, mais provável é de ser escolhido para a reprodução. Até mesmo o número dos pais para a reprodução é variado.
+
+A geração dos indivíduos filhos também é genérica; existem as mais diversas variantes. Em uma variante simples, os vetores dos dois pais são escolhidos **aleatoriamente, elemento por elemento**, para um filho.
+
+Com uma determinada probabilidade (a **taxa de mutação** `p_m`), cada indivíduo é mutado aleatoriamente. Se um indivíduo é escolhido para a mutação, geralmente **uma posição no genoma** é mutada aleatoriamente. A mutação pode permanecer em uma pequena faixa de valores ou se estender por toda a faixa de valores permitida do elemento do vetor.
