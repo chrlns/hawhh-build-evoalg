@@ -1,0 +1,75 @@
+{
+  "lesson": "05-13-quiz",
+  "machine_translated": true,
+  "items": [
+    {
+      "type": "single-choice",
+      "question": "Em que diferem restrições rígidas e flexíveis?",
+      "options": [
+        "As rígidas devem inevitavelmente ser cumpridas (senão inválido); as flexíveis devem ser cumpridas, mas indivíduos que as violam permanecem válidos",
+        "As rígidas são matemáticas, as flexíveis são numéricas",
+        "As flexíveis são sempre mais importantes que as rígidas",
+        "Não há diferença"
+      ],
+      "correct": 0,
+      "explanation": "Restrição rígida: não cumplível → indivíduo inválido. Flexível: violação permitida, mas indesejada.",
+      "source": "materials/01_Vorlesung/LaTeX/EvoAlg_5_SpezielleOptimierungsprobleme.tex"
+    },
+    {
+      "type": "multiple-choice",
+      "question": "Quais propriedades das restrições são distinguidas?",
+      "options": [
+        "Graduabilidade",
+        "Reparabilidade",
+        "Conhecibilidade",
+        "Coloração"
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Graduabilidade, avaliabilidade, esforço/dificuldade, reparabilidade e conhecibilidade — não a coloração.",
+      "source": "materials/01_Vorlesung/LaTeX/EvoAlg_5_SpezielleOptimierungsprobleme.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "Quando o indivíduo B domina o indivíduo A (dominação de Pareto)?",
+      "options": [
+        "Quando B for melhor em todas as avaliações",
+        "Quando B for melhor em pelo menos uma avaliação e nas demais não for pior",
+        "Quando B for mais jovem que A",
+        "Quando B estiver mais próximo do ótimo"
+      ],
+      "correct": 1,
+      "explanation": "B domina A se B for melhor em pelo menos uma função e em nenhuma pior.",
+      "source": "materials/01_Vorlesung/LaTeX/EvoAlg_5_SpezielleOptimierungsprobleme.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "O que diz o critério do hypervolume em problemas de minimização?",
+      "options": [
+        "Quanto menor o hypervolume, melhor a aproximação da fronteira de Pareto",
+        "Quanto maior, melhor",
+        "Ele é irrelevante para a avaliação",
+        "Ele conta apenas o número de pontos"
+      ],
+      "correct": 0,
+      "explanation": "Na minimização: hypervolume menor = aproximação melhor (com melhorias: normalização e ponto de referência r).",
+      "source": "materials/01_Vorlesung/LaTeX/EvoAlg_5_SpezielleOptimierungsprobleme.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "Como um EA lida da forma mais sensata com uma função de fitness ruidosa?",
+      "options": [
+        "Avaliar uma vez e derivar a seleção disso",
+        "Avaliar o indivíduo várias vezes em momentos diferentes e promediar",
+        "Ignorar os dados dos sensores",
+        "Reduzir a população"
+      ],
+      "correct": 1,
+      "explanation": "Avaliação múltipla e promedio evitam que ruído aleatório domine a seleção.",
+      "source": "materials/01_Vorlesung/LaTeX/EvoAlg_5_SpezielleOptimierungsprobleme.tex"
+    }
+  ]
+}

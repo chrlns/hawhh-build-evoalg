@@ -1,0 +1,5 @@
+En los algoritmos evolutivos esto normalmente no nos resulta posible, porque aquí entra en juego el **azar**. Por eso los AE pertenecen a la clase de los *algoritmos heurísticos*. Forman un subgrupo, porque los AE son algoritmos heurísticos especiales inspirados en procesos de la naturaleza; a veces también se habla de algoritmos de inspiración natural.
+
+Si se considera el entorno que actúa sobre un organismo como entrada y al organismo óptimamente adaptado como salida, entonces el proceso de evolución equivale al algoritmo (evolutivo).
+
+Debido a la mutación y la selección aleatorias, los AE ya no son deterministas en cuanto a su resultado: un resultado concreto no es predecible (en la medida en que no se controle el azar). Los AE ofrecen un resultado aproximadamente predecible, pero no necesariamente exacto. La demostración de la convergencia de los AE se ha aportado al menos en parte (AE genéticos con elitismo).

@@ -1,0 +1,75 @@
+{
+  "lesson": "05-13-quiz",
+  "machine_translated": true,
+  "items": [
+    {
+      "type": "single-choice",
+      "question": "¿En qué se diferencian las restricciones duras y las suaves?",
+      "options": [
+        "Las duras tienen que cumplirse sí o sí (si no, inválido); las suaves deberían cumplirse, pero los individuos que las violan siguen siendo válidos",
+        "Las duras son matemáticas, las suaves numéricas",
+        "Las suaves son siempre más importantes que las duras",
+        "No hay ninguna diferencia"
+      ],
+      "correct": 0,
+      "explanation": "Restricción dura: no cumplible → individuo inválido. Suave: se permite la violación, pero no es deseable.",
+      "source": "materials/01_Vorlesung/LaTeX/EvoAlg_5_SpezielleOptimierungsprobleme.tex"
+    },
+    {
+      "type": "multiple-choice",
+      "question": "¿Qué propiedades de las restricciones se distinguen?",
+      "options": [
+        "Gradabilidad",
+        "Reparabilidad",
+        "Conocimiento",
+        "Color"
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Gradabilidad, evaluabilidad, esfuerzo/dificultad, reparabilidad y conocimiento — no el color.",
+      "source": "materials/01_Vorlesung/LaTeX/EvoAlg_5_SpezielleOptimierungsprobleme.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "¿Cuándo domina el individuo B al individuo A (dominancia de Pareto)?",
+      "options": [
+        "Si B es mejor en cada evaluación",
+        "Si B es mejor en al menos una evaluación y en las demás no es peor",
+        "Si B es más joven que A",
+        "Si B está más cerca del óptimo"
+      ],
+      "correct": 1,
+      "explanation": "B domina a A si B es mejor respecto a al menos una función y en ninguna es peor.",
+      "source": "materials/01_Vorlesung/LaTeX/EvoAlg_5_SpezielleOptimierungsprobleme.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "¿Qué dice el criterio del hipervolumen en problemas de minimización?",
+      "options": [
+        "Cuanto más pequeño el hipervolumen, mejor la aproximación al frente de Pareto",
+        "Cuanto más grande, mejor",
+        "Es irrelevante para la evaluación",
+        "Solo cuenta el número de puntos"
+      ],
+      "correct": 0,
+      "explanation": "En minimización: hipervolumen más pequeño = mejor aproximación (con mejoras: normalización y punto de referencia r).",
+      "source": "materials/01_Vorlesung/LaTeX/EvoAlg_5_SpezielleOptimierungsprobleme.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "¿Cómo debe manejar un AE de la manera más sensata una función de aptitud con ruido?",
+      "options": [
+        "Evaluar una sola vez y derivar de ello la selección",
+        "Evaluar el individuo varias veces en diferentes momentos y promediar",
+        "Ignorar los datos de los sensores",
+        "Reducir la población"
+      ],
+      "correct": 1,
+      "explanation": "La evaluación múltiple y el promediado impiden que el ruido aleatorio domine la selección.",
+      "source": "materials/01_Vorlesung/LaTeX/EvoAlg_5_SpezielleOptimierungsprobleme.tex"
+    }
+  ]
+}

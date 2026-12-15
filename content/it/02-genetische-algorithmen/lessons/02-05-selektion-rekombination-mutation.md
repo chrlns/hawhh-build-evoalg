@@ -1,0 +1,5 @@
+Come viene scelta una coppia genitoriale per la riproduzione non è ancora specificato nello pseudocodice. Nella maggior parte delle varianti il genitore viene scelto casualmente, dove la **probabilità di scelta è proporzionale alla fitness**: quanto più l'individuo è già vicino a una possibile soluzione, tanto più probabile è che venga scelto per la riproduzione. Anche il numero dei genitori per la riproduzione viene variato.
+
+Anche la generazione degli individui figli è non specifica; esistono le varianti più disparate. In una variante semplice, i vettori dei due genitori vengono scelti **elemento per elemento in modo casuale** per un figlio.
+
+Con una determinata probabilità (il **tasso di mutazione** `p_m`) ogni individuo viene mutato casualmente. Se un individuo viene scelto per la mutazione, di norma **una posizione nel genoma** viene mutata casualmente. La mutazione può così restare in un piccolo intervallo di valori oppure estendersi su tutto l'intervallo di valori ammesso dell'elemento del vettore.

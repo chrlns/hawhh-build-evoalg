@@ -1,0 +1,61 @@
+{
+  "id": "06-anwendung",
+  "title": "Aplicación",
+  "description": "Consejos prácticos para experimentos con AE, el teorema de no free lunch, la simulación Monte Carlo y dos estudios de caso de la investigación.",
+  "source": "materials/01_Vorlesung/VL_EvoAlg_6_Anwendung.pptx",
+  "machine_translated": true,
+  "lessons": [
+    {
+      "slug": "06-01-check-for-bugs",
+      "title": "¡Busca errores!"
+    },
+    {
+      "slug": "06-02-umgang-mit-zufall",
+      "title": "Trato con el azar"
+    },
+    {
+      "slug": "06-03-parameter-und-aenderungen",
+      "title": "Parámetros y cambios"
+    },
+    {
+      "slug": "06-04-population-und-diversitaet",
+      "title": "Población y diversidad"
+    },
+    {
+      "slug": "06-05-problem-spezifisches-wissen",
+      "title": "Aprovechar el conocimiento específico del problema"
+    },
+    {
+      "slug": "06-06-ergebnisse-sichern",
+      "title": "Asegurar los resultados"
+    },
+    {
+      "slug": "06-07-statistik-und-dokumentation",
+      "title": "Estadística y documentación"
+    },
+    {
+      "slug": "06-08-theorie-und-praxis",
+      "title": "Teoría y práctica en la investigación sobre AE"
+    },
+    {
+      "slug": "06-09-no-free-lunch",
+      "title": "Teorema de no free lunch"
+    },
+    {
+      "slug": "06-10-monte-carlo-simulation",
+      "title": "Simulación Monte Carlo"
+    },
+    {
+      "slug": "06-11-fallstudie-owas",
+      "title": "Estudio de caso: clasificación de posturas OWAS"
+    },
+    {
+      "slug": "06-12-fallstudie-pid-regler",
+      "title": "Estudio de caso: optimización en línea de un controlador PID"
+    },
+    {
+      "slug": "06-13-quiz",
+      "title": "Cuestionario: Aplicación"
+    }
+  ]
+}

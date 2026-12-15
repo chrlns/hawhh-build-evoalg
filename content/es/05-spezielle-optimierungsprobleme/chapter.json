@@ -1,0 +1,61 @@
+{
+  "id": "05-spezielle-optimierungsprobleme",
+  "title": "Problemas de optimización especiales",
+  "description": "Restricciones, optimización multiobjetivo, problemas dependientes del tiempo y evaluaciones aproximadas — y cómo se adaptan los algoritmos estándar para ello.",
+  "source": "materials/01_Vorlesung/LaTeX/EvoAlg_5_SpezielleOptimierungsprobleme.tex",
+  "machine_translated": true,
+  "lessons": [
+    {
+      "slug": "05-01-randbedingungen",
+      "title": "Restricciones"
+    },
+    {
+      "slug": "05-02-eigenschaften-von-randbedingungen",
+      "title": "Propiedades de las restricciones"
+    },
+    {
+      "slug": "05-03-restriktive-methoden",
+      "title": "Métodos restrictivos"
+    },
+    {
+      "slug": "05-04-tolerante-methoden",
+      "title": "Métodos tolerantes"
+    },
+    {
+      "slug": "05-05-dekoder-und-straf",
+      "title": "Enfoque de decodificador y funciones de penalización"
+    },
+    {
+      "slug": "05-06-mehrzieloptimierung",
+      "title": "Optimización multiobjetivo"
+    },
+    {
+      "slug": "05-07-pareto-dominanz-und-front",
+      "title": "Dominancia de Pareto y frente de Pareto"
+    },
+    {
+      "slug": "05-08-techniken-zur-mehrzieloptimierung",
+      "title": "Técnicas para la optimización multiobjetivo"
+    },
+    {
+      "slug": "05-09-hypervolume",
+      "title": "Hipervolumen"
+    },
+    {
+      "slug": "05-10-zeitabhaengige-probleme",
+      "title": "Problemas de optimización dependientes del tiempo"
+    },
+    {
+      "slug": "05-11-approximative-bewertung",
+      "title": "Evaluación aproximada"
+    },
+    {
+      "slug": "05-12-koevolution",
+      "title": "Coevolución y casos de prueba"
+    },
+    {
+      "slug": "05-13-quiz",
+      "title": "Cuestionario: Problemas de optimización especiales"
+    }
+  ]
+}

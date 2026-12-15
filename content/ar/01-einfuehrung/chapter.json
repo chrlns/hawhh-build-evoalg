@@ -1,0 +1,65 @@
+{
+  "id": "01-einfuehrung",
+  "title": "مقدمة في الخوارزميات التطورية",
+  "description": "الخلفيات البيولوجية للتطور، والمبادئ الأساسية للخوارزميات التطورية وخوارزمية متسلق الجبال.",
+  "source": "materials/04_Skript/EvolAlgo/01_einfuehrung.tex",
+  "machine_translated": true,
+  "lessons": [
+    {
+      "slug": "01-01-anpassung-durch-mutation-und-selektion",
+      "title": "التكيف عبر الطفرة والانتقاء"
+    },
+    {
+      "slug": "01-02-darwin-wallace-und-mendel",
+      "title": "داروين ووالاس ومندل"
+    },
+    {
+      "slug": "01-03-was-ist-ein-algorithmus",
+      "title": "ما هي الخوارزمية؟"
+    },
+    {
+      "slug": "01-04-ea-als-heuristiken",
+      "title": "الخوارزميات التطورية كخوارزميات استدلالية"
+    },
+    {
+      "slug": "01-05-vier-grundeigenschaften",
+      "title": "أربع خصائص مشتركة"
+    },
+    {
+      "slug": "01-06-klassische-varianten",
+      "title": "الأنماط الكلاسيكية"
+    },
+    {
+      "slug": "01-07-bergsteiger-metapher",
+      "title": "تسلق الجبال في الضباب"
+    },
+    {
+      "slug": "01-08-bergsteiger-algorithmus",
+      "title": "خوارزمية متسلق الجبال"
+    },
+    {
+      "slug": "01-09-steepest-descent",
+      "title": "تسلق التل بالانحدار الأشد (Steepest Descent Hill Climbing)"
+    },
+    {
+      "slug": "01-10-anwendung-hill-climbing",
+      "title": "تطبيق: تسلق التل (Hill Climbing) بشكل تفاعلي"
+    },
+    {
+      "slug": "01-11-multimodalitaet-und-population",
+      "title": "تعدد النماذج والمجتمع السكاني"
+    },
+    {
+      "slug": "01-12-iterative-anpassung-und-population",
+      "title": "التكيف التكراري والمجتمع السكاني"
+    },
+    {
+      "slug": "01-13-variation-und-rekombination",
+      "title": "التنوع والانتقاء وإعادة التركيب"
+    },
+    {
+      "slug": "01-14-quiz",
+      "title": "اختبار: المقدمة"
+    }
+  ]
+}

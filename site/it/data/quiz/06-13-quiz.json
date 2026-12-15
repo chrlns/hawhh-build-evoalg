@@ -1,0 +1,75 @@
+{
+  "lesson": "06-13-quiz",
+  "machine_translated": true,
+  "items": [
+    {
+      "type": "single-choice",
+      "question": "Qual è la sequenza corretta quando un EA si comporta in modo strano?",
+      "options": [
+        "Prima adattare i parametri, poi verificare il codice",
+        "Prima verificare errori di programmazione (debugger, logging), poi adattare i parametri",
+        "Cambiare subito l'algoritmo",
+        "Ignorare i risultati, se sono raramente scarsi"
+      ],
+      "correct": 1,
+      "explanation": "Ogni software contiene errori: con comportamento strano prima verificare il codice con debugger e logging, poi adattare i parametri.",
+      "source": "materials/01_Vorlesung/VL_EvoAlg_6_Anwendung.pptx"
+    },
+    {
+      "type": "single-choice",
+      "question": "Perché durante il debugging di un EA dovrebbe essere impostato un seed fisso?",
+      "options": [
+        "Così i risultati diventano riproducibili e le influenze casuali restano controllate",
+        "Così l'algoritmo funziona più velocemente",
+        "Così vengono generati più numeri casuali",
+        "Perché gli EA senza seed non partono"
+      ],
+      "correct": 0,
+      "explanation": "Gli EA sono stocastici: con seed fisso ogni esecuzione ripete lo stesso sviluppo, e si possono trovare sistematicamente gli errori di programmazione.",
+      "source": "materials/01_Vorlesung/VL_EvoAlg_6_Anwendung.pptx"
+    },
+    {
+      "type": "single-choice",
+      "question": "Che cosa afferma il teorema No-Free-Lunch (Wolpert e Macready, 1997)?",
+      "options": [
+        "Ogni algoritmo di ottimizzazione è per ogni problema uguale",
+        "La ricerca casuale è sempre superiore agli algoritmi evolutivi",
+        "Tutti gli algoritmi di ottimizzazione sono in media su tutti i problemi possibili ugualmente buoni",
+        "Esiste un algoritmo evolutivo universalmente migliore"
+      ],
+      "correct": 2,
+      "explanation": "In media su tutti i problemi possibili tutti gli algoritmi di ottimizzazione sono ugualmente buoni. Per determinati sottoinsiemi di problemi uno può essere migliore — affermazioni generali sono impossibili.",
+      "source": "materials/01_Vorlesung/VL_EvoAlg_6_Anwendung.pptx"
+    },
+    {
+      "type": "multiple-choice",
+      "question": "Quali metriche di confronto vengono indicate per esecuzioni ripetute (simulazione Monte Carlo)?",
+      "options": [
+        "Media aritmetica",
+        "Varianza",
+        "Best Case e Worst Case",
+        "Numero di righe di codice"
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Dalle esecuzioni ripetute si possono determinare media, varianza nonché Best Case e Worst Case — una singola esecuzione non basta.",
+      "source": "materials/01_Vorlesung/VL_EvoAlg_6_Anwendung.pptx"
+    },
+    {
+      "type": "single-choice",
+      "question": "Perché il tasso di successo (Success Rate) da solo non è sufficiente?",
+      "options": [
+        "Perché vale solo per problemi lineari",
+        "Perché è sempre esattamente del 100 %",
+        "Perché nella teoria dell'evoluzione non gioca alcun ruolo",
+        "Perché soglia e numero di esecuzioni vengono scelti arbitrariamente e influenzano il risultato"
+      ],
+      "correct": 3,
+      "explanation": "Il tasso di successo dipende dalla scelta (arbitraria) della soglia e del numero di esecuzioni e da solo ha un potere informativo non sufficiente — dovrebbe essere integrato con altre metriche.",
+      "source": "materials/01_Vorlesung/VL_EvoAlg_6_Anwendung.pptx"
+    }
+  ]
+}

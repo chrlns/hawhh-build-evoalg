@@ -1,0 +1,49 @@
+{
+  "lesson": "03-05-quiz",
+  "machine_translated": true,
+  "items": [
+    {
+      "type": "multiple-choice",
+      "question": "¿De qué consta la definición formal de un autómata finito M = (Q, Σ, δ, q₀, F)?",
+      "options": [
+        "Un conjunto finito de estados Q",
+        "Un alfabeto de entrada Σ",
+        "Una función de transición δ",
+        "Un conjunto infinito de estados"
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Q, Σ y δ pertenecen a la definición, junto con el estado inicial q₀ y el conjunto de estados finales F. El conjunto de estados es siempre finito.",
+      "source": "materials/04_Skript/EvolAlgo/03_evolutionaereProgrammierung.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "¿Cuándo acepta un autómata finito una secuencia de entrada?",
+      "options": [
+        "Siempre",
+        "Si tras el procesamiento termina en un estado final (F)",
+        "Solo con símbolos correctos",
+        "Si atraviesa el estado inicial"
+      ],
+      "correct": 1,
+      "explanation": "El FSM acepta una entrada solo si termina en un estado final.",
+      "source": "materials/04_Skript/EvolAlgo/03_evolutionaereProgrammierung.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "¿Qué distingue a los AFD de los AFN?",
+      "options": [
+        "Los AFD tienen estados finales, los AFN no",
+        "En los AFD, para estado y símbolo existe exactamente un estado sucesor; los AFN pueden tener varios",
+        "Los AFN siempre son más rápidos",
+        "Los AFD no procesan símbolos"
+      ],
+      "correct": 1,
+      "explanation": "Los AFD procesan de forma unívoca (un estado sucesor por pareja); los AFN permiten varias transiciones para el mismo símbolo.",
+      "source": "materials/04_Skript/EvolAlgo/03_evolutionaereProgrammierung.tex"
+    }
+  ]
+}

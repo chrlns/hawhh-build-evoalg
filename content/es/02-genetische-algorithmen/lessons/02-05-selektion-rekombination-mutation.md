@@ -1,0 +1,5 @@
+Cómo se elige una pareja parental para la reproducción aún no está especificado en el pseudocódigo. En la mayoría de las variantes, el progenitor se elige al azar, siendo la **probabilidad de selección proporcional a la aptitud**: cuanto más cerca esté ya el individuo de una posible solución, más probable es que sea elegido para la reproducción. Incluso se varía el número de progenitores para la reproducción.
+
+También la generación de los individuos hijos es inespecífica; existen las variantes más diversas. En una variante sencilla, los vectores de los dos progenitores se eligen **aleatoriamente elemento a elemento** para un hijo.
+
+Con una probabilidad determinada (la **tasa de mutación** `p_m`), cada individuo se muta aleatoriamente. Si un individuo es elegido para la mutación, por lo general se muta aleatoriamente **una posición del genoma**. La mutación puede permanecer en un rango de valores pequeño o extenderse por todo el rango de valores admisible del elemento del vector.

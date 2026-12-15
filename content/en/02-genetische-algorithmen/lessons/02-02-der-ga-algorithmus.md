@@ -16,4 +16,7 @@ WHILE termination criterion not met
 END WHILE
 ```
 
+:::figure{src="ga-ablauf.svg" alt="The genetic algorithm: initialize the population, evaluate fitness, select, recombine, mutate — until the stop criterion is met"}
+:::
+
 The algorithm shown is unspecific with regard to many of the operations used — in the following, we will discuss the individual decisions in detail.

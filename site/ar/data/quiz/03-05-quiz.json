@@ -1,0 +1,49 @@
+{
+  "lesson": "03-05-quiz",
+  "machine_translated": true,
+  "items": [
+    {
+      "type": "multiple-choice",
+      "question": "مم يتكون التعريف الرسمي للأوتومات المنتهي M = (Q, Σ, δ, q₀, F)؟",
+      "options": [
+        "مجموعة منتهية من الحالات Q",
+        "أبجدية إدخال Σ",
+        "دالة انتقال δ",
+        "مجموعة لا نهائية من الحالات"
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "تنتمي Q وΣ وδ إلى التعريف، إضافةً إلى حالة البداية q₀ ومجموعة الحالات النهائية F. مجموعة الحالات دائمًا منتهية.",
+      "source": "materials/04_Skript/EvolAlgo/03_evolutionaereProgrammierung.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "متى يقبل الأوتومات المنتهي تسلسل إدخال؟",
+      "options": [
+        "دائمًا",
+        "إذا انتهى بعد المعالجة إلى حالة نهائية (F)",
+        "فقط مع الرموز الصحيحة",
+        "إذا مر بحالة البداية"
+      ],
+      "correct": 1,
+      "explanation": "لا يقبل الأوتومات المنتهي إدخالًا إلا إذا انتهى في حالة نهائية.",
+      "source": "materials/04_Skript/EvolAlgo/03_evolutionaereProgrammierung.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "ما الذي يميز DEA عن NEA؟",
+      "options": [
+        "لدى DEA حالات نهائية، بينما لا لدى NEA",
+        "في DEA توجد حالة تالية واحدة بالضبط لكل حالة ورمز؛ أما NEA فيمكن أن يكون لديها عدة انتقالات",
+        "NEA أسرع دائمًا",
+        "DEA لا تعالج رموزًا"
+      ],
+      "correct": 1,
+      "explanation": "تعالج DEA بشكل أحادي المعنى (حالة تالية واحدة لكل زوج)؛ بينما يسمح NEA بانتقالات متعددة لنفس الرمز.",
+      "source": "materials/04_Skript/EvolAlgo/03_evolutionaereProgrammierung.tex"
+    }
+  ]
+}

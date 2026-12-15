@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){var d=document.documentElement;d.className+=" js";try{var t=localStorage.getItem("evo-alg.theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t);}catch(e){}})();</script>
+<title>6.7 الإحصاء والتوثيق — الخوارزميات التطورية</title>
+<meta name="description" content="إرشادات عملية للتجارب مع الخوارزميات التطورية، ونظرية «لا غداء مجاني»، ومحاكاة مونت كارلو، ودراستا حالة من البحث.">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script id="manifest-data" type="application/json">{"language": "ar", "lessons": [{"slug": "01-01-anpassung-durch-mutation-und-selektion"}, {"slug": "01-02-darwin-wallace-und-mendel"}, {"slug": "01-03-was-ist-ein-algorithmus"}, {"slug": "01-04-ea-als-heuristiken"}, {"slug": "01-05-vier-grundeigenschaften"}, {"slug": "01-06-klassische-varianten"}, {"slug": "01-07-bergsteiger-metapher"}, {"slug": "01-08-bergsteiger-algorithmus"}, {"slug": "01-09-steepest-descent"}, {"slug": "01-10-anwendung-hill-climbing"}, {"slug": "01-11-multimodalitaet-und-population"}, {"slug": "01-12-iterative-anpassung-und-population"}, {"slug": "01-13-variation-und-rekombination"}, {"slug": "01-14-quiz"}, {"slug": "02-01-geschichte-der-genetischen-algorithmen"}, {"slug": "02-02-der-ga-algorithmus"}, {"slug": "02-03-initialisierung-und-abbruch"}, {"slug": "02-04-fitness-und-kostenfunktion"}, {"slug": "02-05-selektion-rekombination-mutation"}, {"slug": "02-06-elitismus-und-kodierung"}, {"slug": "02-07-anwendung-ga"}, {"slug": "02-08-differential-evolution"}, {"slug": "02-09-de-mutation-vererbung-selektion"}, {"slug": "02-10-quiz"}, {"slug": "03-01-definition-eines-endlichen-automaten"}, {"slug": "03-02-zustandsdiagramm"}, {"slug": "03-03-arten-und-anwendung"}, {"slug": "03-04-anwendung-fsm"}, {"slug": "03-05-quiz"}, {"slug": "04-01-perzeptron"}, {"slug": "04-02-aktivierungsfunktionen"}, {"slug": "04-03-multilayer-perceptrons"}, {"slug": "04-04-training-von-knn"}, {"slug": "04-05-neat-grundlagen"}, {"slug": "04-06-neat-drei-eigenheiten"}, {"slug": "04-07-neat-algorithmus"}, {"slug": "04-08-quiz"}, {"slug": "05-01-randbedingungen"}, {"slug": "05-02-eigenschaften-von-randbedingungen"}, {"slug": "05-03-restriktive-methoden"}, {"slug": "05-04-tolerante-methoden"}, {"slug": "05-05-dekoder-und-straf"}, {"slug": "05-06-mehrzieloptimierung"}, {"slug": "05-07-pareto-dominanz-und-front"}, {"slug": "05-08-techniken-zur-mehrzieloptimierung"}, {"slug": "05-09-hypervolume"}, {"slug": "05-10-zeitabhaengige-probleme"}, {"slug": "05-11-approximative-bewertung"}, {"slug": "05-12-koevolution"}, {"slug": "05-13-quiz"}, {"slug": "06-01-check-for-bugs"}, {"slug": "06-02-umgang-mit-zufall"}, {"slug": "06-03-parameter-und-aenderungen"}, {"slug": "06-04-population-und-diversitaet"}, {"slug": "06-05-problem-spezifisches-wissen"}, {"slug": "06-06-ergebnisse-sichern"}, {"slug": "06-07-statistik-und-dokumentation"}, {"slug": "06-08-theorie-und-praxis"}, {"slug": "06-09-no-free-lunch"}, {"slug": "06-10-monte-carlo-simulation"}, {"slug": "06-11-fallstudie-owas"}, {"slug": "06-12-fallstudie-pid-regler"}, {"slug": "06-13-quiz"}]}</script>
+<script id="ui-strings" type="application/json">{"progress_done": "{visited} من {total} دروس مكتملة", "done_mark": "وضع علامة كمكتمل", "done_unmark": "مكتمل — انقر للتراجع", "quiz_score": "نتيجة أولية: {correct} من {total} أسئلة أُجيب عنها بشكل صحيح.", "runnable_error": "خطأ: ", "runnable_no_output": "(لا توجد مخرجات)", "theme_label": "المظهر", "theme_auto": "تلقائي", "theme_dark": "داكن", "theme_light": "فاتح"}</script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#inhalt">الانتقال إلى المحتوى</a>
+<button type="button" class="nav-toggle" aria-label="إظهار/إخفاء التنقل">☰</button>
+<div class="theme-switch theme-switch-corner" data-theme-switch role="group" aria-label="المظهر">
+<button type="button" data-theme-set="auto" aria-pressed="true">تلقائي</button>
+<button type="button" data-theme-set="dark" aria-pressed="false">داكن</button>
+<button type="button" data-theme-set="light" aria-pressed="false">فاتح</button>
+</div>
+<div class="layout">
+<nav class="sidebar" aria-label="التنقل بين الفصول">
+<p class="sidebar-module"><a href="../index.html">الخوارزميات التطورية</a><br><span class="sidebar-semester">فصل الصيف 2027</span></p>
+<p class="progress-indicator" data-progress>– من – دروس مكتملة</p>
+<details class="sidebar-group"><summary class="sidebar-chapter"><span class="sidebar-chapter-num">1.</span> مقدمة في الخوارزميات التطورية</summary>
+<ul class="sidebar-lessons">
+<li><a href="../pages/01-01-anpassung-durch-mutation-und-selektion.html">1.1 التكيف عبر الطفرة والانتقاء</a></li>
+<li><a href="../pages/01-02-darwin-wallace-und-mendel.html">1.2 داروين ووالاس ومندل</a></li>
+<li><a href="../pages/01-03-was-ist-ein-algorithmus.html">1.3 ما هي الخوارزمية؟</a></li>
+<li><a href="../pages/01-04-ea-als-heuristiken.html">1.4 الخوارزميات التطورية كخوارزميات استدلالية</a></li>
+<li><a href="../pages/01-05-vier-grundeigenschaften.html">1.5 أربع خصائص مشتركة</a></li>
+<li><a href="../pages/01-06-klassische-varianten.html">1.6 الأنماط الكلاسيكية</a></li>
+<li><a href="../pages/01-07-bergsteiger-metapher.html">1.7 تسلق الجبال في الضباب</a></li>
+<li><a href="../pages/01-08-bergsteiger-algorithmus.html">1.8 خوارزمية متسلق الجبال</a></li>
+<li><a href="../pages/01-09-steepest-descent.html">1.9 تسلق التل بالانحدار الأشد (Steepest Descent Hill Climbing)</a></li>
+<li><a href="../pages/01-10-anwendung-hill-climbing.html">1.10 تطبيق: تسلق التل (Hill Climbing) بشكل تفاعلي</a></li>
+<li><a href="../pages/01-11-multimodalitaet-und-population.html">1.11 تعدد النماذج والمجتمع السكاني</a></li>
+<li><a href="../pages/01-12-iterative-anpassung-und-population.html">1.12 التكيف التكراري والمجتمع السكاني</a></li>
+<li><a href="../pages/01-13-variation-und-rekombination.html">1.13 التنوع والانتقاء وإعادة التركيب</a></li>
+<li><a href="../pages/01-14-quiz.html">1.14 اختبار: المقدمة</a></li>
+</ul>
+</details>
+<details class="sidebar-group"><summary class="sidebar-chapter"><span class="sidebar-chapter-num">2.</span> الخوارزميات الجينية</summary>
+<ul class="sidebar-lessons">
+<li><a href="../pages/02-01-geschichte-der-genetischen-algorithmen.html">2.1 تاريخ الخوارزميات الجينية</a></li>
+<li><a href="../pages/02-02-der-ga-algorithmus.html">2.2 خوارزمية GA</a></li>
+<li><a href="../pages/02-03-initialisierung-und-abbruch.html">2.3 التهيئة والإيقاف</a></li>
+<li><a href="../pages/02-04-fitness-und-kostenfunktion.html">2.4 دالة اللياقة ودالة التكلفة</a></li>
+<li><a href="../pages/02-05-selektion-rekombination-mutation.html">2.5 الانتقاء وإعادة التركيب والطفرة</a></li>
+<li><a href="../pages/02-06-elitismus-und-kodierung.html">2.6 النخبة (Elitismus) والترميز</a></li>
+<li><a href="../pages/02-07-anwendung-ga.html">2.7 تطبيق: خوارزمية جينية مصغرة بشكل تفاعلي</a></li>
+<li><a href="../pages/02-08-differential-evolution.html">2.8 التطور التفاضلي (Differential Evolution)</a></li>
+<li><a href="../pages/02-09-de-mutation-vererbung-selektion.html">2.9 التطور التفاضلي: الطفرة والوراثة والانتقاء</a></li>
+<li><a href="../pages/02-10-quiz.html">2.10 اختبار: الخوارزميات الجينية</a></li>
+</ul>
+</details>
+<details class="sidebar-group"><summary class="sidebar-chapter"><span class="sidebar-chapter-num">3.</span> البرمجة التطورية</summary>
+<ul class="sidebar-lessons">
+<li><a href="../pages/03-01-definition-eines-endlichen-automaten.html">3.1 تعريف الأوتومات المنتهية</a></li>
+<li><a href="../pages/03-02-zustandsdiagramm.html">3.2 مخطط الحالات</a></li>
+<li><a href="../pages/03-03-arten-und-anwendung.html">3.3 أنواع الأوتومات المنتهية</a></li>
+<li><a href="../pages/03-04-anwendung-fsm.html">3.4 تطبيق: الأوتومات المنتهية بشكل تفاعلي</a></li>
+<li><a href="../pages/03-05-quiz.html">3.5 اختبار: البرمجة التطورية</a></li>
+</ul>
+</details>
+<details class="sidebar-group"><summary class="sidebar-chapter"><span class="sidebar-chapter-num">4.</span> الخوارزميات العصبية التطورية</summary>
+<ul class="sidebar-lessons">
+<li><a href="../pages/04-01-perzeptron.html">4.1 البيسبترون (Perzeptron)</a></li>
+<li><a href="../pages/04-02-aktivierungsfunktionen.html">4.2 دوال التنشيط</a></li>
+<li><a href="../pages/04-03-multilayer-perceptrons.html">4.3 الشبكات متعددة الطبقات (Multilayer Perceptrons)</a></li>
+<li><a href="../pages/04-04-training-von-knn.html">4.4 تدريب KNN</a></li>
+<li><a href="../pages/04-05-neat-grundlagen.html">4.5 NEAT: الأساسيات</a></li>
+<li><a href="../pages/04-06-neat-drei-eigenheiten.html">4.6 NEAT: ثلاث خصوصيات</a></li>
+<li><a href="../pages/04-07-neat-algorithmus.html">4.7 NEAT: الخوارزمية</a></li>
+<li><a href="../pages/04-08-quiz.html">4.8 اختبار: التطور العصبي</a></li>
+</ul>
+</details>
+<details class="sidebar-group"><summary class="sidebar-chapter"><span class="sidebar-chapter-num">5.</span> مشاكل التحسين الخاصة</summary>
+<ul class="sidebar-lessons">
+<li><a href="../pages/05-01-randbedingungen.html">5.1 الشروط الحدّية</a></li>
+<li><a href="../pages/05-02-eigenschaften-von-randbedingungen.html">5.2 خصائص الشروط الحدّية</a></li>
+<li><a href="../pages/05-03-restriktive-methoden.html">5.3 الأساليب المقيِّدة</a></li>
+<li><a href="../pages/05-04-tolerante-methoden.html">5.4 الأساليب المتساهلة</a></li>
+<li><a href="../pages/05-05-dekoder-und-straf.html">5.5 نهج المفكِّك ودوال العقوبة</a></li>
+<li><a href="../pages/05-06-mehrzieloptimierung.html">5.6 تحسين الأهداف المتعددة</a></li>
+<li><a href="../pages/05-07-pareto-dominanz-und-front.html">5.7 هيمنة باريتو وجبهة باريتو</a></li>
+<li><a href="../pages/05-08-techniken-zur-mehrzieloptimierung.html">5.8 تقنيات تحسين الأهداف المتعددة</a></li>
+<li><a href="../pages/05-09-hypervolume.html">5.9 الحجم الفائق (Hypervolume)</a></li>
+<li><a href="../pages/05-10-zeitabhaengige-probleme.html">5.10 مشاكل التحسين المعتمدة على الزمن</a></li>
+<li><a href="../pages/05-11-approximative-bewertung.html">5.11 التقييم التقريبي</a></li>
+<li><a href="../pages/05-12-koevolution.html">5.12 التطور المشترك وحالات الاختبار</a></li>
+<li><a href="../pages/05-13-quiz.html">5.13 اختبار: مشاكل التحسين الخاصة</a></li>
+</ul>
+</details>
+<details class="sidebar-group" open><summary class="sidebar-chapter"><span class="sidebar-chapter-num">6.</span> التطبيق</summary>
+<ul class="sidebar-lessons">
+<li><a href="../pages/06-01-check-for-bugs.html">6.1 افحص الأخطاء! (Check for Bugs!)</a></li>
+<li><a href="../pages/06-02-umgang-mit-zufall.html">6.2 التعامل مع العشوائية</a></li>
+<li><a href="../pages/06-03-parameter-und-aenderungen.html">6.3 المعاملات والتغييرات</a></li>
+<li><a href="../pages/06-04-population-und-diversitaet.html">6.4 المجتمع السكاني والتنوع</a></li>
+<li><a href="../pages/06-05-problem-spezifisches-wissen.html">6.5 استغلال المعرفة الخاصة بالمشكلة</a></li>
+<li><a href="../pages/06-06-ergebnisse-sichern.html">6.6 تأمين النتائج</a></li>
+<li class="active"><a href="../pages/06-07-statistik-und-dokumentation.html">6.7 الإحصاء والتوثيق</a></li>
+<li><a href="../pages/06-08-theorie-und-praxis.html">6.8 النظرية والممارسة في بحث الخوارزميات التطورية</a></li>
+<li><a href="../pages/06-09-no-free-lunch.html">6.9 نظرية لا غداء مجاني (No-Free-Lunch)</a></li>
+<li><a href="../pages/06-10-monte-carlo-simulation.html">6.10 محاكاة مونت كارلو</a></li>
+<li><a href="../pages/06-11-fallstudie-owas.html">6.11 دراسة حالة: تصنيف الوضعية OWAS</a></li>
+<li><a href="../pages/06-12-fallstudie-pid-regler.html">6.12 دراسة حالة: التحسين عبر الإنترنت لمنظم PID</a></li>
+<li><a href="../pages/06-13-quiz.html">6.13 اختبار: التطبيق</a></li>
+</ul>
+</details>
+</nav>
+<main class="content" id="inhalt">
+<nav class="breadcrumb" aria-label="مسار التنقل"><a href="../index.html">الخوارزميات التطورية</a> <span aria-hidden="true">›</span> التطبيق <span aria-hidden="true">›</span> <span aria-current="page">6.7 الإحصاء والتوثيق</span></nav>
+<nav class="lang-switch" aria-label="اللغة"><span class="lang-switch-label">اللغة</span> <a href="../../de/pages/06-07-statistik-und-dokumentation.html" hreflang="de" title="Deutsch">DE</a> <a href="../../en/pages/06-07-statistik-und-dokumentation.html" hreflang="en" title="English">EN</a> <a href="../../fr/pages/06-07-statistik-und-dokumentation.html" hreflang="fr" title="Français">FR</a> <a href="../../es/pages/06-07-statistik-und-dokumentation.html" hreflang="es" title="Español">ES</a> <a href="../../it/pages/06-07-statistik-und-dokumentation.html" hreflang="it" title="Italiano">IT</a> <a href="../../pt/pages/06-07-statistik-und-dokumentation.html" hreflang="pt" title="Português">PT</a> <a href="../../ru/pages/06-07-statistik-und-dokumentation.html" hreflang="ru" title="Русский">RU</a> <a href="../../uk/pages/06-07-statistik-und-dokumentation.html" hreflang="uk" title="Українська">UK</a> <span class="lang-current" aria-current="page">AR</span> <a class="lang-all" href="../../index.html">جميع اللغات</a></nav>
+<article>
+<h1>6.7 الإحصاء والتوثيق</h1>
+<h2>الدلالة الإحصائية</h2>
+<p>ما مدى صحة نتائجك؟</p>
+<ul><li>استخدم <strong>اختبارات إحصائية</strong>، مثل <strong>اختبار t</strong>.</li><li>في التحسين القائم على البيانات: قسّم البيانات إلى</li><li><strong>مجموعة بيانات التدريب</strong>،</li><li>حسب الحاجة <strong>مجموعة بيانات الاختبار</strong>، و</li><li><strong>مجموعة بيانات التقييم</strong>.</li><li>اختبر نتيجة الخوارزمية التطورية بمجموعة بيانات التقييم <strong>غير المعروفة للخوارزمية حتى الآن</strong>.</li></ul>
+<h2>اكتب! — وثّق</h2>
+<ul><li><strong>توثيق الإجراء</strong>: ماذا فعلت ولماذا؟ أي حجج تدعم إجراءك المحدد؟</li><li><strong>توثيق الشيفرة المصدرية</strong> — للآخرين ولـ"النسخة المستقبلية منك".</li><li><strong>إشارات إلى المراجع</strong>، مثلًا تحويل الشيفرة الحقيقية إلى شيفرة زائفة.</li><li><strong>تفسير النتائج</strong>: هل نتائجك معقولة؟ هل تحققت التوقعات؟</li></ul>
+<aside class="note"><p class="note-title">تذكّر</p><p>الكتابة تساعد في تنظيم الأفكار — حتى لو لم يقرأ توثيقك أحد سواك.</p></aside>
+<div class="done-box" data-done-toggle hidden><button type="button" class="done-toggle" data-done aria-pressed="false"><span class="done-check" aria-hidden="true">✓</span><span data-done-label></span></button></div>
+</article>
+<nav class="pager" aria-label="السابق/التالي"><a class="pager-prev" href="06-06-ergebnisse-sichern.html">← 6.6 تأمين النتائج</a><a class="pager-next" href="06-08-theorie-und-praxis.html">6.8 النظرية والممارسة في بحث الخوارزميات التطورية →</a></nav>
+<footer class="page-footer">
+<p>الخوارزميات التطورية · فصل الصيف 2027 · Prof. Dr.-Ing. Christian Lins</p>
+</footer>
+</main>
+<aside class="progress-rail" aria-label="تقدم التعلم">
+<div class="progress-rail-inner">
+<p class="progress-rail-title">تقدم التعلم</p>
+<div class="progress-bar" role="img" aria-label="تقدم التعلم"><span class="progress-bar-fill" data-progress-bar></span></div>
+<p class="progress-rail-count" data-progress>– من – دروس مكتملة</p>
+</div>
+</aside>
+</div>
+</body>
+</html>

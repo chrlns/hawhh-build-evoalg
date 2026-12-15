@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){var d=document.documentElement;d.className+=" js";try{var t=localStorage.getItem("evo-alg.theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t);}catch(e){}})();</script>
+<title>5.7 Dominancia de Pareto y frente de Pareto — Algoritmos evolutivos</title>
+<meta name="description" content="Restricciones, optimización multiobjetivo, problemas dependientes del tiempo y evaluaciones aproximadas — y cómo se adaptan los algoritmos estándar para ello.">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script id="manifest-data" type="application/json">{"language": "es", "lessons": [{"slug": "01-01-anpassung-durch-mutation-und-selektion"}, {"slug": "01-02-darwin-wallace-und-mendel"}, {"slug": "01-03-was-ist-ein-algorithmus"}, {"slug": "01-04-ea-als-heuristiken"}, {"slug": "01-05-vier-grundeigenschaften"}, {"slug": "01-06-klassische-varianten"}, {"slug": "01-07-bergsteiger-metapher"}, {"slug": "01-08-bergsteiger-algorithmus"}, {"slug": "01-09-steepest-descent"}, {"slug": "01-10-anwendung-hill-climbing"}, {"slug": "01-11-multimodalitaet-und-population"}, {"slug": "01-12-iterative-anpassung-und-population"}, {"slug": "01-13-variation-und-rekombination"}, {"slug": "01-14-quiz"}, {"slug": "02-01-geschichte-der-genetischen-algorithmen"}, {"slug": "02-02-der-ga-algorithmus"}, {"slug": "02-03-initialisierung-und-abbruch"}, {"slug": "02-04-fitness-und-kostenfunktion"}, {"slug": "02-05-selektion-rekombination-mutation"}, {"slug": "02-06-elitismus-und-kodierung"}, {"slug": "02-07-anwendung-ga"}, {"slug": "02-08-differential-evolution"}, {"slug": "02-09-de-mutation-vererbung-selektion"}, {"slug": "02-10-quiz"}, {"slug": "03-01-definition-eines-endlichen-automaten"}, {"slug": "03-02-zustandsdiagramm"}, {"slug": "03-03-arten-und-anwendung"}, {"slug": "03-04-anwendung-fsm"}, {"slug": "03-05-quiz"}, {"slug": "04-01-perzeptron"}, {"slug": "04-02-aktivierungsfunktionen"}, {"slug": "04-03-multilayer-perceptrons"}, {"slug": "04-04-training-von-knn"}, {"slug": "04-05-neat-grundlagen"}, {"slug": "04-06-neat-drei-eigenheiten"}, {"slug": "04-07-neat-algorithmus"}, {"slug": "04-08-quiz"}, {"slug": "05-01-randbedingungen"}, {"slug": "05-02-eigenschaften-von-randbedingungen"}, {"slug": "05-03-restriktive-methoden"}, {"slug": "05-04-tolerante-methoden"}, {"slug": "05-05-dekoder-und-straf"}, {"slug": "05-06-mehrzieloptimierung"}, {"slug": "05-07-pareto-dominanz-und-front"}, {"slug": "05-08-techniken-zur-mehrzieloptimierung"}, {"slug": "05-09-hypervolume"}, {"slug": "05-10-zeitabhaengige-probleme"}, {"slug": "05-11-approximative-bewertung"}, {"slug": "05-12-koevolution"}, {"slug": "05-13-quiz"}, {"slug": "06-01-check-for-bugs"}, {"slug": "06-02-umgang-mit-zufall"}, {"slug": "06-03-parameter-und-aenderungen"}, {"slug": "06-04-population-und-diversitaet"}, {"slug": "06-05-problem-spezifisches-wissen"}, {"slug": "06-06-ergebnisse-sichern"}, {"slug": "06-07-statistik-und-dokumentation"}, {"slug": "06-08-theorie-und-praxis"}, {"slug": "06-09-no-free-lunch"}, {"slug": "06-10-monte-carlo-simulation"}, {"slug": "06-11-fallstudie-owas"}, {"slug": "06-12-fallstudie-pid-regler"}, {"slug": "06-13-quiz"}]}</script>
+<script id="ui-strings" type="application/json">{"progress_done": "{visited} de {total} lecciones completadas", "done_mark": "Marcar como completada", "done_unmark": "Completada — haz clic para reiniciar", "quiz_score": "Parcial: {correct} de {total} preguntas respondidas correctamente.", "runnable_error": "Error: ", "runnable_no_output": "(sin salida)", "theme_label": "Apariencia", "theme_auto": "Auto", "theme_dark": "Oscuro", "theme_light": "Claro"}</script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#inhalt">Ir al contenido</a>
+<button type="button" class="nav-toggle" aria-label="Mostrar/ocultar navegación">☰</button>
+<div class="theme-switch theme-switch-corner" data-theme-switch role="group" aria-label="Apariencia">
+<button type="button" data-theme-set="auto" aria-pressed="true">Auto</button>
+<button type="button" data-theme-set="dark" aria-pressed="false">Oscuro</button>
+<button type="button" data-theme-set="light" aria-pressed="false">Claro</button>
+</div>
+<div class="layout">
+<nav class="sidebar" aria-label="Navegación por capítulos">
+<p class="sidebar-module"><a href="../index.html">Algoritmos evolutivos</a><br><span class="sidebar-semester">Semestre de verano 2027</span></p>
+<p class="progress-indicator" data-progress>– de – lecciones completadas</p>
+<details class="sidebar-group"><summary class="sidebar-chapter"><span class="sidebar-chapter-num">1.</span> Introducción a los algoritmos evolutivos</summary>
+<ul class="sidebar-lessons">
+<li><a href="../pages/01-01-anpassung-durch-mutation-und-selektion.html">1.1 Adaptación mediante mutación y selección</a></li>
+<li><a href="../pages/01-02-darwin-wallace-und-mendel.html">1.2 Darwin, Wallace y Mendel</a></li>
+<li><a href="../pages/01-03-was-ist-ein-algorithmus.html">1.3 ¿Qué es un algoritmo?</a></li>
+<li><a href="../pages/01-04-ea-als-heuristiken.html">1.4 Los algoritmos evolutivos como heurísticas</a></li>
+<li><a href="../pages/01-05-vier-grundeigenschaften.html">1.5 Cuatro características comunes</a></li>
+<li><a href="../pages/01-06-klassische-varianten.html">1.6 Las variantes clásicas</a></li>
+<li><a href="../pages/01-07-bergsteiger-metapher.html">1.7 Escalar la montaña entre la niebla</a></li>
+<li><a href="../pages/01-08-bergsteiger-algorithmus.html">1.8 El algoritmo del montañista</a></li>
+<li><a href="../pages/01-09-steepest-descent.html">1.9 Steepest Descent Hill Climbing</a></li>
+<li><a href="../pages/01-10-anwendung-hill-climbing.html">1.10 Aplicación: Hill Climbing interactivo</a></li>
+<li><a href="../pages/01-11-multimodalitaet-und-population.html">1.11 Multimodalidad y población</a></li>
+<li><a href="../pages/01-12-iterative-anpassung-und-population.html">1.12 Adaptación iterativa y población</a></li>
+<li><a href="../pages/01-13-variation-und-rekombination.html">1.13 Variación, selección y recombinación</a></li>
+<li><a href="../pages/01-14-quiz.html">1.14 Cuestionario: Introducción</a></li>
+</ul>
+</details>
+<details class="sidebar-group"><summary class="sidebar-chapter"><span class="sidebar-chapter-num">2.</span> Algoritmos genéticos</summary>
+<ul class="sidebar-lessons">
+<li><a href="../pages/02-01-geschichte-der-genetischen-algorithmen.html">2.1 Historia de los algoritmos genéticos</a></li>
+<li><a href="../pages/02-02-der-ga-algorithmus.html">2.2 El algoritmo AG</a></li>
+<li><a href="../pages/02-03-initialisierung-und-abbruch.html">2.3 Inicialización y parada</a></li>
+<li><a href="../pages/02-04-fitness-und-kostenfunktion.html">2.4 Función de aptitud y función de coste</a></li>
+<li><a href="../pages/02-05-selektion-rekombination-mutation.html">2.5 Selección, recombinación, mutación</a></li>
+<li><a href="../pages/02-06-elitismus-und-kodierung.html">2.6 Elitismo y codificación</a></li>
+<li><a href="../pages/02-07-anwendung-ga.html">2.7 Aplicación: un mini-AG interactivo</a></li>
+<li><a href="../pages/02-08-differential-evolution.html">2.8 Differential Evolution</a></li>
+<li><a href="../pages/02-09-de-mutation-vererbung-selektion.html">2.9 DE: mutación, herencia, selección</a></li>
+<li><a href="../pages/02-10-quiz.html">2.10 Cuestionario: Algoritmos genéticos</a></li>
+</ul>
+</details>
+<details class="sidebar-group"><summary class="sidebar-chapter"><span class="sidebar-chapter-num">3.</span> Programación evolutiva</summary>
+<ul class="sidebar-lessons">
+<li><a href="../pages/03-01-definition-eines-endlichen-automaten.html">3.1 Definición de un autómata finito</a></li>
+<li><a href="../pages/03-02-zustandsdiagramm.html">3.2 Diagrama de estados</a></li>
+<li><a href="../pages/03-03-arten-und-anwendung.html">3.3 Tipos de autómatas finitos</a></li>
+<li><a href="../pages/03-04-anwendung-fsm.html">3.4 Aplicación: FSM interactivo</a></li>
+<li><a href="../pages/03-05-quiz.html">3.5 Cuestionario: Programación evolutiva</a></li>
+</ul>
+</details>
+<details class="sidebar-group"><summary class="sidebar-chapter"><span class="sidebar-chapter-num">4.</span> Algoritmos neuroevolutivos</summary>
+<ul class="sidebar-lessons">
+<li><a href="../pages/04-01-perzeptron.html">4.1 El perceptrón</a></li>
+<li><a href="../pages/04-02-aktivierungsfunktionen.html">4.2 Funciones de activación</a></li>
+<li><a href="../pages/04-03-multilayer-perceptrons.html">4.3 Multilayer Perceptrons</a></li>
+<li><a href="../pages/04-04-training-von-knn.html">4.4 Entrenamiento de ARN</a></li>
+<li><a href="../pages/04-05-neat-grundlagen.html">4.5 NEAT: fundamentos</a></li>
+<li><a href="../pages/04-06-neat-drei-eigenheiten.html">4.6 NEAT: tres peculiaridades</a></li>
+<li><a href="../pages/04-07-neat-algorithmus.html">4.7 NEAT: el algoritmo</a></li>
+<li><a href="../pages/04-08-quiz.html">4.8 Cuestionario: Neuroevolución</a></li>
+</ul>
+</details>
+<details class="sidebar-group" open><summary class="sidebar-chapter"><span class="sidebar-chapter-num">5.</span> Problemas de optimización especiales</summary>
+<ul class="sidebar-lessons">
+<li><a href="../pages/05-01-randbedingungen.html">5.1 Restricciones</a></li>
+<li><a href="../pages/05-02-eigenschaften-von-randbedingungen.html">5.2 Propiedades de las restricciones</a></li>
+<li><a href="../pages/05-03-restriktive-methoden.html">5.3 Métodos restrictivos</a></li>
+<li><a href="../pages/05-04-tolerante-methoden.html">5.4 Métodos tolerantes</a></li>
+<li><a href="../pages/05-05-dekoder-und-straf.html">5.5 Enfoque de decodificador y funciones de penalización</a></li>
+<li><a href="../pages/05-06-mehrzieloptimierung.html">5.6 Optimización multiobjetivo</a></li>
+<li class="active"><a href="../pages/05-07-pareto-dominanz-und-front.html">5.7 Dominancia de Pareto y frente de Pareto</a></li>
+<li><a href="../pages/05-08-techniken-zur-mehrzieloptimierung.html">5.8 Técnicas para la optimización multiobjetivo</a></li>
+<li><a href="../pages/05-09-hypervolume.html">5.9 Hipervolumen</a></li>
+<li><a href="../pages/05-10-zeitabhaengige-probleme.html">5.10 Problemas de optimización dependientes del tiempo</a></li>
+<li><a href="../pages/05-11-approximative-bewertung.html">5.11 Evaluación aproximada</a></li>
+<li><a href="../pages/05-12-koevolution.html">5.12 Coevolución y casos de prueba</a></li>
+<li><a href="../pages/05-13-quiz.html">5.13 Cuestionario: Problemas de optimización especiales</a></li>
+</ul>
+</details>
+<details class="sidebar-group"><summary class="sidebar-chapter"><span class="sidebar-chapter-num">6.</span> Aplicación</summary>
+<ul class="sidebar-lessons">
+<li><a href="../pages/06-01-check-for-bugs.html">6.1 ¡Busca errores!</a></li>
+<li><a href="../pages/06-02-umgang-mit-zufall.html">6.2 Trato con el azar</a></li>
+<li><a href="../pages/06-03-parameter-und-aenderungen.html">6.3 Parámetros y cambios</a></li>
+<li><a href="../pages/06-04-population-und-diversitaet.html">6.4 Población y diversidad</a></li>
+<li><a href="../pages/06-05-problem-spezifisches-wissen.html">6.5 Aprovechar el conocimiento específico del problema</a></li>
+<li><a href="../pages/06-06-ergebnisse-sichern.html">6.6 Asegurar los resultados</a></li>
+<li><a href="../pages/06-07-statistik-und-dokumentation.html">6.7 Estadística y documentación</a></li>
+<li><a href="../pages/06-08-theorie-und-praxis.html">6.8 Teoría y práctica en la investigación sobre AE</a></li>
+<li><a href="../pages/06-09-no-free-lunch.html">6.9 Teorema de no free lunch</a></li>
+<li><a href="../pages/06-10-monte-carlo-simulation.html">6.10 Simulación Monte Carlo</a></li>
+<li><a href="../pages/06-11-fallstudie-owas.html">6.11 Estudio de caso: clasificación de posturas OWAS</a></li>
+<li><a href="../pages/06-12-fallstudie-pid-regler.html">6.12 Estudio de caso: optimización en línea de un controlador PID</a></li>
+<li><a href="../pages/06-13-quiz.html">6.13 Cuestionario: Aplicación</a></li>
+</ul>
+</details>
+</nav>
+<main class="content" id="inhalt">
+<nav class="breadcrumb" aria-label="Ruta de navegación"><a href="../index.html">Algoritmos evolutivos</a> <span aria-hidden="true">›</span> Problemas de optimización especiales <span aria-hidden="true">›</span> <span aria-current="page">5.7 Dominancia de Pareto y frente de Pareto</span></nav>
+<nav class="lang-switch" aria-label="Idioma"><span class="lang-switch-label">Idioma</span> <a href="../../de/pages/05-07-pareto-dominanz-und-front.html" hreflang="de" title="Deutsch">DE</a> <a href="../../en/pages/05-07-pareto-dominanz-und-front.html" hreflang="en" title="English">EN</a> <a href="../../fr/pages/05-07-pareto-dominanz-und-front.html" hreflang="fr" title="Français">FR</a> <span class="lang-current" aria-current="page">ES</span> <a href="../../it/pages/05-07-pareto-dominanz-und-front.html" hreflang="it" title="Italiano">IT</a> <a href="../../pt/pages/05-07-pareto-dominanz-und-front.html" hreflang="pt" title="Português">PT</a> <a href="../../ru/pages/05-07-pareto-dominanz-und-front.html" hreflang="ru" title="Русский">RU</a> <a href="../../uk/pages/05-07-pareto-dominanz-und-front.html" hreflang="uk" title="Українська">UK</a> <a href="../../ar/pages/05-07-pareto-dominanz-und-front.html" hreflang="ar" title="العربية">AR</a> <a class="lang-all" href="../../index.html">Todos los idiomas</a></nav>
+<article>
+<h1>5.7 Dominancia de Pareto y frente de Pareto</h1>
+<h2>Dominancia de Pareto</h2>
+<p>Un individuo B <strong>domina</strong> a un individuo A si respecto a al menos una función de evaluación es mejor que A y en las demás no es peor.</p>
+<p>Formalmente:</p>
+<pre><code>B &gt;dom A  ⟺  para todo 1 ≤ i ≤ k: F_i(B.G) ≥ F_i(A.G)
+           y  existe un 1 ≤ i ≤ k: F_i(B.G) &gt; F_i(A.G)</code></pre>
+<h2>Frente de Pareto</h2>
+<p>A la inversa, formulamos el conjunto de los <strong>candidatos a solución no dominados</strong>:</p>
+<pre><code>nichtdom(P) := { A ∈ P | para todo B ∈ P se cumple: no (B &gt;dom A) }</code></pre>
+<figure class="gen-figure"><svg role="img" aria-label="Frente de Pareto: soluciones no dominadas en el espacio de dos objetivos; las soluciones dominadas se hallan en la región dominada" viewBox="0 0 680 520" xmlns="http://www.w3.org/2000/svg">
+  
+  <defs>
+    <marker id="pa-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--accent)"/>
+    </marker>
+    <marker id="pa-arrow-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--muted)"/>
+    </marker>
+  </defs>
+
+  
+  <polygon points="80,440 200,340 280,260 370,200 460,160 540,110 540,440" fill="var(--muted)" fill-opacity="0.08" stroke="none"/>
+  <text x="330" y="415" fill="var(--muted)" font-size="13">dominated region</text>
+
+  
+  <line x1="80" y1="440" x2="625" y2="440" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#pa-arrow-axis)"/>
+  <line x1="80" y1="440" x2="80" y2="55" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#pa-arrow-axis)"/>
+  <text x="352" y="478" fill="var(--muted)" font-size="13" text-anchor="middle">objective 1 (maximize)</text>
+  <text x="40" y="247" fill="var(--muted)" font-size="13" text-anchor="middle" transform="rotate(-90 40 247)">objective 2 (maximize)</text>
+
+  
+  <polyline points="200,340 280,260 370,200 460,160 540,110" fill="none" stroke="var(--accent-dark)" stroke-width="2.5"/>
+  <circle cx="200" cy="340" r="7" fill="var(--accent)"/>
+  <circle cx="280" cy="260" r="7" fill="var(--accent)"/>
+  <circle cx="370" cy="200" r="7" fill="var(--accent)"/>
+  <circle cx="460" cy="160" r="7" fill="var(--accent)"/>
+  <circle cx="540" cy="110" r="7" fill="var(--accent)"/>
+  <text x="430" y="72" fill="var(--text)" font-size="13" text-anchor="middle" font-weight="bold">Pareto front (non-dominated)</text>
+  <line x1="430" y1="82" x2="461" y2="151" stroke="var(--muted)" stroke-width="1"/>
+
+  
+  <circle cx="150" cy="400" r="6" fill="var(--muted)" fill-opacity="0.75"/>
+  <circle cx="220" cy="380" r="6" fill="var(--muted)" fill-opacity="0.75"/>
+  <circle cx="300" cy="330" r="6" fill="var(--muted)" fill-opacity="0.75"/>
+  <circle cx="250" cy="300" r="6" fill="var(--muted)" fill-opacity="0.75"/>
+  <circle cx="350" cy="290" r="6" fill="var(--muted)" fill-opacity="0.75"/>
+  <circle cx="180" cy="300" r="6" fill="var(--muted)" fill-opacity="0.75"/>
+
+  
+  <line x1="364" y1="209" x2="307" y2="321" stroke="var(--accent)" stroke-width="2" marker-end="url(#pa-arrow)"/>
+  <text x="385" y="196" fill="var(--text)" font-size="13">B</text>
+  <text x="283" y="349" fill="var(--text)" font-size="13">A</text>
+  <text x="398" y="272" fill="var(--accent-dark)" font-size="13">B dominates A</text>
+</svg><figcaption>Frente de Pareto: soluciones no dominadas en el espacio de dos objetivos; las soluciones dominadas se hallan en la región dominada</figcaption></figure>
+<ul><li>A <em>nichtdom(Ω)</em> lo llamamos el <strong>frente de Pareto</strong>.</li><li>La optimización multiobjetivo significa: encontrar un candidato a solución "razonable" <strong>en el frente de Pareto</strong>.</li></ul>
+<div class="done-box" data-done-toggle hidden><button type="button" class="done-toggle" data-done aria-pressed="false"><span class="done-check" aria-hidden="true">✓</span><span data-done-label></span></button></div>
+</article>
+<nav class="pager" aria-label="Anterior/siguiente"><a class="pager-prev" href="05-06-mehrzieloptimierung.html">← 5.6 Optimización multiobjetivo</a><a class="pager-next" href="05-08-techniken-zur-mehrzieloptimierung.html">5.8 Técnicas para la optimización multiobjetivo →</a></nav>
+<footer class="page-footer">
+<p>Algoritmos evolutivos · Semestre de verano 2027 · Prof. Dr.-Ing. Christian Lins</p>
+</footer>
+</main>
+<aside class="progress-rail" aria-label="Progreso de aprendizaje">
+<div class="progress-rail-inner">
+<p class="progress-rail-title">Progreso de aprendizaje</p>
+<div class="progress-bar" role="img" aria-label="Progreso de aprendizaje"><span class="progress-bar-fill" data-progress-bar></span></div>
+<p class="progress-rail-count" data-progress>– de – lecciones completadas</p>
+</div>
+</aside>
+</div>
+</body>
+</html>

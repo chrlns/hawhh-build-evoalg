@@ -1,0 +1,615 @@
+{
+  "module": {
+    "id": "evo-algorithms",
+    "title": "Algoritmos evolutivos",
+    "semester": "Semestre de verano 2027"
+  },
+  "language": "es",
+  "chapters": [
+    {
+      "id": "01-einfuehrung",
+      "title": "Introducción a los algoritmos evolutivos",
+      "lessons": [
+        "01-01-anpassung-durch-mutation-und-selektion",
+        "01-02-darwin-wallace-und-mendel",
+        "01-03-was-ist-ein-algorithmus",
+        "01-04-ea-als-heuristiken",
+        "01-05-vier-grundeigenschaften",
+        "01-06-klassische-varianten",
+        "01-07-bergsteiger-metapher",
+        "01-08-bergsteiger-algorithmus",
+        "01-09-steepest-descent",
+        "01-10-anwendung-hill-climbing",
+        "01-11-multimodalitaet-und-population",
+        "01-12-iterative-anpassung-und-population",
+        "01-13-variation-und-rekombination",
+        "01-14-quiz"
+      ]
+    },
+    {
+      "id": "02-genetische-algorithmen",
+      "title": "Algoritmos genéticos",
+      "lessons": [
+        "02-01-geschichte-der-genetischen-algorithmen",
+        "02-02-der-ga-algorithmus",
+        "02-03-initialisierung-und-abbruch",
+        "02-04-fitness-und-kostenfunktion",
+        "02-05-selektion-rekombination-mutation",
+        "02-06-elitismus-und-kodierung",
+        "02-07-anwendung-ga",
+        "02-08-differential-evolution",
+        "02-09-de-mutation-vererbung-selektion",
+        "02-10-quiz"
+      ]
+    },
+    {
+      "id": "03-evolutionaere-programmierung",
+      "title": "Programación evolutiva",
+      "lessons": [
+        "03-01-definition-eines-endlichen-automaten",
+        "03-02-zustandsdiagramm",
+        "03-03-arten-und-anwendung",
+        "03-04-anwendung-fsm",
+        "03-05-quiz"
+      ]
+    },
+    {
+      "id": "04-neuroevolution",
+      "title": "Algoritmos neuroevolutivos",
+      "lessons": [
+        "04-01-perzeptron",
+        "04-02-aktivierungsfunktionen",
+        "04-03-multilayer-perceptrons",
+        "04-04-training-von-knn",
+        "04-05-neat-grundlagen",
+        "04-06-neat-drei-eigenheiten",
+        "04-07-neat-algorithmus",
+        "04-08-quiz"
+      ]
+    },
+    {
+      "id": "05-spezielle-optimierungsprobleme",
+      "title": "Problemas de optimización especiales",
+      "lessons": [
+        "05-01-randbedingungen",
+        "05-02-eigenschaften-von-randbedingungen",
+        "05-03-restriktive-methoden",
+        "05-04-tolerante-methoden",
+        "05-05-dekoder-und-straf",
+        "05-06-mehrzieloptimierung",
+        "05-07-pareto-dominanz-und-front",
+        "05-08-techniken-zur-mehrzieloptimierung",
+        "05-09-hypervolume",
+        "05-10-zeitabhaengige-probleme",
+        "05-11-approximative-bewertung",
+        "05-12-koevolution",
+        "05-13-quiz"
+      ]
+    },
+    {
+      "id": "06-anwendung",
+      "title": "Aplicación",
+      "lessons": [
+        "06-01-check-for-bugs",
+        "06-02-umgang-mit-zufall",
+        "06-03-parameter-und-aenderungen",
+        "06-04-population-und-diversitaet",
+        "06-05-problem-spezifisches-wissen",
+        "06-06-ergebnisse-sichern",
+        "06-07-statistik-und-dokumentation",
+        "06-08-theorie-und-praxis",
+        "06-09-no-free-lunch",
+        "06-10-monte-carlo-simulation",
+        "06-11-fallstudie-owas",
+        "06-12-fallstudie-pid-regler",
+        "06-13-quiz"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "chapter": 1,
+      "chapter_id": "01-einfuehrung",
+      "chapter_title": "Introducción a los algoritmos evolutivos",
+      "number": "1.1",
+      "slug": "01-01-anpassung-durch-mutation-und-selektion",
+      "title": "Adaptación mediante mutación y selección"
+    },
+    {
+      "chapter": 1,
+      "chapter_id": "01-einfuehrung",
+      "chapter_title": "Introducción a los algoritmos evolutivos",
+      "number": "1.2",
+      "slug": "01-02-darwin-wallace-und-mendel",
+      "title": "Darwin, Wallace y Mendel"
+    },
+    {
+      "chapter": 1,
+      "chapter_id": "01-einfuehrung",
+      "chapter_title": "Introducción a los algoritmos evolutivos",
+      "number": "1.3",
+      "slug": "01-03-was-ist-ein-algorithmus",
+      "title": "¿Qué es un algoritmo?"
+    },
+    {
+      "chapter": 1,
+      "chapter_id": "01-einfuehrung",
+      "chapter_title": "Introducción a los algoritmos evolutivos",
+      "number": "1.4",
+      "slug": "01-04-ea-als-heuristiken",
+      "title": "Los algoritmos evolutivos como heurísticas"
+    },
+    {
+      "chapter": 1,
+      "chapter_id": "01-einfuehrung",
+      "chapter_title": "Introducción a los algoritmos evolutivos",
+      "number": "1.5",
+      "slug": "01-05-vier-grundeigenschaften",
+      "title": "Cuatro características comunes"
+    },
+    {
+      "chapter": 1,
+      "chapter_id": "01-einfuehrung",
+      "chapter_title": "Introducción a los algoritmos evolutivos",
+      "number": "1.6",
+      "slug": "01-06-klassische-varianten",
+      "title": "Las variantes clásicas"
+    },
+    {
+      "chapter": 1,
+      "chapter_id": "01-einfuehrung",
+      "chapter_title": "Introducción a los algoritmos evolutivos",
+      "number": "1.7",
+      "slug": "01-07-bergsteiger-metapher",
+      "title": "Escalar la montaña entre la niebla"
+    },
+    {
+      "chapter": 1,
+      "chapter_id": "01-einfuehrung",
+      "chapter_title": "Introducción a los algoritmos evolutivos",
+      "number": "1.8",
+      "slug": "01-08-bergsteiger-algorithmus",
+      "title": "El algoritmo del montañista"
+    },
+    {
+      "chapter": 1,
+      "chapter_id": "01-einfuehrung",
+      "chapter_title": "Introducción a los algoritmos evolutivos",
+      "number": "1.9",
+      "slug": "01-09-steepest-descent",
+      "title": "Steepest Descent Hill Climbing"
+    },
+    {
+      "chapter": 1,
+      "chapter_id": "01-einfuehrung",
+      "chapter_title": "Introducción a los algoritmos evolutivos",
+      "number": "1.10",
+      "slug": "01-10-anwendung-hill-climbing",
+      "title": "Aplicación: Hill Climbing interactivo"
+    },
+    {
+      "chapter": 1,
+      "chapter_id": "01-einfuehrung",
+      "chapter_title": "Introducción a los algoritmos evolutivos",
+      "number": "1.11",
+      "slug": "01-11-multimodalitaet-und-population",
+      "title": "Multimodalidad y población"
+    },
+    {
+      "chapter": 1,
+      "chapter_id": "01-einfuehrung",
+      "chapter_title": "Introducción a los algoritmos evolutivos",
+      "number": "1.12",
+      "slug": "01-12-iterative-anpassung-und-population",
+      "title": "Adaptación iterativa y población"
+    },
+    {
+      "chapter": 1,
+      "chapter_id": "01-einfuehrung",
+      "chapter_title": "Introducción a los algoritmos evolutivos",
+      "number": "1.13",
+      "slug": "01-13-variation-und-rekombination",
+      "title": "Variación, selección y recombinación"
+    },
+    {
+      "chapter": 1,
+      "chapter_id": "01-einfuehrung",
+      "chapter_title": "Introducción a los algoritmos evolutivos",
+      "number": "1.14",
+      "slug": "01-14-quiz",
+      "title": "Cuestionario: Introducción"
+    },
+    {
+      "chapter": 2,
+      "chapter_id": "02-genetische-algorithmen",
+      "chapter_title": "Algoritmos genéticos",
+      "number": "2.1",
+      "slug": "02-01-geschichte-der-genetischen-algorithmen",
+      "title": "Historia de los algoritmos genéticos"
+    },
+    {
+      "chapter": 2,
+      "chapter_id": "02-genetische-algorithmen",
+      "chapter_title": "Algoritmos genéticos",
+      "number": "2.2",
+      "slug": "02-02-der-ga-algorithmus",
+      "title": "El algoritmo AG"
+    },
+    {
+      "chapter": 2,
+      "chapter_id": "02-genetische-algorithmen",
+      "chapter_title": "Algoritmos genéticos",
+      "number": "2.3",
+      "slug": "02-03-initialisierung-und-abbruch",
+      "title": "Inicialización y parada"
+    },
+    {
+      "chapter": 2,
+      "chapter_id": "02-genetische-algorithmen",
+      "chapter_title": "Algoritmos genéticos",
+      "number": "2.4",
+      "slug": "02-04-fitness-und-kostenfunktion",
+      "title": "Función de aptitud y función de coste"
+    },
+    {
+      "chapter": 2,
+      "chapter_id": "02-genetische-algorithmen",
+      "chapter_title": "Algoritmos genéticos",
+      "number": "2.5",
+      "slug": "02-05-selektion-rekombination-mutation",
+      "title": "Selección, recombinación, mutación"
+    },
+    {
+      "chapter": 2,
+      "chapter_id": "02-genetische-algorithmen",
+      "chapter_title": "Algoritmos genéticos",
+      "number": "2.6",
+      "slug": "02-06-elitismus-und-kodierung",
+      "title": "Elitismo y codificación"
+    },
+    {
+      "chapter": 2,
+      "chapter_id": "02-genetische-algorithmen",
+      "chapter_title": "Algoritmos genéticos",
+      "number": "2.7",
+      "slug": "02-07-anwendung-ga",
+      "title": "Aplicación: un mini-AG interactivo"
+    },
+    {
+      "chapter": 2,
+      "chapter_id": "02-genetische-algorithmen",
+      "chapter_title": "Algoritmos genéticos",
+      "number": "2.8",
+      "slug": "02-08-differential-evolution",
+      "title": "Differential Evolution"
+    },
+    {
+      "chapter": 2,
+      "chapter_id": "02-genetische-algorithmen",
+      "chapter_title": "Algoritmos genéticos",
+      "number": "2.9",
+      "slug": "02-09-de-mutation-vererbung-selektion",
+      "title": "DE: mutación, herencia, selección"
+    },
+    {
+      "chapter": 2,
+      "chapter_id": "02-genetische-algorithmen",
+      "chapter_title": "Algoritmos genéticos",
+      "number": "2.10",
+      "slug": "02-10-quiz",
+      "title": "Cuestionario: Algoritmos genéticos"
+    },
+    {
+      "chapter": 3,
+      "chapter_id": "03-evolutionaere-programmierung",
+      "chapter_title": "Programación evolutiva",
+      "number": "3.1",
+      "slug": "03-01-definition-eines-endlichen-automaten",
+      "title": "Definición de un autómata finito"
+    },
+    {
+      "chapter": 3,
+      "chapter_id": "03-evolutionaere-programmierung",
+      "chapter_title": "Programación evolutiva",
+      "number": "3.2",
+      "slug": "03-02-zustandsdiagramm",
+      "title": "Diagrama de estados"
+    },
+    {
+      "chapter": 3,
+      "chapter_id": "03-evolutionaere-programmierung",
+      "chapter_title": "Programación evolutiva",
+      "number": "3.3",
+      "slug": "03-03-arten-und-anwendung",
+      "title": "Tipos de autómatas finitos"
+    },
+    {
+      "chapter": 3,
+      "chapter_id": "03-evolutionaere-programmierung",
+      "chapter_title": "Programación evolutiva",
+      "number": "3.4",
+      "slug": "03-04-anwendung-fsm",
+      "title": "Aplicación: FSM interactivo"
+    },
+    {
+      "chapter": 3,
+      "chapter_id": "03-evolutionaere-programmierung",
+      "chapter_title": "Programación evolutiva",
+      "number": "3.5",
+      "slug": "03-05-quiz",
+      "title": "Cuestionario: Programación evolutiva"
+    },
+    {
+      "chapter": 4,
+      "chapter_id": "04-neuroevolution",
+      "chapter_title": "Algoritmos neuroevolutivos",
+      "number": "4.1",
+      "slug": "04-01-perzeptron",
+      "title": "El perceptrón"
+    },
+    {
+      "chapter": 4,
+      "chapter_id": "04-neuroevolution",
+      "chapter_title": "Algoritmos neuroevolutivos",
+      "number": "4.2",
+      "slug": "04-02-aktivierungsfunktionen",
+      "title": "Funciones de activación"
+    },
+    {
+      "chapter": 4,
+      "chapter_id": "04-neuroevolution",
+      "chapter_title": "Algoritmos neuroevolutivos",
+      "number": "4.3",
+      "slug": "04-03-multilayer-perceptrons",
+      "title": "Multilayer Perceptrons"
+    },
+    {
+      "chapter": 4,
+      "chapter_id": "04-neuroevolution",
+      "chapter_title": "Algoritmos neuroevolutivos",
+      "number": "4.4",
+      "slug": "04-04-training-von-knn",
+      "title": "Entrenamiento de ARN"
+    },
+    {
+      "chapter": 4,
+      "chapter_id": "04-neuroevolution",
+      "chapter_title": "Algoritmos neuroevolutivos",
+      "number": "4.5",
+      "slug": "04-05-neat-grundlagen",
+      "title": "NEAT: fundamentos"
+    },
+    {
+      "chapter": 4,
+      "chapter_id": "04-neuroevolution",
+      "chapter_title": "Algoritmos neuroevolutivos",
+      "number": "4.6",
+      "slug": "04-06-neat-drei-eigenheiten",
+      "title": "NEAT: tres peculiaridades"
+    },
+    {
+      "chapter": 4,
+      "chapter_id": "04-neuroevolution",
+      "chapter_title": "Algoritmos neuroevolutivos",
+      "number": "4.7",
+      "slug": "04-07-neat-algorithmus",
+      "title": "NEAT: el algoritmo"
+    },
+    {
+      "chapter": 4,
+      "chapter_id": "04-neuroevolution",
+      "chapter_title": "Algoritmos neuroevolutivos",
+      "number": "4.8",
+      "slug": "04-08-quiz",
+      "title": "Cuestionario: Neuroevolución"
+    },
+    {
+      "chapter": 5,
+      "chapter_id": "05-spezielle-optimierungsprobleme",
+      "chapter_title": "Problemas de optimización especiales",
+      "number": "5.1",
+      "slug": "05-01-randbedingungen",
+      "title": "Restricciones"
+    },
+    {
+      "chapter": 5,
+      "chapter_id": "05-spezielle-optimierungsprobleme",
+      "chapter_title": "Problemas de optimización especiales",
+      "number": "5.2",
+      "slug": "05-02-eigenschaften-von-randbedingungen",
+      "title": "Propiedades de las restricciones"
+    },
+    {
+      "chapter": 5,
+      "chapter_id": "05-spezielle-optimierungsprobleme",
+      "chapter_title": "Problemas de optimización especiales",
+      "number": "5.3",
+      "slug": "05-03-restriktive-methoden",
+      "title": "Métodos restrictivos"
+    },
+    {
+      "chapter": 5,
+      "chapter_id": "05-spezielle-optimierungsprobleme",
+      "chapter_title": "Problemas de optimización especiales",
+      "number": "5.4",
+      "slug": "05-04-tolerante-methoden",
+      "title": "Métodos tolerantes"
+    },
+    {
+      "chapter": 5,
+      "chapter_id": "05-spezielle-optimierungsprobleme",
+      "chapter_title": "Problemas de optimización especiales",
+      "number": "5.5",
+      "slug": "05-05-dekoder-und-straf",
+      "title": "Enfoque de decodificador y funciones de penalización"
+    },
+    {
+      "chapter": 5,
+      "chapter_id": "05-spezielle-optimierungsprobleme",
+      "chapter_title": "Problemas de optimización especiales",
+      "number": "5.6",
+      "slug": "05-06-mehrzieloptimierung",
+      "title": "Optimización multiobjetivo"
+    },
+    {
+      "chapter": 5,
+      "chapter_id": "05-spezielle-optimierungsprobleme",
+      "chapter_title": "Problemas de optimización especiales",
+      "number": "5.7",
+      "slug": "05-07-pareto-dominanz-und-front",
+      "title": "Dominancia de Pareto y frente de Pareto"
+    },
+    {
+      "chapter": 5,
+      "chapter_id": "05-spezielle-optimierungsprobleme",
+      "chapter_title": "Problemas de optimización especiales",
+      "number": "5.8",
+      "slug": "05-08-techniken-zur-mehrzieloptimierung",
+      "title": "Técnicas para la optimización multiobjetivo"
+    },
+    {
+      "chapter": 5,
+      "chapter_id": "05-spezielle-optimierungsprobleme",
+      "chapter_title": "Problemas de optimización especiales",
+      "number": "5.9",
+      "slug": "05-09-hypervolume",
+      "title": "Hipervolumen"
+    },
+    {
+      "chapter": 5,
+      "chapter_id": "05-spezielle-optimierungsprobleme",
+      "chapter_title": "Problemas de optimización especiales",
+      "number": "5.10",
+      "slug": "05-10-zeitabhaengige-probleme",
+      "title": "Problemas de optimización dependientes del tiempo"
+    },
+    {
+      "chapter": 5,
+      "chapter_id": "05-spezielle-optimierungsprobleme",
+      "chapter_title": "Problemas de optimización especiales",
+      "number": "5.11",
+      "slug": "05-11-approximative-bewertung",
+      "title": "Evaluación aproximada"
+    },
+    {
+      "chapter": 5,
+      "chapter_id": "05-spezielle-optimierungsprobleme",
+      "chapter_title": "Problemas de optimización especiales",
+      "number": "5.12",
+      "slug": "05-12-koevolution",
+      "title": "Coevolución y casos de prueba"
+    },
+    {
+      "chapter": 5,
+      "chapter_id": "05-spezielle-optimierungsprobleme",
+      "chapter_title": "Problemas de optimización especiales",
+      "number": "5.13",
+      "slug": "05-13-quiz",
+      "title": "Cuestionario: Problemas de optimización especiales"
+    },
+    {
+      "chapter": 6,
+      "chapter_id": "06-anwendung",
+      "chapter_title": "Aplicación",
+      "number": "6.1",
+      "slug": "06-01-check-for-bugs",
+      "title": "¡Busca errores!"
+    },
+    {
+      "chapter": 6,
+      "chapter_id": "06-anwendung",
+      "chapter_title": "Aplicación",
+      "number": "6.2",
+      "slug": "06-02-umgang-mit-zufall",
+      "title": "Trato con el azar"
+    },
+    {
+      "chapter": 6,
+      "chapter_id": "06-anwendung",
+      "chapter_title": "Aplicación",
+      "number": "6.3",
+      "slug": "06-03-parameter-und-aenderungen",
+      "title": "Parámetros y cambios"
+    },
+    {
+      "chapter": 6,
+      "chapter_id": "06-anwendung",
+      "chapter_title": "Aplicación",
+      "number": "6.4",
+      "slug": "06-04-population-und-diversitaet",
+      "title": "Población y diversidad"
+    },
+    {
+      "chapter": 6,
+      "chapter_id": "06-anwendung",
+      "chapter_title": "Aplicación",
+      "number": "6.5",
+      "slug": "06-05-problem-spezifisches-wissen",
+      "title": "Aprovechar el conocimiento específico del problema"
+    },
+    {
+      "chapter": 6,
+      "chapter_id": "06-anwendung",
+      "chapter_title": "Aplicación",
+      "number": "6.6",
+      "slug": "06-06-ergebnisse-sichern",
+      "title": "Asegurar los resultados"
+    },
+    {
+      "chapter": 6,
+      "chapter_id": "06-anwendung",
+      "chapter_title": "Aplicación",
+      "number": "6.7",
+      "slug": "06-07-statistik-und-dokumentation",
+      "title": "Estadística y documentación"
+    },
+    {
+      "chapter": 6,
+      "chapter_id": "06-anwendung",
+      "chapter_title": "Aplicación",
+      "number": "6.8",
+      "slug": "06-08-theorie-und-praxis",
+      "title": "Teoría y práctica en la investigación sobre AE"
+    },
+    {
+      "chapter": 6,
+      "chapter_id": "06-anwendung",
+      "chapter_title": "Aplicación",
+      "number": "6.9",
+      "slug": "06-09-no-free-lunch",
+      "title": "Teorema de no free lunch"
+    },
+    {
+      "chapter": 6,
+      "chapter_id": "06-anwendung",
+      "chapter_title": "Aplicación",
+      "number": "6.10",
+      "slug": "06-10-monte-carlo-simulation",
+      "title": "Simulación Monte Carlo"
+    },
+    {
+      "chapter": 6,
+      "chapter_id": "06-anwendung",
+      "chapter_title": "Aplicación",
+      "number": "6.11",
+      "slug": "06-11-fallstudie-owas",
+      "title": "Estudio de caso: clasificación de posturas OWAS"
+    },
+    {
+      "chapter": 6,
+      "chapter_id": "06-anwendung",
+      "chapter_title": "Aplicación",
+      "number": "6.12",
+      "slug": "06-12-fallstudie-pid-regler",
+      "title": "Estudio de caso: optimización en línea de un controlador PID"
+    },
+    {
+      "chapter": 6,
+      "chapter_id": "06-anwendung",
+      "chapter_title": "Aplicación",
+      "number": "6.13",
+      "slug": "06-13-quiz",
+      "title": "Cuestionario: Aplicación"
+    }
+  ]
+}

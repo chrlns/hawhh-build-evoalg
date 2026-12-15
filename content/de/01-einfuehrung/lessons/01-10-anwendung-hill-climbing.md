@@ -1,4 +1,4 @@
-Auf der vorigen Seite haben wir den *steepest descent hill climbing* algorithmus kennengelernt. Hieran können Sie ihn direkt im Browser aus: Das Beispiel minimiert die einfache Funktion `f(x) = x²` in JavaScript.
+Auf der vorigen Seite haben wir den *steepest descent hill climbing* algorithmus kennengelernt. Hier können Sie ihn direkt im Browser ausprobieren: Das Beispiel minimiert die einfache Funktion `f(x) = x²` in JavaScript.
 
 Bearbeiten Sie den Code — etwa die Schrittweite ε oder die Startposition — und führen Sie ihn aus. Beobachten Sie, was passiert, wenn ε sehr klein oder sehr groß gewählt wird.
 

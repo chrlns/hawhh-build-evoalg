@@ -1,0 +1,49 @@
+{
+  "id": "02-genetische-algorithmen",
+  "title": "Algoritmi genetici",
+  "description": "L'algoritmo genetico dallo pseudocodice a concetti come l'elitismo — e la Differential Evolution.",
+  "source": "materials/04_Skript/EvolAlgo/02_genetischeAlgorithmen.tex",
+  "machine_translated": true,
+  "lessons": [
+    {
+      "slug": "02-01-geschichte-der-genetischen-algorithmen",
+      "title": "Storia degli algoritmi genetici"
+    },
+    {
+      "slug": "02-02-der-ga-algorithmus",
+      "title": "L'algoritmo GA"
+    },
+    {
+      "slug": "02-03-initialisierung-und-abbruch",
+      "title": "Inizializzazione e arresto"
+    },
+    {
+      "slug": "02-04-fitness-und-kostenfunktion",
+      "title": "Funzione di fitness e funzione di costo"
+    },
+    {
+      "slug": "02-05-selektion-rekombination-mutation",
+      "title": "Selezione, ricombinazione, mutazione"
+    },
+    {
+      "slug": "02-06-elitismus-und-kodierung",
+      "title": "Elitismo e codifica"
+    },
+    {
+      "slug": "02-07-anwendung-ga",
+      "title": "Applicazione: un mini-GA interattivo"
+    },
+    {
+      "slug": "02-08-differential-evolution",
+      "title": "Differential Evolution"
+    },
+    {
+      "slug": "02-09-de-mutation-vererbung-selektion",
+      "title": "DE: mutazione, ereditarietà, selezione"
+    },
+    {
+      "slug": "02-10-quiz",
+      "title": "Quiz: algoritmi genetici"
+    }
+  ]
+}

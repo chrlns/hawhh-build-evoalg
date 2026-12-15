@@ -1,0 +1,61 @@
+{
+  "id": "06-anwendung",
+  "title": "التطبيق",
+  "description": "إرشادات عملية للتجارب مع الخوارزميات التطورية، ونظرية «لا غداء مجاني»، ومحاكاة مونت كارلو، ودراستا حالة من البحث.",
+  "source": "materials/01_Vorlesung/VL_EvoAlg_6_Anwendung.pptx",
+  "machine_translated": true,
+  "lessons": [
+    {
+      "slug": "06-01-check-for-bugs",
+      "title": "افحص الأخطاء! (Check for Bugs!)"
+    },
+    {
+      "slug": "06-02-umgang-mit-zufall",
+      "title": "التعامل مع العشوائية"
+    },
+    {
+      "slug": "06-03-parameter-und-aenderungen",
+      "title": "المعاملات والتغييرات"
+    },
+    {
+      "slug": "06-04-population-und-diversitaet",
+      "title": "المجتمع السكاني والتنوع"
+    },
+    {
+      "slug": "06-05-problem-spezifisches-wissen",
+      "title": "استغلال المعرفة الخاصة بالمشكلة"
+    },
+    {
+      "slug": "06-06-ergebnisse-sichern",
+      "title": "تأمين النتائج"
+    },
+    {
+      "slug": "06-07-statistik-und-dokumentation",
+      "title": "الإحصاء والتوثيق"
+    },
+    {
+      "slug": "06-08-theorie-und-praxis",
+      "title": "النظرية والممارسة في بحث الخوارزميات التطورية"
+    },
+    {
+      "slug": "06-09-no-free-lunch",
+      "title": "نظرية لا غداء مجاني (No-Free-Lunch)"
+    },
+    {
+      "slug": "06-10-monte-carlo-simulation",
+      "title": "محاكاة مونت كارلو"
+    },
+    {
+      "slug": "06-11-fallstudie-owas",
+      "title": "دراسة حالة: تصنيف الوضعية OWAS"
+    },
+    {
+      "slug": "06-12-fallstudie-pid-regler",
+      "title": "دراسة حالة: التحسين عبر الإنترنت لمنظم PID"
+    },
+    {
+      "slug": "06-13-quiz",
+      "title": "اختبار: التطبيق"
+    }
+  ]
+}

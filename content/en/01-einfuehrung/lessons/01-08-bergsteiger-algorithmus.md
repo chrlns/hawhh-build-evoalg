@@ -1,3 +1,6 @@
+:::figure{src="hillclimbing-lokale-optima.svg" alt="Fitness landscape with several local and one global optimum: hill climbing gets stuck at the local optimum"}
+:::
+
 ```text
 WHILE summit not reached
     CHOOSE direction with highest slope

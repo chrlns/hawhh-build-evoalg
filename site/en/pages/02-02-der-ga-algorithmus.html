@@ -113,7 +113,7 @@
 </nav>
 <main class="content" id="inhalt">
 <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Evolutionary Algorithms</a> <span aria-hidden="true">›</span> Genetic Algorithms <span aria-hidden="true">›</span> <span aria-current="page">2.2 The GA algorithm</span></nav>
-<nav class="lang-switch" aria-label="Language"><span class="lang-switch-label">Language</span> <a href="../../de/pages/02-02-der-ga-algorithmus.html" hreflang="de" title="Deutsch">DE</a> <span class="lang-current" aria-current="page">EN</span> <a href="../../fr/pages/02-02-der-ga-algorithmus.html" hreflang="fr" title="Français">FR</a> <a class="lang-all" href="../../index.html">All languages</a></nav>
+<nav class="lang-switch" aria-label="Language"><span class="lang-switch-label">Language</span> <a href="../../de/pages/02-02-der-ga-algorithmus.html" hreflang="de" title="Deutsch">DE</a> <span class="lang-current" aria-current="page">EN</span> <a href="../../fr/pages/02-02-der-ga-algorithmus.html" hreflang="fr" title="Français">FR</a> <a href="../../es/pages/02-02-der-ga-algorithmus.html" hreflang="es" title="Español">ES</a> <a href="../../it/pages/02-02-der-ga-algorithmus.html" hreflang="it" title="Italiano">IT</a> <a href="../../pt/pages/02-02-der-ga-algorithmus.html" hreflang="pt" title="Português">PT</a> <a href="../../ru/pages/02-02-der-ga-algorithmus.html" hreflang="ru" title="Русский">RU</a> <a href="../../uk/pages/02-02-der-ga-algorithmus.html" hreflang="uk" title="Українська">UK</a> <a href="../../ar/pages/02-02-der-ga-algorithmus.html" hreflang="ar" title="العربية">AR</a> <a class="lang-all" href="../../index.html">All languages</a></nav>
 <article>
 <h1>2.2 The GA algorithm</h1>
 <p>The basic genetic algorithm can be written as pseudocode (after Simon, <em>Evolutionary Optimization Algorithms</em>):</p>
@@ -130,6 +130,57 @@ WHILE termination criterion not met
     Randomly mutate children with probability p_m
     Population := Kinder
 END WHILE</code></pre>
+<figure class="gen-figure"><svg role="img" aria-label="The genetic algorithm: initialize the population, evaluate fitness, select, recombine, mutate — until the stop criterion is met" viewBox="0 0 860 560" xmlns="http://www.w3.org/2000/svg">
+  
+  <defs>
+    <marker id="ga-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--accent)"/>
+    </marker>
+  </defs>
+
+  
+  <rect x="160" y="20" width="280" height="56" rx="8" fill="var(--bg-soft)" stroke="var(--accent)" stroke-width="2"/>
+  <text x="300" y="43" fill="var(--text)" font-size="14" text-anchor="middle" font-weight="bold">Initialize population</text>
+  <text x="300" y="62" fill="var(--muted)" font-size="12" text-anchor="middle">NP random individuals</text>
+  <line x1="300" y1="76" x2="300" y2="106" stroke="var(--accent)" stroke-width="2" marker-end="url(#ga-arrow)"/>
+
+  
+  <rect x="160" y="110" width="280" height="50" rx="8" fill="var(--bg-soft)" stroke="var(--accent)" stroke-width="2"/>
+  <text x="300" y="140" fill="var(--text)" font-size="14" text-anchor="middle">Evaluate: fitness f(x)</text>
+  <line x1="300" y1="160" x2="300" y2="190" stroke="var(--accent)" stroke-width="2" marker-end="url(#ga-arrow)"/>
+
+  
+  <rect x="160" y="194" width="280" height="50" rx="8" fill="var(--bg-soft)" stroke="var(--accent)" stroke-width="2"/>
+  <text x="300" y="224" fill="var(--text)" font-size="14" text-anchor="middle">Select parents</text>
+  <line x1="300" y1="244" x2="300" y2="274" stroke="var(--accent)" stroke-width="2" marker-end="url(#ga-arrow)"/>
+
+  
+  <rect x="160" y="278" width="280" height="50" rx="8" fill="var(--bg-soft)" stroke="var(--accent)" stroke-width="2"/>
+  <text x="300" y="308" fill="var(--text)" font-size="14" text-anchor="middle">Recombine &#8594; children</text>
+  <line x1="300" y1="328" x2="300" y2="358" stroke="var(--accent)" stroke-width="2" marker-end="url(#ga-arrow)"/>
+
+  
+  <rect x="160" y="362" width="280" height="50" rx="8" fill="var(--bg-soft)" stroke="var(--accent)" stroke-width="2"/>
+  <text x="300" y="382" fill="var(--text)" font-size="14" text-anchor="middle">Mutate children (rate p&#8202;m)</text>
+  <text x="300" y="400" fill="var(--muted)" font-size="12" text-anchor="middle">new population := children</text>
+  <line x1="300" y1="412" x2="300" y2="434" stroke="var(--accent)" stroke-width="2" marker-end="url(#ga-arrow)"/>
+
+  
+  <polygon points="300,438 430,490 300,542 170,490" fill="var(--bg-soft)" stroke="var(--accent-dark)" stroke-width="2"/>
+  <text x="300" y="486" fill="var(--text)" font-size="14" text-anchor="middle">Stop criterion</text>
+  <text x="300" y="504" fill="var(--text)" font-size="14" text-anchor="middle">met?</text>
+
+  
+  <path d="M 430 490 L 680 490 L 680 135 L 444 135" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#ga-arrow)"/>
+  <text x="452" y="480" fill="var(--muted)" font-size="13">no</text>
+  <text x="694" y="310" fill="var(--muted)" font-size="13" text-anchor="middle" transform="rotate(-90 694 310)">next generation</text>
+
+  
+  <line x1="170" y1="490" x2="139" y2="490" stroke="var(--accent)" stroke-width="2" marker-end="url(#ga-arrow)"/>
+  <text x="154" y="478" fill="var(--muted)" font-size="13" text-anchor="middle">yes</text>
+  <rect x="5" y="465" width="132" height="50" rx="8" fill="var(--accent)" stroke="none"/>
+  <text x="71" y="495" fill="var(--on-accent)" font-size="13" text-anchor="middle" font-weight="bold">Best individual</text>
+</svg><figcaption>The genetic algorithm: initialize the population, evaluate fitness, select, recombine, mutate — until the stop criterion is met</figcaption></figure>
 <p>The algorithm shown is unspecific with regard to many of the operations used — in the following, we will discuss the individual decisions in detail.</p>
 <div class="done-box" data-done-toggle hidden><button type="button" class="done-toggle" data-done aria-pressed="false"><span class="done-check" aria-hidden="true">✓</span><span data-done-label></span></button></div>
 </article>

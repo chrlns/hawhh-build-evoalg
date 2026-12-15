@@ -1,0 +1,78 @@
+{
+  "lesson": "01-14-quiz",
+  "machine_translated": true,
+  "items": [
+    {
+      "type": "single-choice",
+      "question": "Che cosa descrisse Gregor Mendel nel 1865 con i suoi esperimenti sul pisello?",
+      "options": [
+        "La teoria della selezione naturale",
+        "L'elemento portatore dell'eredità, che oggi chiamiamo genoma",
+        "La struttura a doppia elica del DNA",
+        "La formazione di nuove specie tramite migrazione"
+      ],
+      "correct": 1,
+      "explanation": "Mendel riconobbe l'elemento portatore per le diverse caratteristiche — il genoma. La struttura del DNA fu scoperta molto più tardi.",
+      "source": "materials/04_Skript/EvolAlgo/01_einfuehrung.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "Perché gli algoritmi evolutivi sono algoritmi euristici?",
+      "options": [
+        "Perché non producono uscite",
+        "Perché la mutazione e la selezione casuali rendono il risultato non esattamente prevedibile",
+        "Perché convergono sempre esattamente",
+        "Perché sono applicabili solo in biologia"
+      ],
+      "correct": 1,
+      "explanation": "Gli EA sono euristiche ispirate alla natura: il caso fa sì che forniscano un risultato approssimativamente buono, ma non prevedibile in modo deterministico.",
+      "source": "materials/04_Skript/EvolAlgo/01_einfuehrung.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "Perché l'algoritmo dell'alpinista arriva ai suoi limiti con funzioni multimodali?",
+      "options": [
+        "Perché è troppo lento",
+        "Perché a causa della strategia di ricerca locale resta bloccato nel minimo più vicino",
+        "Perché le funzioni multimodali non sono differenziabili",
+        "Perché l'ampiezza del passo deve diventare zero"
+      ],
+      "correct": 1,
+      "explanation": "Hill Climbing è una strategia di ricerca locale. Per funzioni multimodali serve inoltre una strategia globale — per esempio più punti di partenza (popolazione).",
+      "source": "materials/04_Skript/EvolAlgo/01_einfuehrung.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "Che effetto ha un'ampiezza del passo ε troppo piccola nello Steepest-Descent-Hill-Climbing?",
+      "options": [
+        "Il minimo viene trovato più rapidamente",
+        "L'obiettivo viene raggiunto con maggiore precisione, ma sono necessarie molte iterazioni",
+        "L'algoritmo salta oltre il minimo",
+        "Non c'è nessun effetto"
+      ],
+      "correct": 1,
+      "explanation": "Ampiezze del passo piccole forniscono risultati più precisi, ma richiedono molte iterazioni. Ampiezze del passo grandi si avvicinano più rapidamente, ma possono saltare oltre.",
+      "source": "materials/04_Skript/EvolAlgo/01_einfuehrung.tex"
+    },
+    {
+      "type": "text",
+      "question": "Come si chiama l'insieme dei candidati soluzione che un algoritmo evolutivo gestisce contemporaneamente? (una parola)",
+      "answer_pattern": "^(population(?:s|en)?|popolazi(?:one|oni))$",
+      "explanation": "L'insieme degli individui (candidati soluzione) si chiama popolazione.",
+      "source": "materials/04_Skript/EvolAlgo/01_einfuehrung.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "In che modo si differenzia la selezione in natura e negli EA?",
+      "options": [
+        "In natura implicita (sopravvivenza dei più adattati), negli EA esplicita (valutazione tramite la funzione obiettivo)",
+        "In natura esplicita, negli EA implicita",
+        "Entrambe identiche",
+        "Negli EA non avviene alcuna selezione"
+      ],
+      "correct": 0,
+      "explanation": "In natura la sopravvivenza seleziona implicitamente; negli EA gli individui vengono valutati esplicitamente con la funzione obiettivo.",
+      "source": "materials/04_Skript/EvolAlgo/01_einfuehrung.tex"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "id": "01-einfuehrung",
+  "title": "Введение в эволюционные алгоритмы",
+  "description": "Биологические основы эволюции, основные принципы эволюционных алгоритмов и алгоритм Hill Climbing.",
+  "source": "materials/04_Skript/EvolAlgo/01_einfuehrung.tex",
+  "machine_translated": true,
+  "lessons": [
+    {
+      "slug": "01-01-anpassung-durch-mutation-und-selektion",
+      "title": "Приспосабливание через мутацию и отбор"
+    },
+    {
+      "slug": "01-02-darwin-wallace-und-mendel",
+      "title": "Дарвин, Уоллес и Мендель"
+    },
+    {
+      "slug": "01-03-was-ist-ein-algorithmus",
+      "title": "Что такое алгоритм?"
+    },
+    {
+      "slug": "01-04-ea-als-heuristiken",
+      "title": "Эволюционные алгоритмы как эвристики"
+    },
+    {
+      "slug": "01-05-vier-grundeigenschaften",
+      "title": "Четыре общих свойства"
+    },
+    {
+      "slug": "01-06-klassische-varianten",
+      "title": "Классические варианты"
+    },
+    {
+      "slug": "01-07-bergsteiger-metapher",
+      "title": "Восхождение в тумане"
+    },
+    {
+      "slug": "01-08-bergsteiger-algorithmus",
+      "title": "Алгоритм восхождения к вершине"
+    },
+    {
+      "slug": "01-09-steepest-descent",
+      "title": "Steepest Descent Hill Climbing"
+    },
+    {
+      "slug": "01-10-anwendung-hill-climbing",
+      "title": "Применение: Hill Climbing интерактивно"
+    },
+    {
+      "slug": "01-11-multimodalitaet-und-population",
+      "title": "Много модальность и популяция"
+    },
+    {
+      "slug": "01-12-iterative-anpassung-und-population",
+      "title": "Итеративное приспосабливание и популяция"
+    },
+    {
+      "slug": "01-13-variation-und-rekombination",
+      "title": "Вариация, отбор и скрещивание"
+    },
+    {
+      "slug": "01-14-quiz",
+      "title": "Тест: введение"
+    }
+  ]
+}

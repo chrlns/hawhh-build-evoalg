@@ -1,0 +1,41 @@
+{
+  "id": "04-neuroevolution",
+  "title": "Нейроэволюционные алгоритмы",
+  "description": "Искусственные нейронные сети в эволюции: основы КНС и алгоритм NEAT для топологии и весов.",
+  "source": "materials/04_Skript/EvolAlgo/06_neuro.tex",
+  "machine_translated": true,
+  "lessons": [
+    {
+      "slug": "04-01-perzeptron",
+      "title": "Перцептрон"
+    },
+    {
+      "slug": "04-02-aktivierungsfunktionen",
+      "title": "Функции активации"
+    },
+    {
+      "slug": "04-03-multilayer-perceptrons",
+      "title": "Multilayer Perceptrons"
+    },
+    {
+      "slug": "04-04-training-von-knn",
+      "title": "Обучение КНС"
+    },
+    {
+      "slug": "04-05-neat-grundlagen",
+      "title": "NEAT: основы"
+    },
+    {
+      "slug": "04-06-neat-drei-eigenheiten",
+      "title": "NEAT: три особенности"
+    },
+    {
+      "slug": "04-07-neat-algorithmus",
+      "title": "NEAT: алгоритм"
+    },
+    {
+      "slug": "04-08-quiz",
+      "title": "Тест: нейроэволюция"
+    }
+  ]
+}

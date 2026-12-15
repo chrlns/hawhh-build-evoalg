@@ -1,0 +1,29 @@
+{
+  "id": "03-evolutionaere-programmierung",
+  "title": "Еволюційне програмування",
+  "description": "Основи скінченних автоматів як модель кодування в еволюційному програмуванні.",
+  "source": "materials/04_Skript/EvolAlgo/03_evolutionaereProgrammierung.tex",
+  "machine_translated": true,
+  "lessons": [
+    {
+      "slug": "03-01-definition-eines-endlichen-automaten",
+      "title": "Визначення скінченного автомата"
+    },
+    {
+      "slug": "03-02-zustandsdiagramm",
+      "title": "Діаграма станів"
+    },
+    {
+      "slug": "03-03-arten-und-anwendung",
+      "title": "Різновиди скінченних автоматів"
+    },
+    {
+      "slug": "03-04-anwendung-fsm",
+      "title": "Застосування: FSM інтерактивно"
+    },
+    {
+      "slug": "03-05-quiz",
+      "title": "Квіз: Еволюційне програмування"
+    }
+  ]
+}

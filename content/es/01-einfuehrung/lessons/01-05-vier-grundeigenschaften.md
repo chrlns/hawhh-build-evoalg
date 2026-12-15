@@ -1,0 +1,6 @@
+De los AE existen docenas de variantes, que sin embargo suelen presentar características comunes con distintos matices:
+
+- **Población de individuos diferentes** (candidatos a solución, agentes): existe una población con *NP* individuos, donde cada individuo representa una posible solución buscada. La solución puede estar codificada de forma directa (fenotipo) o indirecta (genotipo). Los individuos se inicializan por lo general aleatoriamente dentro de un espacio de búsqueda determinado (*exploración*).
+- **Selección de individuos**: se realiza una evaluación de los individuos en función de la cual se seleccionan para producir descendientes o para ser transferidos directamente a la siguiente generación (*explotación*). También puede darse la selección inversa para eliminar a los individuos que no han alcanzado una evaluación mínima (*extinción*).
+- **Herencia de las características de los padres a los individuos hijos**: las características se representan como genoma — en el ordenador como secuencia de bits, vector o tipo de dato estructurado —.
+- **Mutación aleatoria del genoma**: en la transición de una generación a la siguiente se producen mutaciones aleatorias del genoma de algunos (o de todos) los individuos. Así se producen siempre nuevas variaciones de las soluciones; la tasa de mutación se reduce típicamente a medida que avanzan las generaciones.

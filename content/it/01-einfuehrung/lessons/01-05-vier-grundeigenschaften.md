@@ -1,0 +1,6 @@
+Gli EA esistono in dozzine di varianti, che però di solito presentano caratteristiche comuni in diverse gradazioni:
+
+- **Popolazione di individui diversi** (candidati soluzione, agenti): esiste una popolazione con *NP* individui, dove ogni individuo rappresenta una possibile soluzione cercata. La soluzione può essere codificata direttamente (fenotipo) o indirettamente (genotipo). Gli individui di norma vengono inizializzati casualmente all'interno di uno spazio di ricerca stabilito (*esplorazione*).
+- **Selezione degli individui**: avviene una valutazione degli individui, sulla base della quale questi vengono selezionati per produrre successori oppure per essere adottati direttamente nella generazione successiva (*exploitation*). Può avvenire anche la selezione inversa, per rimuovere gli individui che non hanno raggiunto una valutazione minima (*estinzione*).
+- **Trasmissione delle caratteristiche dei genitori agli individui figli**: le caratteristiche vengono rappresentate come genoma — nel computer come sequenza di bit, vettore o tipo di dato strutturato.
+- **Mutazione casuale del genoma**: nel passaggio da una generazione alla successiva ci sono mutazioni casuali del genoma di singoli (o di tutti) individui. Così vengono prodotte sempre nuove variazioni delle soluzioni; il tasso di mutazione viene tipicamente ridotto al crescere della generazione.

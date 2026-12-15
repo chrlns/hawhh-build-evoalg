@@ -1,0 +1,75 @@
+{
+  "lesson": "05-13-quiz",
+  "machine_translated": true,
+  "items": [
+    {
+      "type": "single-choice",
+      "question": "In cosa si differenziano i vincoli rigidi e quelli morbidi?",
+      "options": [
+        "I rigidi devono necessariamente essere soddisfatti (altrimenti non valido); i morbidi dovrebbero essere soddisfatti, ma gli individui che li violano restano validi",
+        "I rigidi sono matematici, i morbidi sono numerici",
+        "I morbidi sono sempre più importanti dei rigidi",
+        "Non c'è nessuna differenza"
+      ],
+      "correct": 0,
+      "explanation": "Vincolo rigido: non soddisfabile → individuo non valido. Morbido: la violazione è permessa, ma indesiderata.",
+      "source": "materials/01_Vorlesung/LaTeX/EvoAlg_5_SpezielleOptimierungsprobleme.tex"
+    },
+    {
+      "type": "multiple-choice",
+      "question": "Quali proprietà dei vincoli vengono distinte?",
+      "options": [
+        "Graduabilità",
+        "Riparabilità",
+        "Conoscibilità",
+        "Coloratezza"
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Graduabilità, valutabilità, sforzo/difficoltà, riparabilità e conoscibilità — non la coloratezza.",
+      "source": "materials/01_Vorlesung/LaTeX/EvoAlg_5_SpezielleOptimierungsprobleme.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "Quando l'individuo B domina l'individuo A (dominanza di Pareto)?",
+      "options": [
+        "Se B è migliore in ogni valutazione",
+        "Se B è migliore in almeno una valutazione e negli altri non è peggiore",
+        "Se B è più giovane di A",
+        "Se B si trova più vicino all'ottimo"
+      ],
+      "correct": 1,
+      "explanation": "B domina A, se B è migliore rispetto ad almeno una funzione e in nessuna peggiore.",
+      "source": "materials/01_Vorlesung/LaTeX/EvoAlg_5_SpezielleOptimierungsprobleme.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "Che cosa afferma il criterio dell'hypervolume nei problemi di minimizzazione?",
+      "options": [
+        "Minore è l'hypervolume, migliore è l'approssimazione alla fronte di Pareto",
+        "Maggiore è, meglio è",
+        "È irrilevante per la valutazione",
+        "Conta solo il numero dei punti"
+      ],
+      "correct": 0,
+      "explanation": "In minimizzazione: hypervolume più piccolo = approssimazione migliore (con miglioramenti: normalizzazione e punto di riferimento r).",
+      "source": "materials/01_Vorlesung/LaTeX/EvoAlg_5_SpezielleOptimierungsprobleme.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "Come gestisce un EA nel modo più sensato una funzione di fitness rumorosa?",
+      "options": [
+        "Valutarla una volta sola e da ciò derivare la selezione",
+        "Valutare l'individuo a momenti diversi più volte e fare la media",
+        "Ignorare i dati dei sensori",
+        "Ridurre la popolazione"
+      ],
+      "correct": 1,
+      "explanation": "La valutazione multipla e la media impediscono che il rumore casuale domini la selezione.",
+      "source": "materials/01_Vorlesung/LaTeX/EvoAlg_5_SpezielleOptimierungsprobleme.tex"
+    }
+  ]
+}

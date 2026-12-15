@@ -1,0 +1,49 @@
+{
+  "id": "02-genetische-algorithmen",
+  "title": "Генетические алгоритмы",
+  "description": "Генетический алгоритм: от псевдокода до таких приёмов, как элитизм, — и Differential Evolution.",
+  "source": "materials/04_Skript/EvolAlgo/02_genetischeAlgorithmen.tex",
+  "machine_translated": true,
+  "lessons": [
+    {
+      "slug": "02-01-geschichte-der-genetischen-algorithmen",
+      "title": "История генетических алгоритмов"
+    },
+    {
+      "slug": "02-02-der-ga-algorithmus",
+      "title": "Алгоритм GA"
+    },
+    {
+      "slug": "02-03-initialisierung-und-abbruch",
+      "title": "Инициализация и условие остановки"
+    },
+    {
+      "slug": "02-04-fitness-und-kostenfunktion",
+      "title": "Приспособленность (fitness) и функция стоимости"
+    },
+    {
+      "slug": "02-05-selektion-rekombination-mutation",
+      "title": "Отбор, скрещивание, мутация"
+    },
+    {
+      "slug": "02-06-elitismus-und-kodierung",
+      "title": "Элитизм и кодирование"
+    },
+    {
+      "slug": "02-07-anwendung-ga",
+      "title": "Применение: мини-GA интерактивно"
+    },
+    {
+      "slug": "02-08-differential-evolution",
+      "title": "Differential Evolution"
+    },
+    {
+      "slug": "02-09-de-mutation-vererbung-selektion",
+      "title": "DE: мутация, наследование, отбор"
+    },
+    {
+      "slug": "02-10-quiz",
+      "title": "Тест: генетические алгоритмы"
+    }
+  ]
+}

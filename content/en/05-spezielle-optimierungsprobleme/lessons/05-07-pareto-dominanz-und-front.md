@@ -17,5 +17,8 @@ Conversely, we formulate the set of **non-dominated solution candidates**:
 nondom(P) := { A ∈ P | for all B ∈ P: not (B >dom A) }
 ```
 
+:::figure{src="pareto-front.svg" alt="Pareto front: non-dominated solutions in the two-objective space; dominated solutions lie in the dominated region"}
+:::
+
 - We call *nondom(Ω)* the **Pareto front**.
 - Multi-objective optimization means: finding a "sensible" solution candidate **on the Pareto front**.

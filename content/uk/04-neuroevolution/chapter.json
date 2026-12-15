@@ -1,0 +1,41 @@
+{
+  "id": "04-neuroevolution",
+  "title": "Нейроеволюційні алгоритми",
+  "description": "Штучні нейронні мережі еволюціонують: основи ШНМ та алгоритм NEAT для топології та ваг.",
+  "source": "materials/04_Skript/EvolAlgo/06_neuro.tex",
+  "machine_translated": true,
+  "lessons": [
+    {
+      "slug": "04-01-perzeptron",
+      "title": "Перцептрон"
+    },
+    {
+      "slug": "04-02-aktivierungsfunktionen",
+      "title": "Функції активації"
+    },
+    {
+      "slug": "04-03-multilayer-perceptrons",
+      "title": "Багатошарові перцептрони"
+    },
+    {
+      "slug": "04-04-training-von-knn",
+      "title": "Навчання ШНМ"
+    },
+    {
+      "slug": "04-05-neat-grundlagen",
+      "title": "NEAT: основи"
+    },
+    {
+      "slug": "04-06-neat-drei-eigenheiten",
+      "title": "NEAT: три особливості"
+    },
+    {
+      "slug": "04-07-neat-algorithmus",
+      "title": "NEAT: алгоритм"
+    },
+    {
+      "slug": "04-08-quiz",
+      "title": "Квіз: Нейроеволюція"
+    }
+  ]
+}

@@ -13,3 +13,6 @@ The output `h` of the perceptron is the result of applying the **activation func
 ```text
 h = f(z)
 ```
+
+:::figure{src="perzeptron.svg" alt="Perceptron: weighted sum of the inputs, passed through the activation function f"}
+:::

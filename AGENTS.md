@@ -168,6 +168,16 @@ Every item must be tagged `added`, `generated`, `changed`, `translated`, `fixed`
 
 Feedback der Dozentin/des Dozenten aus Review-Runden. Diese Punkte sind verbindlich für alle weiteren Läufe und haben Vorrang vor übersehbaren Default-Interpretationen. Neuste Einträge oben.
 
+### 2026-12-15 (Runde 4c — Abbildungen generieren)
+
+- **Abbildungen gerne generieren**: Wo es inhaltlich sinnvoll ist, darf der Agent Abbildungen selbst erstellen und in die Lektionen einfügen (Quellort: `figures/`, eingebettet über die `:::figure{src="..." alt="..."}:::`-Komponente; Inline-SVG, damit Hell/Dunkel via CSS-Variablen greift). **Jede generierte Abbildung muss im CHANGELOG.md als `generated` dokumentiert werden.**
+- **Status (dieser Lauf)**: sechs Abbildungen umgesetzt (01-08 Hill-Climing-Landschaft, 02-02 GA-Ablauf, 02-06 Elitismus, 04-01 Perzeptron, 04-02 Aktivierungsfunktionen, 05-07 Pareto-Front) — jeweils in allen 9 Sprachversionen mit lokalisiertem Bildtext; visuelle Prüfung ausstehend.
+
+### 2026-12-14 (Runde 4b — weitere Sprachvarianten)
+
+- **Relevante Sprachen für Studierende**: Russisch, Arabisch, Ukrainisch, Portugiesisch, Spanisch, Italienisch (zusätzlich zu de/en/fr). Umsetzung per Subagenten erlaubt; bei Sprachunsicherheit kann der Dozent weitere Agenten mit anderen Modellen starten, die Sprachvarianten übernehmen oder prüfen.
+- **Status (dieser Lauf)**: alle sechs Sprachen umgesetzt (`content/{ru,uk,es,it,pt,ar}/`, 63 Lektionen je Sprache) — maschinell übersetzt, **Review dringend empfohlen**. Arabisch mit RTL-Grundlage (`dir="rtl"`, gespiegeltes Layout; visuelle Prüfung empfohlen). Akronym-, Begriffs- und Zitier-Konsistenzen siehe CHANGELOG (offene Fragen).
+
 ### 2026-12-14 (Runde 4 — Feedback zum Lernfortschritt)
 
 - **Kein automatisches Fortschritts-Markieren**: Ein Seitenbesuch darf den Fortschritt **nicht** mehr automatisch ändern (war inkonsistent wahrgenommen). Stattdessen auf **jeder Lektionsseite** ein expliziter Umschalter („Als erledigt markieren", Checkbox-Optik) am Seitenende — bewusstes Markieren und ebensolches Aufheben (Toggle) möglich. Fortschrittsanzeige („X von N Lektionen erledigt") und Balken zählen nur explizit markierte Lektionen. Ohne JavaScript bleibt der Umschalter verborgen.

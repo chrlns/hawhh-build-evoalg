@@ -1,0 +1,69 @@
+{
+  "lesson": "04-08-quiz",
+  "machine_translated": true,
+  "items": [
+    {
+      "type": "single-choice",
+      "question": "Що обчислює перцептрон перед функцією активації?",
+      "options": [
+        "Зважену суму z = wᵀ · x",
+        "Середнє значення входів",
+        "Максимальний вхід",
+        "Кількість з'єднань"
+      ],
+      "correct": 0,
+      "explanation": "z = Σ w_i · x_i = wᵀ · x; після цього обчислюється h = f(z).",
+      "source": "materials/04_Skript/EvolAlgo/06_neuro.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "Яка функція активації придатніша для глибоких ШНМ?",
+      "options": [
+        "Sigmoid",
+        "Гіперболічний тангенс",
+        "ReLU",
+        "Стрибкова функція"
+      ],
+      "correct": 2,
+      "explanation": "ReLU з часів Glorot та ін. (2011) вважається придатнішою для глибоких ШНМ.",
+      "source": "materials/04_Skript/EvolAlgo/06_neuro.tex"
+    },
+    {
+      "type": "multiple-choice",
+      "question": "Які особливості належать до NEAT?",
+      "options": [
+        "Мінімальна стартова топологія з компліфікацією",
+        "Глобальні Innovation Numbers",
+        "Види з внутрішнім відбором",
+        "Фіксована, що ніколи не мутує, топологія"
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "NEAT саме еволюціонує топологію; фіксовано задані мережі — це протилежне.",
+      "source": "materials/04_Skript/EvolAlgo/06_neuro.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "Чому пристосованість особини NEAT через мутацію спочатку може падати?",
+      "options": [
+        "Мутація завжди погіршує ваги",
+        "Нова топологія ще не навчена на ваги",
+        "Види карають мутації",
+        "Innovation Numbers обмежують пристосованість"
+      ],
+      "correct": 1,
+      "explanation": "Після нових нейронів або з'єднань ваги спершу треба знову відрегулювати; концепція видів тимчасово захищає мутовані особини.",
+      "source": "materials/04_Skript/EvolAlgo/06_neuro.tex"
+    },
+    {
+      "type": "text",
+      "question": "Як називаються мережі або алгоритми, у яких еволюціонують і топологія, і ваги? (акронім)",
+      "answer_pattern": "^TWEANNs?$",
+      "explanation": "TWEANN = Topology and Weight Evolving Artificial Neural Networks.",
+      "source": "materials/04_Skript/EvolAlgo/06_neuro.tex"
+    }
+  ]
+}

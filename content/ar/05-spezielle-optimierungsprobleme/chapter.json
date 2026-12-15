@@ -1,0 +1,61 @@
+{
+  "id": "05-spezielle-optimierungsprobleme",
+  "title": "مشاكل التحسين الخاصة",
+  "description": "الشروط الحدّية، وتحسين الأهداف المتعددة، والمشاكل المعتمدة على الزمن والتقييمات التقريبية — وكيف تُكيَّف الخوارزميات القياسية لذلك.",
+  "source": "materials/01_Vorlesung/LaTeX/EvoAlg_5_SpezielleOptimierungsprobleme.tex",
+  "machine_translated": true,
+  "lessons": [
+    {
+      "slug": "05-01-randbedingungen",
+      "title": "الشروط الحدّية"
+    },
+    {
+      "slug": "05-02-eigenschaften-von-randbedingungen",
+      "title": "خصائص الشروط الحدّية"
+    },
+    {
+      "slug": "05-03-restriktive-methoden",
+      "title": "الأساليب المقيِّدة"
+    },
+    {
+      "slug": "05-04-tolerante-methoden",
+      "title": "الأساليب المتساهلة"
+    },
+    {
+      "slug": "05-05-dekoder-und-straf",
+      "title": "نهج المفكِّك ودوال العقوبة"
+    },
+    {
+      "slug": "05-06-mehrzieloptimierung",
+      "title": "تحسين الأهداف المتعددة"
+    },
+    {
+      "slug": "05-07-pareto-dominanz-und-front",
+      "title": "هيمنة باريتو وجبهة باريتو"
+    },
+    {
+      "slug": "05-08-techniken-zur-mehrzieloptimierung",
+      "title": "تقنيات تحسين الأهداف المتعددة"
+    },
+    {
+      "slug": "05-09-hypervolume",
+      "title": "الحجم الفائق (Hypervolume)"
+    },
+    {
+      "slug": "05-10-zeitabhaengige-probleme",
+      "title": "مشاكل التحسين المعتمدة على الزمن"
+    },
+    {
+      "slug": "05-11-approximative-bewertung",
+      "title": "التقييم التقريبي"
+    },
+    {
+      "slug": "05-12-koevolution",
+      "title": "التطور المشترك وحالات الاختبار"
+    },
+    {
+      "slug": "05-13-quiz",
+      "title": "اختبار: مشاكل التحسين الخاصة"
+    }
+  ]
+}

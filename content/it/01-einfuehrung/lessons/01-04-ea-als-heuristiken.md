@@ -1,0 +1,5 @@
+Negli algoritmi evolutivi questo di solito non ci riesce, perché qui entra in gioco il **caso**. Gli EA appartengono quindi alla classe degli *algoritmi euristici*. Essi vi formano un sottogruppo, perché gli EA sono algoritmi euristici speciali ispirati ai processi della natura — si parla talvolta anche di algoritmi ispirati alla natura.
+
+Si consideri l'ambiente che agisce su un organismo come input e l'organismo meglio adattato come output: allora il processo dell'evoluzione corrisponde all'algoritmo (evolutionario).
+
+Tramite la mutazione e la selezione casuali, gli EA non sono più deterministici rispetto al loro risultato: un risultato determinato non è prevedibile (a meno che non si controlli il caso). Gli EA forniscono un risultato approssimativamente prevedibile, ma non necessariamente esatto. La dimostrazione della convergenza degli EA è stata fornita almeno in parte (GA con elitismo).
