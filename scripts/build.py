@@ -67,17 +67,27 @@ UI_STRINGS = {
         "pager_label": "Vor/Zurück",
         "progress_title": "Lernfortschritt",
         "progress_label": "Lernfortschritt",
-        "progress_placeholder": "– von – Lektionen besucht",
-        "progress_visited": "{visited} von {total} Lektionen besucht",
+        "progress_placeholder": "– von – Lektionen erledigt",
+        "progress_done": "{visited} von {total} Lektionen erledigt",
+        "done_mark": "Als erledigt markieren",
+        "done_unmark": "Erledigt — anklicken zum Zurücksetzen",
         "quiz_score": "Zwischenstand: {correct} von {total} Fragen richtig beantwortet.",
         "runnable_error": "Fehler: ",
         "runnable_no_output": "(keine Ausgabe)",
-        "footer_text": "{module} · {semester} · {author} — Lernplattform, rein statisch, ohne Server.",
+        "footer_text": "{module} · {semester} · {author}",
         "lang_label": "Sprache",
         "lang_all": "Alle Sprachen",
         "course_home": "Kursübersicht",
         "machine_translated_badge": "maschinell übersetzt",
         "original_badge": "Originalfassung",
+        "creation_notice_title": "Hinweis zur Erstellung",
+        "creation_notice_body": "Diese Lernplattform wurde mit Hilfe eines lokal laufenden Sprachmodells erstellt und kann Fehler enthalten. Bitte Informationen kritisch hinterfragen und mit dem Dozenten besprechen.",
+        "mt_notice_title": "Maschinell übersetzt",
+        "mt_notice_body": "Diese Sprachversion wurde maschinell übersetzt und kann sprachliche Fehler enthalten. Bitte Informationen kritisch hinterfragen und Verbesserungshinweise an den Dozenten senden.",
+        "theme_label": "Erscheinungsbild",
+        "theme_auto": "Auto",
+        "theme_dark": "Dunkel",
+        "theme_light": "Hell",
     },
     "en": {
         "note_default_title": "Note",
@@ -96,17 +106,66 @@ UI_STRINGS = {
         "pager_label": "Previous/next",
         "progress_title": "Learning progress",
         "progress_label": "Learning progress",
-        "progress_placeholder": "– of – lessons visited",
-        "progress_visited": "{visited} of {total} lessons visited",
+        "progress_placeholder": "– of – lessons completed",
+        "progress_done": "{visited} of {total} lessons completed",
+        "done_mark": "Mark as completed",
+        "done_unmark": "Completed — click to reset",
         "quiz_score": "Interim score: {correct} of {total} questions answered correctly.",
         "runnable_error": "Error: ",
         "runnable_no_output": "(no output)",
-        "footer_text": "{module} · {semester} · {author} — learning platform, fully static, no server.",
+        "footer_text": "{module} · {semester} · {author}",
         "lang_label": "Language",
         "lang_all": "All languages",
         "course_home": "Course overview",
         "machine_translated_badge": "machine-translated",
         "original_badge": "original version",
+        "creation_notice_title": "Note on creation",
+        "creation_notice_body": "This learning platform was created with the help of a locally running language model and may contain errors. Please question information critically and discuss it with your lecturer.",
+        "mt_notice_title": "Machine-translated",
+        "mt_notice_body": "This language version was machine-translated and may contain linguistic errors. Please question information critically and send feedback to the lecturer.",
+        "theme_label": "Appearance",
+        "theme_auto": "Auto",
+        "theme_dark": "Dark",
+        "theme_light": "Light",
+    },
+    "fr": {
+        "note_default_title": "Remarque",
+        "runnable_hint": "Modifiez et exécutez le code (s'exécute localement dans le navigateur ; sans JavaScript, le code reste visible sous forme de texte) :",
+        "runnable_run": "Exécuter",
+        "quiz_heading": "Vérifiez votre compréhension",
+        "quiz_check": "Vérifier",
+        "quiz_solution": "Solution et explication",
+        "quiz_correct": "Correct :",
+        "quiz_your_answer": "Votre réponse :",
+        "quiz_noscript": "JavaScript est désactivé : les solutions sont consultables ci-dessous. La progression et le retour immédiat ne sont pas enregistrés sans JavaScript.",
+        "skip_to_content": "Aller au contenu",
+        "nav_toggle": "Afficher ou masquer la navigation",
+        "nav_label": "Navigation par chapitre",
+        "breadcrumb_label": "Fil d'Ariane",
+        "pager_label": "Précédent/Suivant",
+        "progress_title": "Progression",
+        "progress_label": "Progression",
+        "progress_placeholder": "– leçons sur – terminées",
+        "progress_done": "{visited} leçons sur {total} terminées",
+        "done_mark": "Marquer comme terminée",
+        "done_unmark": "Terminée — cliquer pour annuler",
+        "quiz_score": "Score intermédiaire : {correct} questions sur {total} répondues correctement.",
+        "runnable_error": "Erreur : ",
+        "runnable_no_output": "(aucune sortie)",
+        "footer_text": "{module} · {semester} · {author}",
+        "lang_label": "Langue",
+        "lang_all": "Toutes les langues",
+        "course_home": "Aperçu du cours",
+        "machine_translated_badge": "traduit automatiquement",
+        "original_badge": "version originale",
+        "creation_notice_title": "Remarque sur la création",
+        "creation_notice_body": "Cette plateforme a été créée à l'aide d'un modèle de langage fonctionnant localement et peut contenir des erreurs. Veuillez examiner les informations de manière critique et en discuter avec votre enseignant.",
+        "mt_notice_title": "Traduction automatique",
+        "mt_notice_body": "Cette version linguistique a été traduite automatiquement et peut contenir des erreurs linguistiques. Veuillez examiner les informations de manière critique et envoyer vos remarques à l'enseignant.",
+        "theme_label": "Apparence",
+        "theme_auto": "Auto",
+        "theme_dark": "Sombre",
+        "theme_light": "Clair",
     },
 }
 
@@ -128,7 +187,9 @@ def runtime_strings(lang, default_lang="de"):
     """Teilmenge der UI-Texte für site.js (Laufzeit)."""
     base = dict(UI_STRINGS.get(default_lang, {}))
     base.update(UI_STRINGS.get(lang, {}))
-    keys = ["progress_visited", "quiz_score", "runnable_error", "runnable_no_output"]
+    keys = ["progress_done", "done_mark", "done_unmark", "quiz_score",
+            "runnable_error", "runnable_no_output",
+            "theme_label", "theme_auto", "theme_dark", "theme_light"]
     return {k: base[k] for k in keys if k in base}
 
 
@@ -147,6 +208,15 @@ def module_title(config, lang):
     titles = config["module"].get("title", {})
     default = config.get("default_language", "de")
     return titles.get(lang) or titles.get(default) or next(iter(titles.values()), "")
+
+
+def semester_for(config, lang):
+    """Semester-Bezeichnung pro Sprache (config kann Objekt oder String enthalten)."""
+    sem = config["module"].get("semester", "")
+    if isinstance(sem, dict):
+        default = config.get("default_language", "de")
+        return sem.get(lang) or sem.get(default) or next(iter(sem.values()), "")
+    return sem
 
 
 # ---------------------------------------------------------------------------
@@ -406,6 +476,7 @@ PAGE_TEMPLATE = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){{var d=document.documentElement;d.className+=" js";try{{var t=localStorage.getItem("evo-alg.theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t);}}catch(e){{}}}})();</script>
 <title>{title} — {module_title}</title>
 <meta name="description" content="{description}">
 <link rel="stylesheet" href="{root}assets/css/style.css">
@@ -416,6 +487,11 @@ PAGE_TEMPLATE = """<!DOCTYPE html>
 <body>
 <a class="skip-link" href="#inhalt">{skip_to_content}</a>
 <button type="button" class="nav-toggle" aria-label="{nav_toggle}">☰</button>
+<div class="theme-switch theme-switch-corner" data-theme-switch role="group" aria-label="{theme_label}">
+<button type="button" data-theme-set="auto" aria-pressed="true">{theme_auto}</button>
+<button type="button" data-theme-set="dark" aria-pressed="false">{theme_dark}</button>
+<button type="button" data-theme-set="light" aria-pressed="false">{theme_light}</button>
+</div>
 <div class="layout">
 <nav class="sidebar" aria-label="{nav_label}">
 <p class="sidebar-module"><a href="{root}index.html">{module_title}</a><br><span class="sidebar-semester">{semester}</span></p>
@@ -428,6 +504,7 @@ PAGE_TEMPLATE = """<!DOCTYPE html>
 <article>
 <h1>{title}</h1>
 {body}
+<div class="done-box" data-done-toggle hidden><button type="button" class="done-toggle" data-done aria-pressed="false"><span class="done-check" aria-hidden="true">✓</span><span data-done-label></span></button></div>
 </article>
 <nav class="pager" aria-label="{pager_label}">{pager}</nav>
 <footer class="page-footer">
@@ -451,6 +528,7 @@ HOME_TEMPLATE = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){{var d=document.documentElement;d.className+=" js";try{{var t=localStorage.getItem("evo-alg.theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t);}}catch(e){{}}}})();</script>
 <title>{module_title} — {semester}</title>
 <meta name="description" content="Statische Lernplattform zum Modul {module_title} ({semester}).">
 <link rel="stylesheet" href="assets/css/style.css">
@@ -461,6 +539,11 @@ HOME_TEMPLATE = """<!DOCTYPE html>
 <body>
 <a class="skip-link" href="#inhalt">{skip_to_content}</a>
 <button type="button" class="nav-toggle" aria-label="{nav_toggle}">☰</button>
+<div class="theme-switch theme-switch-corner" data-theme-switch role="group" aria-label="{theme_label}">
+<button type="button" data-theme-set="auto" aria-pressed="true">{theme_auto}</button>
+<button type="button" data-theme-set="dark" aria-pressed="false">{theme_dark}</button>
+<button type="button" data-theme-set="light" aria-pressed="false">{theme_light}</button>
+</div>
 <div class="layout">
 <nav class="sidebar" aria-label="{nav_label}">
 <p class="sidebar-module"><a href="index.html">{module_title}</a><br><span class="sidebar-semester">{semester}</span></p>
@@ -494,11 +577,19 @@ PREAMBLE_TEMPLATE = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){{var d=document.documentElement;d.className+=" js";try{{var t=localStorage.getItem("evo-alg.theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t);}}catch(e){{}}}})();</script>
 <title>{module_title} — {semester}</title>
 <meta name="description" content="Statische, mehrsprachige Lernplattform zum Modul {module_title} ({semester}).">
 <link rel="stylesheet" href="assets/css/style.css">
+<script id="ui-strings" type="application/json">{ui_strings}</script>
+<script src="assets/js/site.js" defer></script>
 </head>
 <body class="preamble-body">
+<div class="theme-switch theme-switch-corner" data-theme-switch role="group" aria-label="{theme_label}">
+<button type="button" data-theme-set="auto" aria-pressed="true">{theme_auto}</button>
+<button type="button" data-theme-set="dark" aria-pressed="false">{theme_dark}</button>
+<button type="button" data-theme-set="light" aria-pressed="false">{theme_light}</button>
+</div>
 <main class="preamble">
 <header class="preamble-header">
 <p class="preamble-kicker">{semester} · {author}</p>
@@ -592,7 +683,7 @@ def build_language(lang, config, site_root):
     set_strings(lang, config.get("default_language", "de"))
     out = os.path.join(site_root, lang)
     m_title = html.escape(module_title(config, lang), quote=False)
-    semester = html.escape(config["module"]["semester"], quote=False)
+    semester = html.escape(semester_for(config, lang), quote=False)
     author = html.escape(config["author"], quote=False)
     footer_text = html.escape(
         t("footer_text").format(module=m_title, semester=semester, author=author), quote=False
@@ -617,8 +708,12 @@ def build_language(lang, config, site_root):
                 }
             )
 
+    # Manifest pro Sprache: Modultitel/Semester in der jeweiligen Sprache
+    manifest_module = dict(config["module"])
+    manifest_module["title"] = module_title(config, lang)
+    manifest_module["semester"] = semester_for(config, lang)
     manifest = {
-        "module": config["module"],
+        "module": manifest_module,
         "language": lang,
         "chapters": [
             {"id": ch["id"], "title": ch["title"], "lessons": [l["slug"] for l in ch["lessons"]]}
@@ -626,7 +721,12 @@ def build_language(lang, config, site_root):
         ],
         "lessons": flat,
     }
-    manifest_json = json.dumps(manifest, ensure_ascii=False)
+    # Eingebettetes Manifest: nur das für site.js Nötige (Fortschritt), damit
+    # keine Quelldaten anderer Sprachen im Quelltext der Seite stehen.
+    manifest_json = json.dumps(
+        {"language": lang, "lessons": [{"slug": l["slug"]} for l in flat]},
+        ensure_ascii=False,
+    )
     ui_strings_json = json.dumps(runtime_strings(lang, config.get("default_language", "de")), ensure_ascii=False)
     total = len(flat)
 
@@ -715,6 +815,10 @@ def build_language(lang, config, site_root):
             progress_title=html.escape(t("progress_title"), quote=False),
             progress_label=html.escape(t("progress_label"), quote=False),
             progress_placeholder=html.escape(t("progress_placeholder"), quote=False),
+            theme_label=html.escape(t("theme_label"), quote=False),
+            theme_auto=html.escape(t("theme_auto"), quote=False),
+            theme_dark=html.escape(t("theme_dark"), quote=False),
+            theme_light=html.escape(t("theme_light"), quote=False),
             sidebar=sidebar_html(chapters, entry["slug"], prefix="../", open_chapter_id=entry["chapter_id"]),
             lang_switch=lang_switch_html(lang, BUILD_LANGS, "page", entry["slug"]),
             breadcrumb=breadcrumb,
@@ -754,16 +858,15 @@ def build_language(lang, config, site_root):
     # Kurzer Hinweis (auch auf der Sprach-Heimatseite), vor allem für MT-Versionen
     if lang == config.get("default_language", "de"):
         notice = (
-            '<aside class="note"><p class="note-title">Hinweis zur Erstellung</p>'
-            "<p>Diese Lernplattform wurde mit Hilfe eines lokal laufenden Sprachmodells erstellt "
-            "und kann Fehler enthalten. Bitte Informationen kritisch hinterfragen und mit dem Dozenten besprechen.</p></aside>"
+            '<aside class="note"><p class="note-title">'
+            f'{html.escape(t("creation_notice_title"), quote=False)}</p>'
+            f'<p>{html.escape(t("creation_notice_body"), quote=False)}</p></aside>'
         )
     else:
         notice = (
             '<aside class="note"><p class="note-title">'
-            f'{html.escape(t("machine_translated_badge"), quote=False)}</p>'
-            "<p>Diese Sprachversion wurde maschinell übersetzt und kann sprachliche Fehler enthalten. "
-            "Bitte Informationen kritisch hinterfragen und Verbesserungshinweise an den Dozenten senden.</p></aside>"
+            f'{html.escape(t("mt_notice_title"), quote=False)}</p>'
+            f'<p>{html.escape(t("mt_notice_body"), quote=False)}</p></aside>'
         )
 
     home = HOME_TEMPLATE.format(
@@ -779,6 +882,10 @@ def build_language(lang, config, site_root):
         progress_title=html.escape(t("progress_title"), quote=False),
         progress_label=html.escape(t("progress_label"), quote=False),
         progress_placeholder=html.escape(t("progress_placeholder"), quote=False),
+        theme_label=html.escape(t("theme_label"), quote=False),
+        theme_auto=html.escape(t("theme_auto"), quote=False),
+        theme_dark=html.escape(t("theme_dark"), quote=False),
+        theme_light=html.escape(t("theme_light"), quote=False),
         sidebar=sidebar_html(chapters, None, prefix="", open_chapter_id=None),
         lang_switch=lang_switch_html(lang, BUILD_LANGS, "home"),
         intro=intro,
@@ -808,6 +915,12 @@ INTROS = {
         "principles, the classical variants, special optimization problems, and applications "
         "of the module."
     ),
+    "fr": (
+        "Les algorithmes évolutionnaires constituent une famille fascinante de méthodes "
+        "d'optimisation inspirées de la nature, qui s'inspirent de l'évolution biologique. "
+        "Cette plateforme couvre les principes fondamentaux, les variantes classiques, les "
+        "problèmes d'optimisation spéciaux et les applications du module."
+    ),
 }
 
 # Sprachcodes, die in diesem Build tatsächlich erzeugt wurden (für den Sprachumschalter)
@@ -819,7 +932,7 @@ def build_preamble(config, site_root, built):
     default = config.get("default_language", "de")
     set_strings(default, default)
     m_title = html.escape(module_title(config, default), quote=False)
-    semester = html.escape(config["module"]["semester"], quote=False)
+    semester = html.escape(semester_for(config, default), quote=False)
     author = html.escape(config["author"], quote=False)
 
     lang_links = []
@@ -835,10 +948,13 @@ def build_preamble(config, site_root, built):
         )
 
     intro = INTROS.get(default, INTROS["de"])
-    # Präambel braucht ihr eigenes CSS unter site/assets/css/style.css
+    # Präambel braucht ihr eigenes CSS und JS unter site/assets/
     os.makedirs(os.path.join(site_root, "assets", "css"), exist_ok=True)
     shutil.copyfile(os.path.join(ROOT, "scripts", "site", "style.css"),
                     os.path.join(site_root, "assets", "css", "style.css"))
+    os.makedirs(os.path.join(site_root, "assets", "js"), exist_ok=True)
+    shutil.copyfile(os.path.join(ROOT, "scripts", "site", "site.js"),
+                    os.path.join(site_root, "assets", "js", "site.js"))
     preamble = PREAMBLE_TEMPLATE.format(
         lang=default,
         module_title=m_title,
@@ -846,6 +962,11 @@ def build_preamble(config, site_root, built):
         author=author,
         intro=intro,
         lang_label=html.escape(t("lang_label"), quote=False),
+        theme_label=html.escape(t("theme_label"), quote=False),
+        theme_auto=html.escape(t("theme_auto"), quote=False),
+        theme_dark=html.escape(t("theme_dark"), quote=False),
+        theme_light=html.escape(t("theme_light"), quote=False),
+        ui_strings=json.dumps(runtime_strings(default, default), ensure_ascii=False),
         lang_links=" ".join(lang_links),
         note_title=html.escape(t("note_default_title"), quote=False) + " zur Erstellung",
         llm_body=(
@@ -874,10 +995,11 @@ def build_preamble(config, site_root, built):
 def cleanup_stale(site_root, built_langs):
     """Entfernt alte Strukturen aus Vorläufer-Builds (de lag früher in site/ root).
 
-    Die Präambel nutzt weiterhin site/assets/css/style.css; root-level pages/,
-    data/ und assets/js/ sind veraltet und werden entfernt.
+    Die Präambel nutzt weiterhin site/assets/css/style.css und site/assets/js/site.js
+    (Theme-Umschalter); root-level pages/ und data/ sowie assets/media/ sind veraltet
+    und werden entfernt.
     """
-    for stale in ("pages", "data", os.path.join("assets", "js"), os.path.join("assets", "media")):
+    for stale in ("pages", "data", os.path.join("assets", "media")):
         p = os.path.join(site_root, stale)
         if os.path.isdir(p):
             shutil.rmtree(p)

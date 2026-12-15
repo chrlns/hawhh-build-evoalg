@@ -16,5 +16,5 @@ How can the optimum change?
 
 - **Changing value range**: the value range of the fitness function changes.
 - **Implicit memory**: concept of diploidy (double set of chromosomes) — a trait is present in the genotype but is not expressed in the phenotype (recessive).
-- **Restricted mating**: children should stay closer to the region of their parents in order to avoid convergence.
+- **Restricted mating**: children should, for example, stay closer to the region of their parents in order to promote a certain convergence.
 - **Local variation**: mutation preferentially produces local changes.

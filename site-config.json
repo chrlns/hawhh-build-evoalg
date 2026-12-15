@@ -3,9 +3,14 @@
     "id": "evo-algorithms",
     "title": {
       "de": "Evolutionäre Algorithmen",
-      "en": "Evolutionary Algorithms"
+      "en": "Evolutionary Algorithms",
+      "fr": "Algorithmes évolutionnaires"
     },
-    "semester": "SS 2027"
+    "semester": {
+      "de": "SoSe 2027",
+      "en": "Summer Semester 2027",
+      "fr": "Semestre d'été 2027"
+    }
   },
   "default_language": "de",
   "languages": [

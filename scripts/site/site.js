@@ -12,6 +12,9 @@
   function safeSet(key, value) {
     try { window.localStorage.setItem(key, value); } catch (e) { /* Speicher nicht verfügbar */ }
   }
+  function safeRemove(key) {
+    try { window.localStorage.removeItem(key); } catch (e) { /* ignore */ }
+  }
 
   function manifest() {
     var el = document.getElementById("manifest-data");
@@ -19,12 +22,15 @@
     try { return JSON.parse(el.textContent); } catch (e) { return null; }
   }
 
-  /* Lokalisierung: vom Build injizierte UI-Texte, mit deutschen Defaults */
+  /* Lokalisierung: vom Build injizierte UI-Texte, mit englischen Defaults
+     (alle Seiten haben das ui-strings-Tag; Defaults sind nur Fallback) */
   var UI_DEFAULTS = {
-    progress_visited: "{visited} von {total} Lektionen besucht",
-    quiz_score: "Zwischenstand: {correct} von {total} Fragen richtig beantwortet.",
-    runnable_error: "Fehler: ",
-    runnable_no_output: "(keine Ausgabe)"
+    progress_done: "{visited} of {total} lessons completed",
+    done_mark: "Mark as completed",
+    done_unmark: "Completed — click to reset",
+    quiz_score: "Interim score: {correct} of {total} questions answered correctly.",
+    runnable_error: "Error: ",
+    runnable_no_output: "(no output)"
   };
   function uiStrings() {
     var el = document.getElementById("ui-strings");
@@ -44,26 +50,56 @@
     });
   }
 
-  /* ---------------- Fortschritt: besuchte Lektionen ---------------- */
+  /* ---------------- Fortschritt: explizit als erledigt markierte Lektionen
+     Speicherung schlüsselbasiert (evo-alg.progress.done, Array von Slugs).
+     Da die Slugs über alle Sprachversionen identisch sind, ist der Status
+     sprachübergreifend einheitlich. Kein automatisches Markieren beim
+     Besuchen — nur per Button. Ohne JS bleibt der Button verborgen. */
+  var DONE_KEY = "evo-alg.progress.done";
+  function loadDone() {
+    try {
+      var d = JSON.parse(safeGet(DONE_KEY) || "[]");
+      return Array.isArray(d) ? d : [];
+    } catch (e) { return []; }
+  }
   function initProgress() {
     var m = manifest();
     if (!m || !m.lessons) return;
+    /* Altes automatisches Besuchs-Schema aufräumen (andere Semantik) */
+    safeRemove(NS + ".progress.visited");
     var slug = currentSlug();
-    var key = NS + ".progress.visited";
-    var visited = [];
-    try { visited = JSON.parse(safeGet(key) || "[]"); } catch (e) { visited = []; }
-    if (slug && visited.indexOf(slug) === -1) {
-      visited.push(slug);
-      safeSet(key, JSON.stringify(visited));
-    }
     var strings = uiStrings();
-    var text = fmt(strings.progress_visited, { visited: visited.length, total: m.lessons.length });
-    var indicators = document.querySelectorAll("[data-progress]");
-    for (var i = 0; i < indicators.length; i++) indicators[i].textContent = text;
-    /* Fortschrittsbalken (rechte Rail, Desktop) */
-    var pct = m.lessons.length ? Math.round((visited.length / m.lessons.length) * 100) : 0;
-    var bars = document.querySelectorAll("[data-progress-bar]");
-    for (var b = 0; b < bars.length; b++) bars[b].style.width = pct + "%";
+    function render() {
+      var done = loadDone();
+      var text = fmt(strings.progress_done, { visited: done.length, total: m.lessons.length });
+      var indicators = document.querySelectorAll("[data-progress]");
+      for (var i = 0; i < indicators.length; i++) indicators[i].textContent = text;
+      /* Fortschrittsbalken (rechte Rail, Desktop) */
+      var pct = m.lessons.length ? Math.round((done.length / m.lessons.length) * 100) : 0;
+      var bars = document.querySelectorAll("[data-progress-bar]");
+      for (var b = 0; b < bars.length; b++) bars[b].style.width = pct + "%";
+    }
+    var box = document.querySelector("[data-done-toggle]");
+    if (box && slug) {
+      var btn = box.querySelector("[data-done]");
+      var label = box.querySelector("[data-done-label]");
+      function renderBtn() {
+        var isDone = loadDone().indexOf(slug) !== -1;
+        btn.setAttribute("aria-pressed", isDone ? "true" : "false");
+        if (label) label.textContent = isDone ? strings.done_unmark : strings.done_mark;
+      }
+      btn.addEventListener("click", function () {
+        var done = loadDone();
+        var idx = done.indexOf(slug);
+        if (idx === -1) done.push(slug); else done.splice(idx, 1);
+        safeSet(DONE_KEY, JSON.stringify(done));
+        renderBtn();
+        render();
+      });
+      box.hidden = false;
+      renderBtn();
+    }
+    render();
   }
 
   function currentSlug() {
@@ -253,11 +289,61 @@
     });
   }
 
+  /* ---------------- Dark Mode: Auto / Dunkel / Hell ----------------
+     Explizite Wahl per Umschalter; Standard ist Auto (System-Präferenz
+     via prefers-color-scheme). Ohne JS bleibt die Auswahl verborgen und
+     allein die System-Präferenz wirkt. */
+  function initTheme() {
+    var switches = document.querySelectorAll("[data-theme-switch]");
+    if (!switches.length) return;
+    /* Alle Instancen einsammeln (Desktop: Sidebar, Mobil: fixe Leiste) */
+    var btns = [];
+    for (var s = 0; s < switches.length; s++) {
+      var found = switches[s].querySelectorAll("[data-theme-set]");
+      for (var f = 0; f < found.length; f++) btns.push(found[f]);
+    }
+    var strings = uiStrings();
+    var labels = {
+      auto: strings.theme_auto,
+      dark: strings.theme_dark,
+      light: strings.theme_light
+    };
+    function getMode() {
+      var m = safeGet(NS + ".theme");
+      return (m === "dark" || m === "light") ? m : "auto";
+    }
+    function render(mode) {
+      for (var i = 0; i < btns.length; i++) {
+        var b = btns[i];
+        var m = b.getAttribute("data-theme-set");
+        b.setAttribute("aria-pressed", m === mode ? "true" : "false");
+        if (labels[m]) b.textContent = labels[m];
+      }
+      for (var j = 0; j < switches.length; j++) {
+        switches[j].setAttribute("data-theme-mode", mode);
+      }
+    }
+    function apply(mode) {
+      var root = document.documentElement;
+      if (mode === "auto") root.removeAttribute("data-theme");
+      else root.setAttribute("data-theme", mode);
+      safeSet(NS + ".theme", mode);
+      render(mode);
+    }
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener("click", function () {
+        apply(this.getAttribute("data-theme-set"));
+      });
+    }
+    render(getMode());
+  }
+
   function init() {
     initProgress();
     initNav();
     initQuizzes();
     initRunnables();
+    initTheme();
   }
 
   if (document.readyState === "loading") {

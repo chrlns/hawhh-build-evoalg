@@ -1,0 +1,5 @@
+Comme première introduction aux algorithmes évolutionnaires, on utilise souvent l’**algorithme du grimpeur** (*hill climbing algorithm*). Hill Climbing est une famille d’algorithmes d’optimisation simples, mais souvent efficaces.
+
+Supposons que nous voulions gravir le point le plus élevé d’un paysage, par exemple d’une chaîne de montagnes, et que le brouillard nous empêche d’en avoir une vue d’ensemble. Une première stratégie : faire un pas dans la direction de la pente la plus forte. Après le (ou les) pas suivants, nous vérifions si nous continuons toujours à marcher dans la direction de la pente la plus forte. Nous ne considérons que ce qui se trouve directement sous nos pieds — nous suivons une **stratégie de recherche locale**.
+
+S’il n’y avait pas de brouillard, il serait probablement plus judicieux de regarder longuement autour de soi et de poursuivre son chemin vers l’élévation supposée la plus élevée. Une telle **stratégie de recherche globale** est souvent pratiquement irréalisable — dans notre exemple, nous marchons dans le brouillard et n’avons aucune vue sur les sommets.

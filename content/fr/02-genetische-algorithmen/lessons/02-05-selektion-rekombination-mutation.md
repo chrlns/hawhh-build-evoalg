@@ -1,0 +1,5 @@
+La manière dont un couple de parents est choisi pour la reproduction n’est pas encore spécifiée dans le pseudocode. Dans la plupart des variantes, le parent est choisi aléatoirement, la **probabilité de sélection étant proportionnelle à la fitness** : plus l’individu est déjà proche d’une solution possible, plus il a de chances d’être choisi pour la reproduction. Même le nombre de parents destinés à la reproduction varie d’une variante à l’autre.
+
+La génération des individus enfants est également indéterminée ; il existe des variantes des plus diverses. Dans une variante simple, les composantes des vecteurs des deux parents sont choisies **aléatoirement, élément par élément**, pour former un enfant.
+
+Avec une certaine probabilité (le **taux de mutation** `p_m`), chaque individu est muté aléatoirement. Lorsqu’un individu est choisi pour la mutation, c’est généralement **une position du génome** qui est mutée aléatoirement. La mutation peut rester dans un petit intervalle de valeurs ou s’étendre sur tout l’intervalle de valeurs admissible du composant du vecteur.

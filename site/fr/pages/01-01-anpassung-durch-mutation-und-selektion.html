@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){var d=document.documentElement;d.className+=" js";try{var t=localStorage.getItem("evo-alg.theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t);}catch(e){}})();</script>
+<title>1.1 L’adaptation par la mutation et la sélection — Algorithmes évolutionnaires</title>
+<meta name="description" content="Contexte biologique de l’évolution, principes fondamentaux des algorithmes évolutionnaires et de l’algorithme du grimpeur.">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script id="manifest-data" type="application/json">{"language": "fr", "lessons": [{"slug": "01-01-anpassung-durch-mutation-und-selektion"}, {"slug": "01-02-darwin-wallace-und-mendel"}, {"slug": "01-03-was-ist-ein-algorithmus"}, {"slug": "01-04-ea-als-heuristiken"}, {"slug": "01-05-vier-grundeigenschaften"}, {"slug": "01-06-klassische-varianten"}, {"slug": "01-07-bergsteiger-metapher"}, {"slug": "01-08-bergsteiger-algorithmus"}, {"slug": "01-09-steepest-descent"}, {"slug": "01-10-anwendung-hill-climbing"}, {"slug": "01-11-multimodalitaet-und-population"}, {"slug": "01-12-iterative-anpassung-und-population"}, {"slug": "01-13-variation-und-rekombination"}, {"slug": "01-14-quiz"}, {"slug": "02-01-geschichte-der-genetischen-algorithmen"}, {"slug": "02-02-der-ga-algorithmus"}, {"slug": "02-03-initialisierung-und-abbruch"}, {"slug": "02-04-fitness-und-kostenfunktion"}, {"slug": "02-05-selektion-rekombination-mutation"}, {"slug": "02-06-elitismus-und-kodierung"}, {"slug": "02-07-anwendung-ga"}, {"slug": "02-08-differential-evolution"}, {"slug": "02-09-de-mutation-vererbung-selektion"}, {"slug": "02-10-quiz"}, {"slug": "03-01-definition-eines-endlichen-automaten"}, {"slug": "03-02-zustandsdiagramm"}, {"slug": "03-03-arten-und-anwendung"}, {"slug": "03-04-anwendung-fsm"}, {"slug": "03-05-quiz"}, {"slug": "04-01-perzeptron"}, {"slug": "04-02-aktivierungsfunktionen"}, {"slug": "04-03-multilayer-perceptrons"}, {"slug": "04-04-training-von-knn"}, {"slug": "04-05-neat-grundlagen"}, {"slug": "04-06-neat-drei-eigenheiten"}, {"slug": "04-07-neat-algorithmus"}, {"slug": "04-08-quiz"}, {"slug": "05-01-randbedingungen"}, {"slug": "05-02-eigenschaften-von-randbedingungen"}, {"slug": "05-03-restriktive-methoden"}, {"slug": "05-04-tolerante-methoden"}, {"slug": "05-05-dekoder-und-straf"}, {"slug": "05-06-mehrzieloptimierung"}, {"slug": "05-07-pareto-dominanz-und-front"}, {"slug": "05-08-techniken-zur-mehrzieloptimierung"}, {"slug": "05-09-hypervolume"}, {"slug": "05-10-zeitabhaengige-probleme"}, {"slug": "05-11-approximative-bewertung"}, {"slug": "05-12-koevolution"}, {"slug": "05-13-quiz"}, {"slug": "06-01-check-for-bugs"}, {"slug": "06-02-umgang-mit-zufall"}, {"slug": "06-03-parameter-und-aenderungen"}, {"slug": "06-04-population-und-diversitaet"}, {"slug": "06-05-problem-spezifisches-wissen"}, {"slug": "06-06-ergebnisse-sichern"}, {"slug": "06-07-statistik-und-dokumentation"}, {"slug": "06-08-theorie-und-praxis"}, {"slug": "06-09-no-free-lunch"}, {"slug": "06-10-monte-carlo-simulation"}, {"slug": "06-11-fallstudie-owas"}, {"slug": "06-12-fallstudie-pid-regler"}, {"slug": "06-13-quiz"}]}</script>
+<script id="ui-strings" type="application/json">{"progress_done": "{visited} leçons sur {total} terminées", "done_mark": "Marquer comme terminée", "done_unmark": "Terminée — cliquer pour annuler", "quiz_score": "Score intermédiaire : {correct} questions sur {total} répondues correctement.", "runnable_error": "Erreur : ", "runnable_no_output": "(aucune sortie)", "theme_label": "Apparence", "theme_auto": "Auto", "theme_dark": "Sombre", "theme_light": "Clair"}</script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#inhalt">Aller au contenu</a>
+<button type="button" class="nav-toggle" aria-label="Afficher ou masquer la navigation">☰</button>
+<div class="theme-switch theme-switch-corner" data-theme-switch role="group" aria-label="Apparence">
+<button type="button" data-theme-set="auto" aria-pressed="true">Auto</button>
+<button type="button" data-theme-set="dark" aria-pressed="false">Sombre</button>
+<button type="button" data-theme-set="light" aria-pressed="false">Clair</button>
+</div>
+<div class="layout">
+<nav class="sidebar" aria-label="Navigation par chapitre">
+<p class="sidebar-module"><a href="../index.html">Algorithmes évolutionnaires</a><br><span class="sidebar-semester">Semestre d'été 2027</span></p>
+<p class="progress-indicator" data-progress>– leçons sur – terminées</p>
+<details class="sidebar-group" open><summary class="sidebar-chapter"><span class="sidebar-chapter-num">1.</span> Introduction aux algorithmes évolutionnaires</summary>
+<ul class="sidebar-lessons">
+<li class="active"><a href="../pages/01-01-anpassung-durch-mutation-und-selektion.html">1.1 L’adaptation par la mutation et la sélection</a></li>
+<li><a href="../pages/01-02-darwin-wallace-und-mendel.html">1.2 Darwin, Wallace et Mendel</a></li>
+<li><a href="../pages/01-03-was-ist-ein-algorithmus.html">1.3 Qu’est-ce qu’un algorithme ?</a></li>
+<li><a href="../pages/01-04-ea-als-heuristiken.html">1.4 Les algorithmes évolutionnaires comme heuristiques</a></li>
+<li><a href="../pages/01-05-vier-grundeigenschaften.html">1.5 Quatre propriétés communes</a></li>
+<li><a href="../pages/01-06-klassische-varianten.html">1.6 Les variantes classiques</a></li>
+<li><a href="../pages/01-07-bergsteiger-metapher.html">1.7 L’escalade dans le brouillard</a></li>
+<li><a href="../pages/01-08-bergsteiger-algorithmus.html">1.8 L’algorithme du grimpeur</a></li>
+<li><a href="../pages/01-09-steepest-descent.html">1.9 Steepest Descent Hill Climbing</a></li>
+<li><a href="../pages/01-10-anwendung-hill-climbing.html">1.10 Application : Hill Climbing interactif</a></li>
+<li><a href="../pages/01-11-multimodalitaet-und-population.html">1.11 Multimodalité et population</a></li>
+<li><a href="../pages/01-12-iterative-anpassung-und-population.html">1.12 Adaptation itérative et population</a></li>
+<li><a href="../pages/01-13-variation-und-rekombination.html">1.13 Variation, sélection et rekombination</a></li>
+<li><a href="../pages/01-14-quiz.html">1.14 Quiz : introduction</a></li>
+</ul>
+</details>
+<details class="sidebar-group"><summary class="sidebar-chapter"><span class="sidebar-chapter-num">2.</span> Algorithmes génétiques</summary>
+<ul class="sidebar-lessons">
+<li><a href="../pages/02-01-geschichte-der-genetischen-algorithmen.html">2.1 Histoire des algorithmes génétiques</a></li>
+<li><a href="../pages/02-02-der-ga-algorithmus.html">2.2 L’algorithme GA</a></li>
+<li><a href="../pages/02-03-initialisierung-und-abbruch.html">2.3 Initialisation et critère d’arrêt</a></li>
+<li><a href="../pages/02-04-fitness-und-kostenfunktion.html">2.4 Fonction de fitness et fonction de coût</a></li>
+<li><a href="../pages/02-05-selektion-rekombination-mutation.html">2.5 Sélection, rekombination, mutation</a></li>
+<li><a href="../pages/02-06-elitismus-und-kodierung.html">2.6 Élitisme et codage</a></li>
+<li><a href="../pages/02-07-anwendung-ga.html">2.7 Application : un mini-GA interactif</a></li>
+<li><a href="../pages/02-08-differential-evolution.html">2.8 Évolution différentielle</a></li>
+<li><a href="../pages/02-09-de-mutation-vererbung-selektion.html">2.9 DE : mutation, héritage, sélection</a></li>
+<li><a href="../pages/02-10-quiz.html">2.10 Quiz : algorithmes génétiques</a></li>
+</ul>
+</details>
+<details class="sidebar-group"><summary class="sidebar-chapter"><span class="sidebar-chapter-num">3.</span> Programmation évolutionnaire</summary>
+<ul class="sidebar-lessons">
+<li><a href="../pages/03-01-definition-eines-endlichen-automaten.html">3.1 Définition d’un automate fini</a></li>
+<li><a href="../pages/03-02-zustandsdiagramm.html">3.2 Diagramme d’états</a></li>
+<li><a href="../pages/03-03-arten-und-anwendung.html">3.3 Types d’automates finis</a></li>
+<li><a href="../pages/03-04-anwendung-fsm.html">3.4 Application : FSM interactif</a></li>
+<li><a href="../pages/03-05-quiz.html">3.5 Quiz : Programmation évolutionnaire</a></li>
+</ul>
+</details>
+<details class="sidebar-group"><summary class="sidebar-chapter"><span class="sidebar-chapter-num">4.</span> Algorithmes neuroévolutionnaires</summary>
+<ul class="sidebar-lessons">
+<li><a href="../pages/04-01-perzeptron.html">4.1 Le perceptron</a></li>
+<li><a href="../pages/04-02-aktivierungsfunktionen.html">4.2 Fonctions d'activation</a></li>
+<li><a href="../pages/04-03-multilayer-perceptrons.html">4.3 Multilayer Perceptrons</a></li>
+<li><a href="../pages/04-04-training-von-knn.html">4.4 Entraînement des réseaux de neurones</a></li>
+<li><a href="../pages/04-05-neat-grundlagen.html">4.5 NEAT : bases</a></li>
+<li><a href="../pages/04-06-neat-drei-eigenheiten.html">4.6 NEAT : trois particularités</a></li>
+<li><a href="../pages/04-07-neat-algorithmus.html">4.7 NEAT : l'algorithme</a></li>
+<li><a href="../pages/04-08-quiz.html">4.8 Quiz : neuroévolution</a></li>
+</ul>
+</details>
+<details class="sidebar-group"><summary class="sidebar-chapter"><span class="sidebar-chapter-num">5.</span> Problèmes d’optimisation spéciaux</summary>
+<ul class="sidebar-lessons">
+<li><a href="../pages/05-01-randbedingungen.html">5.1 Conditions aux limites</a></li>
+<li><a href="../pages/05-02-eigenschaften-von-randbedingungen.html">5.2 Propriétés des conditions aux limites</a></li>
+<li><a href="../pages/05-03-restriktive-methoden.html">5.3 Méthodes restrictives</a></li>
+<li><a href="../pages/05-04-tolerante-methoden.html">5.4 Méthodes tolérantes</a></li>
+<li><a href="../pages/05-05-dekoder-und-straf.html">5.5 Approche par décodeur et fonctions de pénalité</a></li>
+<li><a href="../pages/05-06-mehrzieloptimierung.html">5.6 Optimisation multiobjectif</a></li>
+<li><a href="../pages/05-07-pareto-dominanz-und-front.html">5.7 Dominance de Pareto et front de Pareto</a></li>
+<li><a href="../pages/05-08-techniken-zur-mehrzieloptimierung.html">5.8 Techniques d’optimisation multiobjectif</a></li>
+<li><a href="../pages/05-09-hypervolume.html">5.9 Hypervolume</a></li>
+<li><a href="../pages/05-10-zeitabhaengige-probleme.html">5.10 Problèmes d’optimisation dépendant du temps</a></li>
+<li><a href="../pages/05-11-approximative-bewertung.html">5.11 Évaluation approximative</a></li>
+<li><a href="../pages/05-12-koevolution.html">5.12 Coevolution et cas de test</a></li>
+<li><a href="../pages/05-13-quiz.html">5.13 Quiz : problèmes d’optimisation spéciaux</a></li>
+</ul>
+</details>
+<details class="sidebar-group"><summary class="sidebar-chapter"><span class="sidebar-chapter-num">6.</span> Application</summary>
+<ul class="sidebar-lessons">
+<li><a href="../pages/06-01-check-for-bugs.html">6.1 Check for Bugs !</a></li>
+<li><a href="../pages/06-02-umgang-mit-zufall.html">6.2 Gérer le hasard</a></li>
+<li><a href="../pages/06-03-parameter-und-aenderungen.html">6.3 Paramètres et modifications</a></li>
+<li><a href="../pages/06-04-population-und-diversitaet.html">6.4 Population et diversité</a></li>
+<li><a href="../pages/06-05-problem-spezifisches-wissen.html">6.5 Exploiter les connaissances spécifiques au problème</a></li>
+<li><a href="../pages/06-06-ergebnisse-sichern.html">6.6 Sécuriser les résultats</a></li>
+<li><a href="../pages/06-07-statistik-und-dokumentation.html">6.7 Statistiques et documentation</a></li>
+<li><a href="../pages/06-08-theorie-und-praxis.html">6.8 Théorie et pratique dans la recherche sur les algorithmes évolutionnaires</a></li>
+<li><a href="../pages/06-09-no-free-lunch.html">6.9 Théorème No-Free-Lunch</a></li>
+<li><a href="../pages/06-10-monte-carlo-simulation.html">6.10 Simulation de Monte-Carlo</a></li>
+<li><a href="../pages/06-11-fallstudie-owas.html">6.11 Étude de cas : classification des postures OWAS</a></li>
+<li><a href="../pages/06-12-fallstudie-pid-regler.html">6.12 Étude de cas : optimisation en ligne d'un régulateur PID</a></li>
+<li><a href="../pages/06-13-quiz.html">6.13 Quiz : application</a></li>
+</ul>
+</details>
+</nav>
+<main class="content" id="inhalt">
+<nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="../index.html">Algorithmes évolutionnaires</a> <span aria-hidden="true">›</span> Introduction aux algorithmes évolutionnaires <span aria-hidden="true">›</span> <span aria-current="page">1.1 L’adaptation par la mutation et la sélection</span></nav>
+<nav class="lang-switch" aria-label="Langue"><span class="lang-switch-label">Langue</span> <a href="../../de/pages/01-01-anpassung-durch-mutation-und-selektion.html" hreflang="de" title="Deutsch">DE</a> <a href="../../en/pages/01-01-anpassung-durch-mutation-und-selektion.html" hreflang="en" title="English">EN</a> <span class="lang-current" aria-current="page">FR</span> <a class="lang-all" href="../../index.html">Toutes les langues</a></nav>
+<article>
+<h1>1.1 L’adaptation par la mutation et la sélection</h1>
+<p>La vie sur Terre s’est développée, à partir de molécules organiques complexes, sur une période d’environ 2 milliards d’années, jusqu’à la diversité et la complexité d’aujourd’hui. Ce faisant, les organismes étaient soumis à une pression d’adaptation permanente : la Terre — plus généralement l’environnement des organismes — changeait constamment, ce qui les obligeait à se transformer s’ils voulaient survivre dans les nouvelles conditions.</p>
+<p>Ce qui compte, c’est ceci : l’adaptation n’est pas une décision volontaire, mais se fait implicitement par le biais de mutations aléatoires du code génétique. Personne ne fixe le chemin de l’adaptation. Les mutations, qui surviennent en règle générale de manière naturelle (en gros des erreurs de copie ou des dommages de l’ADN), créent une grande variété de possibilités d’adaptation, dont les mieux adaptées survivent — la <strong>sélection</strong>.</p>
+<p>Les organismes dont les mutations ne conviennent pas au changement de l’environnement meurent, ont moins ou pas de descendants du tout, et disparaissent ainsi. Il y a donc une sélection, au cours de laquelle les formes de vie les mieux adaptées à l’environnement survivent. Un processus qui est encore aujourd’hui pleinement en cours.</p>
+<aside class="note"><p class="note-title">À retenir</p><p>L’adaptation des organismes n’est <strong>pas un processus guidé par un but</strong>, mais elle est déterminée par les conditions extérieures. Le but implicite de la mutation et de la sélection est l’adaptation au maximum aux conditions-cadres de l’environnement.</p></aside>
+<div class="done-box" data-done-toggle hidden><button type="button" class="done-toggle" data-done aria-pressed="false"><span class="done-check" aria-hidden="true">✓</span><span data-done-label></span></button></div>
+</article>
+<nav class="pager" aria-label="Précédent/Suivant"><a class="pager-next" href="01-02-darwin-wallace-und-mendel.html">1.2 Darwin, Wallace et Mendel →</a></nav>
+<footer class="page-footer">
+<p>Algorithmes évolutionnaires · Semestre d'été 2027 · Prof. Dr.-Ing. Christian Lins</p>
+</footer>
+</main>
+<aside class="progress-rail" aria-label="Progression">
+<div class="progress-rail-inner">
+<p class="progress-rail-title">Progression</p>
+<div class="progress-bar" role="img" aria-label="Progression"><span class="progress-bar-fill" data-progress-bar></span></div>
+<p class="progress-rail-count" data-progress>– leçons sur – terminées</p>
+</div>
+</aside>
+</div>
+</body>
+</html>

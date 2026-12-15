@@ -1,0 +1,78 @@
+{
+  "lesson": "02-10-quiz",
+  "machine_translated": true,
+  "items": [
+    {
+      "type": "single-choice",
+      "question": "À quoi les algorithmes génétiques étaient-ils à l’origine destinés ?",
+      "options": [
+        "À résoudre des problèmes d’optimisation",
+        "Comme outil d’étude des systèmes adaptatifs ou de simulation",
+        "À trier de grands volumes de données",
+        "À la compression de données"
+      ],
+      "correct": 1,
+      "explanation": "Les GA ont été les premiers algorithmes évolutionnaires et ont été développés à l’origine non pas pour l’optimisation, mais pour l’étude des systèmes adaptatifs.",
+      "source": "materials/04_Skript/EvolAlgo/02_genetischeAlgorithmen.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "Comment appelle-t-on la fonction objectif dans un problème de minimisation ?",
+      "options": [
+        "Fonction de fitness",
+        "Fonction de coût",
+        "Fonction de durée",
+        "Fonction d’utilité"
+      ],
+      "correct": 1,
+      "explanation": "La fonction de fitness et la fonction de coût sont des fonctions objectif ; en minimisation, on dit fonction de coût, en maximisation fonction de fitness.",
+      "source": "materials/04_Skript/EvolAlgo/02_genetischeAlgorithmen.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "Pourquoi l’élitisme est-il important dans les algorithmes génétiques ?",
+      "options": [
+        "Parce qu’il accélère la rekombination",
+        "Parce que, sinon, aucune solution n’atteint la génération suivante et le GA ne converge pas de manière sûre",
+        "Parce qu’il réduit le taux de mutation",
+        "Parce qu’il réduit la taille de la population"
+      ],
+      "correct": 1,
+      "explanation": "Sans élitisme, dans la forme de base, aucune solution de la génération parente ne survit ; le GA se comporterait comme une marche aléatoire.",
+      "source": "materials/04_Skript/EvolAlgo/02_genetischeAlgorithmen.tex"
+    },
+    {
+      "type": "text",
+      "question": "Comment appelle-t-on le concept consistant à reprendre les meilleurs individus dans la génération suivante sans modification ? (mot anglais)",
+      "answer_pattern": "^[ée]litisme$|^elitism$|^é?lit(ism|ist)$",
+      "explanation": "Élitisme (elitism).",
+      "source": "materials/04_Skript/EvolAlgo/02_genetischeAlgorithmen.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "Pour quelles fonctions de coût l’évolution différentielle fonctionne-t-elle particulièrement bien ?",
+      "options": [
+        "Uniquement linéaires et dérivables",
+        "Non linéaires et non dérivables",
+        "Uniquement unidimensionnelles",
+        "Exclusivement combinatoires"
+      ],
+      "correct": 1,
+      "explanation": "DE sait particulièrement bien traiter les fonctions de coût non linéaires et non dérivables.",
+      "source": "materials/04_Skript/EvolAlgo/02_genetischeAlgorithmen.tex"
+    },
+    {
+      "type": "single-choice",
+      "question": "Comment DE décide-t-il si un individu atteint la génération suivante ?",
+      "options": [
+        "Aléatoirement",
+        "De manière gloutonne : le vecteur test u remplace x uniquement si f(u) < f(x)",
+        "Selon le taux de croisement CR",
+        "Toujours l’individu le plus récent"
+      ],
+      "correct": 1,
+      "explanation": "DE compare les coûts de l’individu actuel et du vecteur test ; seul un u meilleur remplace x — c’est pourquoi DE converge de manière sûre.",
+      "source": "materials/04_Skript/EvolAlgo/02_genetischeAlgorithmen.tex"
+    }
+  ]
+}

@@ -3,6 +3,44 @@
 Agent-geführtes Änderungsprotokoll der Lernplattform. Alle Einträge sind mit
 `added`, `generated`, `changed`, `translated`, `fixed` oder `orphaned-source` getaggt.
 
+## 2026-12-14 — Design-Feinschliff: Erledigt-Button rechtsbündig, Theme-Umschalter kompakt
+
+- **changed**: Der Umschalter „Als erledigt markieren" steht jetzt rechtsbündig unterhalb des Lektionsinhalts — näher am Pager-Link zur nächsten Seite.
+- **changed**: Theme-Umschalter (Auto/Dunkel/Hell) kompakt und unauffällig: fixe Ecke oben rechts auf allen Seiten (Lektions-, Kurs-, Präambel-Seiten), Buttons ohne Dehnung (natürliche Breite, kleinere Schrift). Die bisherige Sidebar-Kopie und die mobile Duplikat-Instanz entfallen — pro Seite gibt es genau einen Schalter. Die Fortschritts-Rail (Desktop) bekommt zusätzlichen Kopfabstand, damit der fixierte Schalter ihren Titel nicht überdeckt.
+- **orphaned-source**: keine.
+
+## 2026-12-14 — Explizite Erledigt-Markierung statt automatischem Fortschritts-Tracking
+
+Umsetzung der Feedback-Punkte aus AGENTS.md §13 (Runde 4).
+
+- **changed**: **Lernfortschritt jetzt explizit**: Ein Seitenbesuch markiert mehr nicht (altes Schema war inkonsistent wahrgenommen). Statt dessen pro Lektionsseite ein Umschalter „Als erledigt markieren" (Checkbox-Optik, am Seitenende unterhalb des Inhalts), der bewusst gesetzt **und wieder aufgehoben** werden kann. Sidebar-Anzeige und Fortschrittsbalken zeigen jetzt „X von N Lektionen erledigt" und zählen nur explizit markierte Lektionen. Alle UI-Texte in de/en/fr lokalisiert. Ohne JavaScript bleibt der Umschalter verborgen (Progressive Enhancement — die Markierung ließe sich sonst nicht speichern).
+- **changed**: **Sprachübergreifend einheitlicher Status**: Speicherung schlüsselbasiert pro Lektions-Slug unter `evo-alg.progress.done` (Array); die Slugs sind über alle Sprachversionen identisch, daher bleibt der Erledigt-Status beim Sprachwechsel erhalten. Das alte Automatik-Schema `evo-alg.progress.visited` wird beim ersten Aufruf einer Seite automatisch entfernt.
+- **orphaned-source**: keine.
+
+## 2026-12-13 — Korrektur 05-10 (Material-Update) + Theme-Auswahl mobil erreichbar
+
+- **changed**: Lektion 05-10 (Onlinemonitoring), Punkt „Beschränkte Paarung": Text aus aktualisiertem Material übernommen (`materials/01_Vorlesung/LaTeX/EvoAlg_5_SpezielleOptimierungsprobleme.tex`, Commit „Fehler in EvoAlg_5 in einer Notiz behoben") — heißt jetzt „Kinder sollen bspw. stärker in der Gegend ihrer Eltern bleiben, um bestimmte Konvergenz zu fördern" (zuvor: „…um Konvergenz zu vermeiden"). In allen drei Sprachversionen aktualisiert (de an der Quelle; en/fr entsprechend angepasst). Die offene Frage aus dem Vortag ist damit erledigt.
+- **changed**: `content/.source-manifest.json` — Hash und Verbrauchsdatum der geänderten tex-Datei aktualisiert.
+- **fixed**: Theme-Auswahl (Auto/Dunkel/Hell) ist jetzt auch auf Mobilgeräten auf jeder Seite direkt erreichbar: Auf Lektions-/Kursseiten erscheint sie fix oben rechts, weil die Sidebar dort ein Drawer ist; die Kopie in der Sidebar wird mobil verborgen, damit nie zwei Schalter sichtbar sind. Desktop: weiterhin Sidebar; Präambel: weiterhin fix oben rechts. `initTheme` steuert alle Instanzen.
+- **orphaned-source**: keine.
+
+## 2026-12-13 — Feedback-Runde 3: Semester-Schreibweise, Footer, lokalisierte MT-Hinweise, Dark Mode, Französisch
+
+Umsetzung der Feedback-Punkte aus AGENTS.md §13 (Runde 3) sowie die französische Sprachversion.
+
+- **fixed**: Semester-Schreibweise ohne „SS 2027" — Semester jetzt pro Sprache (`site-config.json` als Objekt): deutsch „SoSe 2027", englisch „Summer Semester 2027", französisch „Semestre d'été 2027"; gilt für Titel, Sidebar und Footer.
+- **changed**: Footer-Zusatz „— Lernplattform, rein statisch, ohne Server" (und englische Entsprechung) entfernt — für Studierende irrelevant.
+- **fixed**: Hinweis zur maschinellen Übersetzung ist jetzt lokalisiert — englische Fassung zeigt „Machine-translated" (englischer Text), französische „Traduction automatique"; die deutsche Default-Fassung zeigt den „Hinweis zur Erstellung". Keine deutschen Chrome-Texte mehr in der englischen Fassung (auch die `site.js`-Fallback-Texte sind englisch).
+- **added**: **Dark Mode** mit expliziter Dreifach-Auswahl (Buttons Auto/Dunkel/Hell, aktive Wahl via `aria-pressed` markiert; **Standard: Auto**): Auto folgt der System-Einstellung (`prefers-color-scheme`), die Wahl wird in `localStorage` (`evo-alg.theme`) persistiert. Ein Inline-`<head>`-Skript wendet die gespeicherte Wahl vor dem Rendering an (kein Aufblitzen) und blendet die Auswahl nur bei vorhandenem JS ein (ohne JS: allein System-Präferenz, Auswahl verborgen). Dunkles Farbschema passt den grünen Akzent an (hellerer Akzent, dunkle Schrift auf Akzentflächen). Auswahl in der Sidebar (Lektions-/Kursseiten), auf der Präambel oben rechts fixiert; sämtliche hardcodierten Farben wurden durch CSS-Variablen ersetzt.
+- **fixed**: Theme-Auswahl funktionierte auf der Präambel nicht (Schalter sichtbar, aber ohne Funktion) — die Präambel band kein `site.js` ein. Jetzt bindet `site/index.html` `site.js` + `#ui-strings` ein; `cleanup_stale` behält `site/assets/js/` für die Präambel bei.
+- **translated**: **Vollständige französische Sprachversion** (`content/fr/`) — alle 6 Kapitel, 63 Lektionen und 6 Kapitel-Quizze (30 Fragen), Struktur identisch zum Deutschen. **Maschinell übersetzt** (`machine_translated: true` in jedem Kapitel-/Quiz-JSON) — **Review dringend empfohlen**. Pseudocode adaptiert (SOLANGE→TANT QUE, ENDE SOLANGE→FIN TANT QUE, WENN→SI, SONST→SINON, FÜR→POUR); lauffähige Code-Blöcke verwenden dieselben englischen Bezeichner wie die englische Fassung (Kommentare/Ausgaben französisch).
+- **changed**: Eingebettetes Manifest pro Seite auf die für `site.js` nötigen Daten reduziert (Lektions-Slug + Anzahl) — keine Sprachdaten anderer Sprachen mehr im Seitenquelltext; `data/manifest.json` pro Sprache führt weiterhin das vollständige, lokalisierte Manifest.
+- **orphaned-source**: keine.
+- **open questions**:
+  - Französisch wurde als Maschinenübersetzung ohne menschliche Verifikation erzeugt; fachliche und sprachliche Korrektur durch den Dozenten erbeten.
+  - Lektion 05-10 (deutsches Original): Die Aussage „Kinder sollen stärker in der Gegend ihrer Eltern bleiben, um Konvergenz zu vermeiden" wirkt technisch fraglich (restriktive Paarung fördert typischerweise juist die Konvergenz) — wurde treu übersetzt; bitte inhaltlich prüfen.
+  - Die übrigen 11 Ziel-Sprachen (es, it, pt, nl, ru, zh, ja, ko, pl, cs, tr) folgen in späteren Läufen.
+
 ## 2026-12-13 — Mehrsprachigkeit, Präambel, Navigations-UX (Feedback-Runde 2)
 
 Umsetzung von vier Feedback-Punkten: leichtgewichtige Präambel als Startseite, einklappbares Seitenmenü mit Fortschrittsanzeige, Sprachumschalter und erste Sprachversionen.

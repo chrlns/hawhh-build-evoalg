@@ -1,11 +1,8 @@
 {
   "module": {
     "id": "evo-algorithms",
-    "title": {
-      "de": "Evolutionäre Algorithmen",
-      "en": "Evolutionary Algorithms"
-    },
-    "semester": "SS 2027"
+    "title": "Evolutionary Algorithms",
+    "semester": "Summer Semester 2027"
   },
   "language": "en",
   "chapters": [

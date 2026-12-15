@@ -1,0 +1,29 @@
+{
+  "id": "03-evolutionaere-programmierung",
+  "title": "Programmation évolutionnaire",
+  "description": "Fondements des automates finis comme modèle pour le codage en programmation évolutionnaire.",
+  "source": "materials/04_Skript/EvolAlgo/03_evolutionaereProgrammierung.tex",
+  "machine_translated": true,
+  "lessons": [
+    {
+      "slug": "03-01-definition-eines-endlichen-automaten",
+      "title": "Définition d’un automate fini"
+    },
+    {
+      "slug": "03-02-zustandsdiagramm",
+      "title": "Diagramme d’états"
+    },
+    {
+      "slug": "03-03-arten-und-anwendung",
+      "title": "Types d’automates finis"
+    },
+    {
+      "slug": "03-04-anwendung-fsm",
+      "title": "Application : FSM interactif"
+    },
+    {
+      "slug": "03-05-quiz",
+      "title": "Quiz : Programmation évolutionnaire"
+    }
+  ]
+}

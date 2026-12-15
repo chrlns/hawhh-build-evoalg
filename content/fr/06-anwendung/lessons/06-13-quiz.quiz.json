@@ -1,0 +1,75 @@
+{
+  "lesson": "06-13-quiz",
+  "machine_translated": true,
+  "items": [
+    {
+      "type": "single-choice",
+      "question": "Quelle est la bonne démarche lorsqu’un algorithme évolutionnaire se comporte de manière étrange ?",
+      "options": [
+        "Ajuster d’abord les paramètres, puis vérifier le code",
+        "Vérifier d’abord les erreurs de programmation (debogueur, logging), puis ajuster les paramètres",
+        "Changer immédiatement d’algorithme",
+        "Ignorer les résultats s’ils sont rarement mauvais"
+      ],
+      "correct": 1,
+      "explanation": "Chaque logiciel contient des bugs : en cas de comportement étrange, il faut d’abord vérifier le code avec le debogueur et le logging, puis ajuster les paramètres.",
+      "source": "materials/01_Vorlesung/VL_EvoAlg_6_Anwendung.pptx"
+    },
+    {
+      "type": "single-choice",
+      "question": "Pourquoi faut-il fixer une graine (seed) lors du débogage d’un algorithme évolutionnaire ?",
+      "options": [
+        "Pour que les résultats soient reproductibles et que les influences aléatoires restent maîtrisées",
+        "Pour que l’algorithme s’exécute plus vite",
+        "Pour générer davantage de nombres aléatoires",
+        "Parce que les algorithmes évolutionnaires ne démarrent pas sans graine"
+      ],
+      "correct": 0,
+      "explanation": "Les algorithmes évolutionnaires sont stochastiques : avec une graine fixe, chaque exécution reproduit la même évolution, et l’on peut trouver les erreurs de programmation de manière systématique.",
+      "source": "materials/01_Vorlesung/VL_EvoAlg_6_Anwendung.pptx"
+    },
+    {
+      "type": "single-choice",
+      "question": "Que dit le théorème No-Free-Lunch (Wolpert et Macready, 1997) ?",
+      "options": [
+        "Tout algorithme d’optimisation est également bon pour chaque problème",
+        "La recherche aléatoire est toujours supérieure aux algorithmes évolutionnaires",
+        "Tous les algorithmes d’optimisation sont en moyenne également bons sur tous les problèmes possibles",
+        "Il existe un algorithme évolutionnaire universellement meilleur"
+      ],
+      "correct": 2,
+      "explanation": "En moyenne sur tous les problèmes possibles, tous les algorithmes d’optimisation sont également bons. Pour un sous-ensemble déterminé de problèmes, l’un peut être meilleur — des affirmations générales sont impossibles.",
+      "source": "materials/01_Vorlesung/VL_EvoAlg_6_Anwendung.pptx"
+    },
+    {
+      "type": "multiple-choice",
+      "question": "Quelles métriques de comparaison sont citées pour des exécutions répétées (simulation de Monte-Carlo) ?",
+      "options": [
+        "La moyenne arithmétique",
+        "La variance",
+        "Le best case et le worst case",
+        "Le nombre de lignes de code"
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "À partir des exécutions répétées, on peut déterminer la moyenne, la variance ainsi que le best case et le worst case — une seule exécution ne suffit pas.",
+      "source": "materials/01_Vorlesung/VL_EvoAlg_6_Anwendung.pptx"
+    },
+    {
+      "type": "single-choice",
+      "question": "Pourquoi le taux de réussite (success rate) ne suffit-il pas à lui seul ?",
+      "options": [
+        "Parce qu’il ne vaut que pour les problèmes linéaires",
+        "Parce qu’il est toujours exactement de 100 %",
+        "Parce qu’il n’a aucun rôle dans la théorie de l’évolution",
+        "Parce que le seuil et le nombre d’exécutions sont choisis arbitrairement et influencent le résultat"
+      ],
+      "correct": 3,
+      "explanation": "Le taux de réussite dépend du choix (arbitraire) du seuil et du nombre d’exécutions et n’a pas à lui seul une valeur informative suffisante — il devrait être complété par d’autres métriques.",
+      "source": "materials/01_Vorlesung/VL_EvoAlg_6_Anwendung.pptx"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "id": "06-anwendung",
+  "title": "Application",
+  "description": "Conseils pratiques pour les expériences avec les algorithmes évolutionnaires, le théorème No-Free-Lunch, la simulation de Monte-Carlo et deux études de cas issues de la recherche.",
+  "source": "materials/01_Vorlesung/VL_EvoAlg_6_Anwendung.pptx",
+  "machine_translated": true,
+  "lessons": [
+    {
+      "slug": "06-01-check-for-bugs",
+      "title": "Check for Bugs !"
+    },
+    {
+      "slug": "06-02-umgang-mit-zufall",
+      "title": "Gérer le hasard"
+    },
+    {
+      "slug": "06-03-parameter-und-aenderungen",
+      "title": "Paramètres et modifications"
+    },
+    {
+      "slug": "06-04-population-und-diversitaet",
+      "title": "Population et diversité"
+    },
+    {
+      "slug": "06-05-problem-spezifisches-wissen",
+      "title": "Exploiter les connaissances spécifiques au problème"
+    },
+    {
+      "slug": "06-06-ergebnisse-sichern",
+      "title": "Sécuriser les résultats"
+    },
+    {
+      "slug": "06-07-statistik-und-dokumentation",
+      "title": "Statistiques et documentation"
+    },
+    {
+      "slug": "06-08-theorie-und-praxis",
+      "title": "Théorie et pratique dans la recherche sur les algorithmes évolutionnaires"
+    },
+    {
+      "slug": "06-09-no-free-lunch",
+      "title": "Théorème No-Free-Lunch"
+    },
+    {
+      "slug": "06-10-monte-carlo-simulation",
+      "title": "Simulation de Monte-Carlo"
+    },
+    {
+      "slug": "06-11-fallstudie-owas",
+      "title": "Étude de cas : classification des postures OWAS"
+    },
+    {
+      "slug": "06-12-fallstudie-pid-regler",
+      "title": "Étude de cas : optimisation en ligne d'un régulateur PID"
+    },
+    {
+      "slug": "06-13-quiz",
+      "title": "Quiz : application"
+    }
+  ]
+}
