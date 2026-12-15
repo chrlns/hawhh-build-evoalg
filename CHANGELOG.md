@@ -3,6 +3,12 @@
 Agent-geführtes Änderungsprotokoll der Lernplattform. Alle Einträge sind mit
 `added`, `generated`, `changed`, `translated`, `fixed` oder `orphaned-source` getaggt.
 
+## 2026-12-14 — Design-Feinschliff: Erledigt-Button rechtsbündig, Theme-Umschalter kompakt
+
+- **changed**: Der Umschalter „Als erledigt markieren" steht jetzt rechtsbündig unterhalb des Lektionsinhalts — näher am Pager-Link zur nächsten Seite.
+- **changed**: Theme-Umschalter (Auto/Dunkel/Hell) kompakt und unauffällig: fixe Ecke oben rechts auf allen Seiten (Lektions-, Kurs-, Präambel-Seiten), Buttons ohne Dehnung (natürliche Breite, kleinere Schrift). Die bisherige Sidebar-Kopie und die mobile Duplikat-Instanz entfallen — pro Seite gibt es genau einen Schalter. Die Fortschritts-Rail (Desktop) bekommt zusätzlichen Kopfabstand, damit der fixierte Schalter ihren Titel nicht überdeckt.
+- **orphaned-source**: keine.
+
 ## 2026-12-14 — Explizite Erledigt-Markierung statt automatischem Fortschritts-Tracking
 
 Umsetzung der Feedback-Punkte aus AGENTS.md §13 (Runde 4).

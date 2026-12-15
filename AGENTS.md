@@ -175,6 +175,11 @@ Feedback der Dozentin/des Dozenten aus Review-Runden. Diese Punkte sind verbindl
 - **Kein automatisches Fortschritts-Markieren**: Ein Seitenbesuch darf den Fortschritt **nicht** mehr automatisch ändern (war inkonsistent wahrgenommen). Stattdessen auf **jeder Lektionsseite** ein expliziter Umschalter („Als erledigt markieren", Checkbox-Optik) am Seitenende — bewusstes Markieren und ebensolches Aufheben (Toggle) möglich. Fortschrittsanzeige („X von N Lektionen erledigt") und Balken zählen nur explizit markierte Lektionen. Ohne JavaScript bleibt der Umschalter verborgen.
 - **Sprachübergreifend einheitlich**: Der Erledigt-Status wird **schlüsselbasiert pro Lektions-Slug** gespeichert (Key `evo-alg.progress.done`, Array von Slugs); da die Slugs über alle Sprachversionen identisch sind, bleibt der Status beim Sprachwechsel einheitlich. Das alte automatische Besuchs-Schema (Key `evo-alg.progress.visited`) wird beim ersten Seitenaufruf entfernt.
 
+### 2026-12-14 (Runde 4, Nachtrag — Design-Feinschliff)
+
+- **Erledigt-Button rechtsbündig**: Der Umschalter „Als erledigt markieren" steht rechtsbündig am Seitenende — so liegt er näher am Link zur nächsten Seite.
+- **Theme-Umschalter kompakt in der Ecke**: Hell/Dunkel/Auto nicht über die komplette Breite gestreckt, sondern **klein und unauffällig fix oben rechts** — auf allen Seiten genau eine Instanz (die Sidebar-Kopie und die mobile Duplikat-Instanz entfallen).
+
 ### 2026-12-13 (Runde 3 — Feedback nach Merge von PR #3)
 
 - **Dark Mode**: Umschalter zwischen **Auto (System), Dunkel und Hell** für bessere Lesbarkeit. Umsetzung: explizite Dreifach-Auswahl (Buttons Auto/Dunkel/Hell, aktive Wahl markiert via `aria-pressed`), **Standard ist Auto**; Wahl persistent in `localStorage` (`evo-alg.theme`), System-Präferenz via `prefers-color-scheme` wenn Auto. Ohne JavaScript greift allein die System-Präferenz; die Auswahl wird dann ausgeblendet (Progressive Enhancement). Dunkles Farbschema an die grüne Akzentfarbe anpassen. **Achtung**: Die Präambel (`site/index.html`) bindet `site.js` und `#ui-strings` ein — ohne das wäre der Schalter dort tot (war ein Fehler im ersten Umsetzungslauf).
